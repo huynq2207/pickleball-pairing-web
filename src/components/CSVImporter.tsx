@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Member, PairingFormat } from '../types';
 import { parseCSV, downloadSampleCSV } from '../utils/csvParser';
 import { fetchGoogleSheetsData } from '../utils/googleSheets';
@@ -9,11 +9,24 @@ interface CSVImporterProps {
   onImport: (members: Member[]) => void;
 }
 
+// Default Google Sheets URLs for each table
+const DEFAULT_GOOGLE_SHEETS_URLS: Record<string, string> = {
+  'VUI_KHOE': 'https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=1875190531#gid=1875190531',
+  'SONG_KHOE': 'https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=586627924#gid=586627924'
+};
+
 export function CSVImporter({ tableId, pairingFormat, onImport }: CSVImporterProps) {
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ total: number; groupA: number; groupB: number; groupC: number; groupD: number } | null>(null);
-  const [googleSheetsUrl, setGoogleSheetsUrl] = useState('');
+  const [googleSheetsUrl, setGoogleSheetsUrl] = useState(DEFAULT_GOOGLE_SHEETS_URLS[tableId] || '');
   const [isLoading, setIsLoading] = useState(false);
+
+  // Update URL when tableId changes (when switching tabs)
+  useEffect(() => {
+    setGoogleSheetsUrl(DEFAULT_GOOGLE_SHEETS_URLS[tableId] || '');
+    setError(null);
+    setPreview(null);
+  }, [tableId]);
 
   const processCsvContent = (csvContent: string) => {
     try {
@@ -61,7 +74,7 @@ export function CSVImporter({ tableId, pairingFormat, onImport }: CSVImporterPro
     try {
       const csvContent = await fetchGoogleSheetsData(googleSheetsUrl);
       processCsvContent(csvContent);
-      setGoogleSheetsUrl(''); // Clear input on success
+      // Keep the URL to allow easy reload (don't clear)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Lỗi tải Google Sheets');
       setPreview(null);
@@ -115,7 +128,7 @@ export function CSVImporter({ tableId, pairingFormat, onImport }: CSVImporterPro
             onClick={handleGoogleSheetsImport}
             disabled={isLoading || !googleSheetsUrl.trim()}
           >
-            {isLoading ? '⏳ Đang tải...' : '📊 Import từ Google Sheets'}
+            {isLoading ? '⏳ Đang tải...' : '📊 Nhập từ Google Sheets'}
           </button>
         </div>
 

@@ -11,7 +11,7 @@ function shuffleArray<T>(array: T[]): T[] {
 
 // Generate pool stage (vòng bảng)
 export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[], bdPairs: Pair[], format: PairingFormat): PoolGroup[] {
-  // Shuffle AC and BB/BD pairs separately to maintain balanced distribution
+  // Shuffle AC and BB/BD pairs separately
   const shuffledAC = shuffleArray(acPairs);
   const shuffledOther = format === '3-group' ? shuffleArray(bbPairs) : shuffleArray(bdPairs);
 
@@ -31,17 +31,17 @@ export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[], bdPairs: Pai
     });
   }
 
-  // Distribute AC pairs evenly using round-robin
-  // This ensures each pool gets exactly 2 AC pairs (if 8 AC total)
-  shuffledAC.forEach((pair, index) => {
-    const poolIndex = index % NUM_POOLS;
-    poolGroups[poolIndex].teams.push(pair);
-  });
+  // Merge all teams for balanced distribution
+  const allTeams = [...shuffledAC, ...shuffledOther];
 
-  // Distribute BB/BD pairs evenly using round-robin
-  shuffledOther.forEach((pair, index) => {
-    const poolIndex = index % NUM_POOLS;
-    poolGroups[poolIndex].teams.push(pair);
+  // Distribute teams using balanced algorithm
+  // Always add to the pool with the least teams to maintain balance
+  allTeams.forEach(team => {
+    // Find pool with minimum team count
+    const poolIndex = poolGroups.reduce((minIdx, pool, idx) =>
+      pool.teams.length < poolGroups[minIdx].teams.length ? idx : minIdx, 0
+    );
+    poolGroups[poolIndex].teams.push(team);
   });
 
   // Generate round-robin matches for each pool

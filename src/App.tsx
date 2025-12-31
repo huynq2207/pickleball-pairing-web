@@ -11,7 +11,7 @@ function App() {
       members: [],
       poolGroups: [],
       knockoutRounds: [],
-      pairingFormat: '3-group',
+      pairingFormat: '4-group',
       poolCount: 4
     },
     {
@@ -20,7 +20,7 @@ function App() {
       members: [],
       poolGroups: [],
       knockoutRounds: [],
-      pairingFormat: '3-group',
+      pairingFormat: '4-group',
       poolCount: 4
     }
   ]);
