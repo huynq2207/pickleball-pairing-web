@@ -11,7 +11,8 @@ function App() {
       members: [],
       poolGroups: [],
       knockoutRounds: [],
-      pairingFormat: '3-group'
+      pairingFormat: '3-group',
+      poolCount: 4
     },
     {
       id: 'SONG_KHOE',
@@ -19,7 +20,8 @@ function App() {
       members: [],
       poolGroups: [],
       knockoutRounds: [],
-      pairingFormat: '3-group'
+      pairingFormat: '3-group',
+      poolCount: 4
     }
   ]);
 

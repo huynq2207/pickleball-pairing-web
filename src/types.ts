@@ -1,5 +1,6 @@
 export type Group = 'A' | 'B' | 'C' | 'D';
 export type PairingFormat = '3-group' | '4-group';
+export type PoolCount = 3 | 4;
 
 export interface Member {
   id: string;
@@ -54,6 +55,7 @@ export interface Table {
   poolGroups: PoolGroup[]; // Vòng bảng
   knockoutRounds: KnockoutRound[]; // Vòng knockout
   pairingFormat: PairingFormat; // Format ghép đôi
+  poolCount: PoolCount; // Number of pools (3 or 4)
 }
 
 export interface TournamentConfig {

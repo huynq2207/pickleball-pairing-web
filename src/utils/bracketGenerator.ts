@@ -11,46 +11,43 @@ function shuffleArray<T>(array: T[]): T[] {
 
 // Generate pool stage (vòng bảng)
 export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[], bdPairs: Pair[], format: PairingFormat): PoolGroup[] {
-  // Combine pairs based on format
-  const allPairs = format === '3-group'
-    ? [...acPairs, ...bbPairs]
-    : [...acPairs, ...bdPairs];
+  // Shuffle AC and BB/BD pairs separately to maintain balanced distribution
+  const shuffledAC = shuffleArray(acPairs);
+  const shuffledOther = format === '3-group' ? shuffleArray(bbPairs) : shuffleArray(bdPairs);
 
-  // Shuffle teams to ensure randomness
-  const shuffledPairs = shuffleArray(allPairs);
-
-  // Divide into 4 pools
+  // Initialize 4 pools
   const poolGroups: PoolGroup[] = [];
   const poolNames = ['Bảng A', 'Bảng B', 'Bảng C', 'Bảng D'];
+  const NUM_POOLS = 4;
 
-  // Calculate teams per pool
-  const teamsPerPool = Math.floor(shuffledPairs.length / 4);
-  const remainder = shuffledPairs.length % 4;
-
-  let pairIndex = 0;
-
-  for (let i = 0; i < 4; i++) {
-    const poolTeams: Pair[] = [];
-
-    // Distribute teams evenly
-    const numTeams = teamsPerPool + (i < remainder ? 1 : 0);
-    for (let j = 0; j < numTeams; j++) {
-      if (pairIndex < shuffledPairs.length) {
-        poolTeams.push(shuffledPairs[pairIndex++]);
-      }
-    }
-
-    // Generate round-robin matches for this pool
-    const matches = generateRoundRobinMatches(poolTeams);
-
+  // Create empty pools
+  for (let i = 0; i < NUM_POOLS; i++) {
     poolGroups.push({
       id: `pool_${i}`,
       name: poolNames[i],
-      teams: poolTeams,
-      matches,
+      teams: [],
+      matches: [],
       standings: []
     });
   }
+
+  // Distribute AC pairs evenly using round-robin
+  // This ensures each pool gets exactly 2 AC pairs (if 8 AC total)
+  shuffledAC.forEach((pair, index) => {
+    const poolIndex = index % NUM_POOLS;
+    poolGroups[poolIndex].teams.push(pair);
+  });
+
+  // Distribute BB/BD pairs evenly using round-robin
+  shuffledOther.forEach((pair, index) => {
+    const poolIndex = index % NUM_POOLS;
+    poolGroups[poolIndex].teams.push(pair);
+  });
+
+  // Generate round-robin matches for each pool
+  poolGroups.forEach(pool => {
+    pool.matches = generateRoundRobinMatches(pool.teams);
+  });
 
   return poolGroups;
 }
