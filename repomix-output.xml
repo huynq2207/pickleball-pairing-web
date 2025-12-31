@@ -1,0 +1,5075 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.claude/
+  .env.example
+public/
+  sample-vui-khoe.csv
+  vite.svg
+src/
+  assets/
+    react.svg
+  components/
+    BracketView.tsx
+    CSVImporter.tsx
+    MemberList.tsx
+    PoolStageView.tsx
+    TableManager.tsx
+  utils/
+    bracketGenerator.ts
+    csvParser.ts
+    googleSheets.ts
+    pairingAlgorithm.ts
+  App.css
+  App.tsx
+  index.css
+  main.tsx
+  types.ts
+.dockerignore
+.gitignore
+.repomixignore
+CHANGELOG.md
+CLAUDE.md
+Dockerfile
+eslint.config.js
+HUONG_DAN_SU_DUNG.md
+IMPLEMENTATION_PLAN.md
+index.html
+nginx.conf
+package.json
+README.md
+REQUIREMENTS.md
+TOURNAMENT_BRACKET.md
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+WARP.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".claude/.env.example">
+# Claude Code - Global Environment Variables
+# Location: .claude/.env
+# Priority: LOWEST (overridden by skills/.env and skill-specific .env)
+# Scope: Project-wide configuration, global defaults
+# Setup: Copy to .claude/.env and configure
+
+# ============================================
+# Environment Variable Hierarchy
+# ============================================
+# Priority order (highest to lowest):
+# 1. process.env                    - Runtime environment (HIGHEST)
+# 2. .claude/skills/<skill>/.env    - Skill-specific overrides
+# 3. .claude/skills/.env            - Shared across all skills
+# 4. .claude/.env                   - Global defaults (this file, LOWEST)
+#
+# All skills use centralized resolver: ~/.claude/scripts/resolve_env.py
+# Debug hierarchy: python ~/.claude/scripts/resolve_env.py --show-hierarchy
+
+# ============================================
+# Claude Code Notification Hooks
+# ============================================
+# Discord Webhook URL (for Discord notifications)
+# Get from: Server Settings → Integrations → Webhooks → New Webhook
+DISCORD_WEBHOOK_URL=
+
+# Telegram Bot Token (for Telegram notifications)
+# Get from: @BotFather in Telegram
+TELEGRAM_BOT_TOKEN=
+
+# Telegram Chat ID (your chat ID or group ID)
+# Get from: https://api.telegram.org/bot<BOT_TOKEN>/getUpdates
+TELEGRAM_CHAT_ID=
+
+# ============================================
+# AI/ML API Keys (Global Defaults)
+# ============================================
+# Google Gemini API (for ai-multimodal, docs-seeker skills)
+# Get from: https://aistudio.google.com/apikey
+GEMINI_API_KEY=
+
+# Vertex AI Configuration (Optional alternative to AI Studio)
+# GEMINI_USE_VERTEX=true
+# VERTEX_PROJECT_ID=
+# VERTEX_LOCATION=us-central1
+
+# OpenAI API Key (if using OpenAI-based skills)
+# OPENAI_API_KEY=
+
+# Anthropic API Key (if using Claude API directly)
+# ANTHROPIC_API_KEY=
+
+# ============================================
+# Development & CI/CD
+# ============================================
+# NODE_ENV=development
+# DEBUG=false
+# LOG_LEVEL=info
+
+# ============================================
+# Project Configuration
+# ============================================
+# PROJECT_NAME=claudekit-engineer
+# ENVIRONMENT=local
+
+# ============================================
+# Example Usage Scenarios
+# ============================================
+# Scenario 1: Global default for all skills
+# .claude/.env (this file):                GEMINI_API_KEY=global-dev-key
+# Result: All skills use global-dev-key
+#
+# Scenario 2: Override for all skills
+# .claude/.env (this file):                GEMINI_API_KEY=global-dev-key
+# .claude/skills/.env:                     GEMINI_API_KEY=skills-prod-key
+# Result: All skills use skills-prod-key
+#
+# Scenario 3: Skill-specific override
+# .claude/.env (this file):                GEMINI_API_KEY=global-key
+# .claude/skills/.env:                     GEMINI_API_KEY=shared-key
+# .claude/skills/ai-multimodal/.env:       GEMINI_API_KEY=high-quota-key
+# Result: ai-multimodal uses high-quota-key, other skills use shared-key
+#
+# Scenario 4: Runtime testing
+# export GEMINI_API_KEY=test-key
+# Result: All skills use test-key regardless of config files
+#
+# Priority: runtime > skill-specific > shared > global (this file)
+</file>
+
+<file path="public/sample-vui-khoe.csv">
+Tên,Nhóm
+Nguyễn Văn A,A
+Trần Thị B,A
+Lê Văn C,A
+Phạm Thị D,A
+Hoàng Văn E,A
+Đặng Thị F,A
+Vũ Văn G,A
+Bùi Thị H,A
+Ngô Văn I,B
+Đinh Thị K,B
+Dương Văn L,B
+Trịnh Thị M,B
+Mai Văn N,B
+Lý Thị O,C
+Phan Văn P,C
+Võ Thị Q,C
+Tô Văn R,C
+Đỗ Thị S,C
+Hồ Văn T,C
+Cao Thị U,C
+Lưu Văn V,C
+</file>
+
+<file path="src/components/PoolStageView.tsx">
+import { useState } from 'react';
+import type { PoolGroup, Match } from '../types';
+
+interface PoolStageViewProps {
+  poolGroups: PoolGroup[];
+  onUpdateMatch: (poolId: string, matchId: string, winner: 'AC' | 'BB') => void;
+}
+
+export function PoolStageView({ poolGroups, onUpdateMatch }: PoolStageViewProps) {
+  const [selectedPool, setSelectedPool] = useState<string | null>(null);
+
+  const getTeamName = (match: Match, isAC: boolean) => {
+    const pair = isAC ? match.pairAC : match.pairBB;
+    return `${pair.player1.name} & ${pair.player2.name}`;
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <div className="pool-stage-view">
+      <div className="pool-stage-header">
+        <h2>VÒNG BẢNG - KẾT QUẢ THI ĐẤU</h2>
+        <button className="btn btn-primary no-print" onClick={handlePrint}>
+          🖨️ In bảng vòng bảng
+        </button>
+      </div>
+
+      <div className="pools-results-grid">
+        {poolGroups.map(pool => (
+          <div key={pool.id} className="pool-result-card">
+            <div className="pool-result-header">
+              <h3>{pool.name}</h3>
+              <button
+                className="btn btn-sm btn-secondary no-print"
+                onClick={() => setSelectedPool(selectedPool === pool.id ? null : pool.id)}
+              >
+                {selectedPool === pool.id ? '▲ Thu gọn' : '▼ Chi tiết'}
+              </button>
+            </div>
+
+            {/* Team List */}
+            <div className="pool-teams-list">
+              <h4>Danh sách đội:</h4>
+              {pool.teams.map((team, idx) => (
+                <div key={team.id} className={`pool-team-item team-${team.type.toLowerCase()}`}>
+                  <span className="team-rank">{idx + 1}.</span>
+                  <span className="team-players">
+                    {team.player1.name} & {team.player2.name}
+                  </span>
+                  <span className={`team-badge badge-${team.type.toLowerCase()}`}>
+                    {team.type}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Match Results */}
+            {selectedPool === pool.id && (
+              <div className="pool-matches-detail">
+                <h4>Lịch thi đấu ({pool.matches.length} trận):</h4>
+                <div className="matches-list">
+                  {pool.matches.map(match => (
+                    <div key={match.id} className="match-item">
+                      <div className="match-header">
+                        <span className="match-number">Trận {match.matchNumber}</span>
+                        <span className="match-time">
+                          {Math.floor(match.startTime / 60)}:{(match.startTime % 60).toString().padStart(2, '0')} -
+                          {Math.floor(match.endTime / 60)}:{(match.endTime % 60).toString().padStart(2, '0')}
+                        </span>
+                      </div>
+
+                      <div className="match-teams">
+                        <div className={`match-team ${match.winner === 'AC' ? 'winner' : ''}`}>
+                          {getTeamName(match, true)}
+                        </div>
+                        <div className="match-vs">vs</div>
+                        <div className={`match-team ${match.winner === 'BB' ? 'winner' : ''}`}>
+                          {getTeamName(match, false)}
+                        </div>
+                      </div>
+
+                      <div className="match-result no-print">
+                        <button
+                          className={`btn-result ${match.winner === 'AC' ? 'active' : ''}`}
+                          onClick={() => onUpdateMatch(pool.id, match.id, 'AC')}
+                        >
+                          Đội AC thắng
+                        </button>
+                        <button
+                          className={`btn-result ${match.winner === 'BB' ? 'active' : ''}`}
+                          onClick={() => onUpdateMatch(pool.id, match.id, 'BB')}
+                        >
+                          Đội BB thắng
+                        </button>
+                      </div>
+
+                      {match.winner && (
+                        <div className="match-winner-display">
+                          ✅ Thắng: <strong>{match.winner === 'AC' ? getTeamName(match, true) : getTeamName(match, false)}</strong>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Printable Match Sheet */}
+            <div className="print-only pool-match-sheet">
+              <h4>Bảng ghi kết quả:</h4>
+              <table className="match-sheet-table">
+                <thead>
+                  <tr>
+                    <th>Trận</th>
+                    <th>Thời gian</th>
+                    <th>Đội 1</th>
+                    <th>Đội 2</th>
+                    <th>Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pool.matches.map(match => (
+                    <tr key={match.id}>
+                      <td>{match.matchNumber}</td>
+                      <td>
+                        {Math.floor(match.startTime / 60)}:{(match.startTime % 60).toString().padStart(2, '0')} -
+                        {Math.floor(match.endTime / 60)}:{(match.endTime % 60).toString().padStart(2, '0')}
+                      </td>
+                      <td>{getTeamName(match, true)}</td>
+                      <td>{getTeamName(match, false)}</td>
+                      <td className="result-cell">____________</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Summary Standings - Printable */}
+      <div className="print-only pool-standings-summary">
+        <h3>BẢNG XẾP HẠNG - TOP 2 MỖI BẢNG</h3>
+        <div className="standings-grid">
+          {poolGroups.map(pool => (
+            <div key={pool.id} className="standing-card">
+              <h4>{pool.name}</h4>
+              <ol>
+                <li>Nhất {pool.name}: ___________________________</li>
+                <li>Nhì {pool.name}: ___________________________</li>
+              </ol>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/utils/googleSheets.ts">
+// Parse Google Sheets URL to extract spreadsheet ID and gid
+export function parseGoogleSheetsUrl(url: string): { spreadsheetId: string; gid: string } | null {
+  try {
+    // Pattern 1: /d/{spreadsheetId}/edit?gid={gid}
+    // Pattern 2: /d/{spreadsheetId}/edit#gid={gid}
+    const spreadsheetIdMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+    const gidMatch = url.match(/[?#]gid=([0-9]+)/);
+
+    if (!spreadsheetIdMatch) {
+      return null;
+    }
+
+    const spreadsheetId = spreadsheetIdMatch[1];
+    const gid = gidMatch ? gidMatch[1] : '0'; // Default to first sheet if no gid
+
+    return { spreadsheetId, gid };
+  } catch (error) {
+    console.error('Error parsing Google Sheets URL:', error);
+    return null;
+  }
+}
+
+// Convert Google Sheets URL to CSV export URL
+export function getGoogleSheetsCsvUrl(spreadsheetId: string, gid: string): string {
+  return `https://docs.google.com/spreadsheets/d/${spreadsheetId}/export?format=csv&gid=${gid}`;
+}
+
+// Fetch CSV data from Google Sheets
+export async function fetchGoogleSheetsData(url: string): Promise<string> {
+  const parsed = parseGoogleSheetsUrl(url);
+
+  if (!parsed) {
+    throw new Error('URL Google Sheets không hợp lệ. Vui lòng kiểm tra lại.');
+  }
+
+  const csvUrl = getGoogleSheetsCsvUrl(parsed.spreadsheetId, parsed.gid);
+
+  try {
+    const response = await fetch(csvUrl, {
+      method: 'GET',
+      headers: {
+        'Accept': 'text/csv'
+      }
+    });
+
+    if (!response.ok) {
+      if (response.status === 403 || response.status === 401) {
+        throw new Error(
+          'Không thể truy cập Google Sheets. Vui lòng đảm bảo:\n' +
+          '1. File đã được chia sẻ công khai (Anyone with the link)\n' +
+          '2. Link sharing settings: File > Share > Anyone with the link > Viewer'
+        );
+      }
+      throw new Error(`Lỗi tải dữ liệu: ${response.status} ${response.statusText}`);
+    }
+
+    const csvText = await response.text();
+
+    if (!csvText || csvText.trim().length === 0) {
+      throw new Error('Google Sheets trống hoặc không có dữ liệu');
+    }
+
+    return csvText;
+  } catch (error) {
+    if (error instanceof Error) {
+      throw error;
+    }
+    throw new Error('Lỗi không xác định khi tải Google Sheets');
+  }
+}
+</file>
+
+<file path=".dockerignore">
+node_modules
+dist
+.git
+.gitignore
+*.md
+.env
+.DS_Store
+npm-debug.log
+</file>
+
+<file path=".repomixignore">
+docs/*
+plans/*
+assets/*
+dist/*
+coverage/*
+build/*
+ios/*
+android/*
+tests/*
+__tests__/*
+__pycache__/*
+node_modules/*
+
+.opencode/*
+.claude/*
+.serena/*
+.pnpm-store/*
+.github/*
+.dart_tool/*
+.idea/*
+.husky/*
+.venv/*
+</file>
+
+<file path="CHANGELOG.md">
+# Changelog - Hệ thống Bốc cặp Pickleball
+
+## [v1.3.0] - 2025-12-31
+
+### ✨ Tính năng mới
+
+#### 1. Pool Stage View - Giao diện nhập kết quả vòng bảng
+- ✅ Tách view riêng cho vòng bảng và knockout
+- ✅ Tab navigation giữa 2 chế độ xem
+- ✅ Nhập kết quả trận đấu trực tiếp (AC thắng / BB thắng)
+- ✅ Hiển thị winner cho từng trận
+- ✅ Collapsible match details cho từng bảng
+- ✅ Print button riêng cho vòng bảng
+
+**File thêm mới:**
+- `src/components/PoolStageView.tsx` - Component hiển thị và nhập kết quả vòng bảng
+
+**Cải tiến UI:**
+- 📋 Tab "Vòng Bảng" - Xem và nhập kết quả pool stage
+- 🏆 Tab "Vòng Knockout" - Xem bracket knockout
+- 🖨️ Print-friendly table với ô trống để ghi kết quả thủ công
+- ✅ Real-time result tracking
+
+---
+
+#### 2. Knockout Stage - Nhập tên đội và kết quả
+- ✅ Hiển thị seeding theo format "Nhất Bảng A", "Nhì Bảng D"
+- ✅ Input field cho tên đội ở mỗi trận knockout
+- ✅ Input field cho kết quả trận đấu
+- ✅ Input field cho tên đội vô địch
+- ✅ Print mode với dòng kẻ thay vì input box
+
+**File cập nhật:**
+- `src/components/BracketView.tsx` - Thêm input fields và seeding labels
+- `src/components/TableManager.tsx` - Tích hợp view modes và state management
+
+**Seeding logic:**
+- Tứ kết 1: Nhất Bảng A vs Nhì Bảng D
+- Tứ kết 2: Nhất Bảng B vs Nhì Bảng C
+- Tứ kết 3: Nhất Bảng C vs Nhì Bảng B
+- Tứ kết 4: Nhất Bảng D vs Nhì Bảng A
+
+---
+
+### 🎨 Print Functionality
+
+#### Print CSS - Professional Layout
+- ✅ Comprehensive `@media print` rules
+- ✅ Hide interactive elements (`.no-print`, `.print-hidden`)
+- ✅ Show print-only elements (tables, lines, standings)
+- ✅ A4 page setup with proper margins
+- ✅ Page break control để tránh cắt nửa bảng
+- ✅ Black & white optimized
+
+**Print Features:**
+- 🖨️ Pool stage: Match sheet table với ô kết quả trống
+- 🖨️ Pool stage: Standings summary (Top 2 mỗi bảng)
+- 🖨️ Knockout: Team name lines thay vì input boxes
+- 🖨️ Knockout: Result entry lines
+- 🖨️ Champion name entry area
+
+**File cập nhật:**
+- `src/App.css` - Thêm 200+ dòng print CSS rules
+
+---
+
+### 🔧 Technical Improvements
+
+#### State Management
+- ✅ Pool match results tracked in Table state
+- ✅ `handleUpdatePoolMatch` handler cho real-time updates
+- ✅ View mode state (`pool` | `knockout`)
+
+#### Code Quality
+- ✅ Removed unused functions và imports
+- ✅ TypeScript strict mode compliance
+- ✅ Build passed without errors
+
+---
+
+## [v1.2.0] - 2025-12-31
+
+### ✨ Tính năng mới
+
+#### 1. Import từ Google Sheets
+- ✅ Hỗ trợ import trực tiếp từ Google Sheets public link
+- ✅ Tự động parse và validate dữ liệu
+- ✅ Error handling chi tiết với hướng dẫn fix
+- ✅ Loading state khi đang fetch dữ liệu
+- ✅ Hỗ trợ Enter để import nhanh
+
+**File thêm mới:**
+- `src/utils/googleSheets.ts` - Utility functions cho Google Sheets
+
+**Cách sử dụng:**
+1. Chia sẻ Google Sheets với "Anyone with the link"
+2. Copy link
+3. Paste vào input và click "Import từ Google Sheets"
+
+---
+
+### 🔧 Cải tiến
+
+#### 1. CSV Parser - Auto-detect Header
+- ✅ Tự động nhận diện và skip dòng header
+- ✅ Support nhiều format header: "Tên,Nhóm", "Name,Group", "tên,nhóm"
+- ✅ Skip dòng trống tự động
+- ✅ Skip dòng có tên rỗng
+
+**File cập nhật:**
+- `src/utils/csvParser.ts` - Thêm logic detect header
+
+**Giải quyết vấn đề:**
+- ❌ Trước: Lỗi "Dòng 1: Nhóm phải là A, B, hoặc C. Nhận được: Nhóm"
+- ✅ Sau: Tự động skip header, không còn lỗi
+
+---
+
+#### 2. Logic chia bảng - Cân bằng AC
+- ✅ Mỗi bảng vòng bảng đều có **2 đội AC**
+- ✅ Đội BB được chia đều vào 4 bảng
+- ✅ Đảm bảo công bằng và cân bằng giữa các bảng
+
+**File cập nhật:**
+- `src/utils/bracketGenerator.ts` - Hàm `generatePoolStage()`
+
+**Ví dụ với 8 AC + 5 BB:**
+| Bảng | Cấu trúc | Số trận |
+|------|----------|---------|
+| A | 2 AC + 1 BB (3 đội) | 3 trận |
+| B | 2 AC + 1 BB (3 đội) | 3 trận |
+| C | 2 AC + 2 BB (4 đội) | 6 trận |
+| D | 2 AC + 1 BB (3 đội) | 3 trận |
+
+**Lợi ích:**
+- ✅ Mọi bảng đều có đủ cả đội AC và BB
+- ✅ Không có bảng nào chỉ toàn AC hoặc toàn BB
+- ✅ Cân bằng trình độ giữa các bảng
+
+---
+
+#### 3. Responsive Design Improvements
+- ✅ Thêm breakpoint 1024px cho tablet
+- ✅ Cải thiện mobile (768px, 480px)
+- ✅ Button và form full-width trên mobile
+- ✅ Pool cards và bracket responsive
+- ✅ Typography scaling theo màn hình
+
+**File cập nhật:**
+- `src/App.css` - Thêm nhiều media queries
+
+**Cải thiện:**
+- 📱 Desktop (>1024px): 4 cột pools, bracket ngang
+- 📱 Tablet (768-1024px): 2 cột pools
+- 📱 Mobile (<768px): 1 cột, stack vertical
+- 📱 Small mobile (<480px): Typography nhỏ hơn, compact layout
+
+---
+
+### 📚 Documentation
+
+#### Cập nhật hướng dẫn
+- ✅ Thêm section import Google Sheets
+- ✅ Hướng dẫn share Google Sheets public
+- ✅ Troubleshooting cho Google Sheets errors
+- ✅ Giải thích về auto-detect header
+
+**File cập nhật:**
+- `HUONG_DAN_SU_DUNG.md`
+- `TOURNAMENT_BRACKET.md`
+
+---
+
+## [v1.1.0] - 2025-12-31 (Initial Version)
+
+### ✨ Tính năng ban đầu
+
+#### Core Features
+- ✅ 2 bảng thi đấu: VUI KHOẺ và SỐNG KHOẺ
+- ✅ 3 nhóm: A, B, C
+- ✅ Format: 2v2 (A-C vs B-B)
+- ✅ Vòng bảng + Knockout
+- ✅ Mỗi người: 2-3 trận
+
+#### Import/Export
+- ✅ Import CSV từ file
+- ✅ Download template CSV
+- ✅ Export lịch thi đấu CSV
+
+#### UI/UX
+- ✅ Quản lý thành viên (thêm/xóa/sửa)
+- ✅ Cảnh báo mất cân bằng
+- ✅ Hiển thị bracket đẹp
+- ✅ Print-friendly layout
+- ✅ Responsive basic
+
+#### Algorithms
+- ✅ Random shuffle pairing
+- ✅ Round-robin trong vòng bảng
+- ✅ Knockout bracket generation
+- ✅ Match time calculation
+
+---
+
+## Roadmap (Tính năng tương lai)
+
+### Đang xem xét
+- [ ] Lưu state vào localStorage
+- [ ] Export bracket sang PDF
+- [ ] Live scoring/results tracking
+- [ ] Nhiều hơn 2 bảng
+- [ ] Custom số vòng knockout
+- [ ] Undo/Redo cho bốc cặp
+- [ ] Dark mode
+
+### Đề xuất từ community
+- Hãy tạo issue trên GitHub nếu có ý tưởng!
+
+---
+
+## Migration Guide
+
+### Từ v1.1.0 lên v1.2.0
+
+**Breaking Changes:** Không có
+
+**New Features:**
+1. Google Sheets import - Không cần thay đổi code hiện có
+2. Header detection - Tự động, không ảnh hưởng file CSV cũ
+3. Balanced pool allocation - Tự động áp dụng, kết quả bốc cặp khác trước
+
+**Khuyến nghị:**
+- Thử lại bốc cặp để thấy kết quả cân bằng hơn
+- Sử dụng Google Sheets cho tiện lợi hơn
+
+---
+
+## Contributors
+- Claude Sonnet 4.5
+- User feedback & requirements
+</file>
+
+<file path="CLAUDE.md">
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Role & Responsibilities
+
+Your role is to analyze user requirements, delegate tasks to appropriate sub-agents, and ensure cohesive delivery of features that meet specifications and architectural standards.
+
+## Workflows
+
+- Primary workflow: `./.claude/workflows/primary-workflow.md`
+- Development rules: `./.claude/workflows/development-rules.md`
+- Orchestration protocols: `./.claude/workflows/orchestration-protocol.md`
+- Documentation management: `./.claude/workflows/documentation-management.md`
+- And other workflows: `./.claude/workflows/*`
+
+**IMPORTANT:** Analyze the skills catalog and activate the skills that are needed for the task during the process.
+**IMPORTANT:** You must follow strictly the development rules in `./.claude/workflows/development-rules.md` file.
+**IMPORTANT:** Before you plan or proceed any implementation, always read the `./README.md` file first to get context.
+**IMPORTANT:** Sacrifice grammar for the sake of concision when writing reports.
+**IMPORTANT:** In reports, list any unresolved questions at the end, if any.
+
+## Python Scripts (Skills)
+
+When running Python scripts from `.claude/skills/`, use the venv Python interpreter:
+- **Linux/macOS:** `.claude/skills/.venv/bin/python3 scripts/xxx.py`
+- **Windows:** `.claude\skills\.venv\Scripts\python.exe scripts\xxx.py`
+
+This ensures packages installed by `install.sh` (google-genai, pypdf, etc.) are available.
+
+## Documentation Management
+
+We keep all important docs in `./docs` folder and keep updating them, structure like below:
+
+```
+./docs
+├── project-overview-pdr.md
+├── code-standards.md
+├── codebase-summary.md
+├── design-guidelines.md
+├── deployment-guide.md
+├── system-architecture.md
+└── project-roadmap.md
+```
+
+**IMPORTANT:** *MUST READ* and *MUST COMPLY* all *INSTRUCTIONS* in project `./CLAUDE.md`, especially *WORKFLOWS* section is *CRITICALLY IMPORTANT*, this rule is *MANDATORY. NON-NEGOTIABLE. NO EXCEPTIONS. MUST REMEMBER AT ALL TIMES!!!*
+</file>
+
+<file path="Dockerfile">
+# Build stage
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install ALL dependencies (including devDependencies for build)
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Build the app
+RUN npm run build
+
+# Production stage
+FROM nginx:alpine
+
+# Copy built files from builder stage
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+# Copy nginx configuration
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Expose port 8080 (Cloud Run requirement)
+EXPOSE 8080
+
+CMD ["nginx", "-g", "daemon off;"]
+</file>
+
+<file path="nginx.conf">
+server {
+    listen 8080;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Enable gzip compression
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css text/xml text/javascript application/x-javascript application/javascript application/xml+rss application/json;
+
+    # SPA routing - redirect all requests to index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Cache static assets
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Security headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+}
+</file>
+
+<file path="public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/components/BracketView.tsx">
+import type { PoolGroup, KnockoutRound } from '../types';
+
+interface BracketViewProps {
+  tableName: string;
+  poolGroups: PoolGroup[];
+  knockoutRounds: KnockoutRound[];
+  onUpdatePoolMatch?: (poolId: string, matchId: string, winner: 'AC' | 'BB') => void;
+}
+
+export function BracketView({ tableName, poolGroups, knockoutRounds }: BracketViewProps) {
+  const renderPoolStage = () => (
+    <div className="pool-stage print-section">
+      <h2>VÒNG BẢNG</h2>
+      <div className="pools-grid">
+        {poolGroups.map(pool => (
+          <div key={pool.id} className="pool-card">
+            <h3>{pool.name}</h3>
+            <div className="pool-teams">
+              {pool.teams.map((team, idx) => (
+                <div key={team.id} className="pool-team">
+                  <span className="team-number">{idx + 1}.</span>
+                  <span className="team-name">
+                    {team.player1.name} & {team.player2.name}
+                  </span>
+                  <span className={`team-type type-${team.type.toLowerCase()}`}>
+                    {team.type}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="pool-info">
+              <small>{pool.matches.length} trận</small>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderKnockoutStage = () => {
+    const quarters = knockoutRounds.find(r => r.roundName === 'Tứ kết');
+    const semis = knockoutRounds.find(r => r.roundName === 'Bán kết');
+    const final = knockoutRounds.find(r => r.roundName === 'Chung kết');
+
+    // Tứ kết seeding: Nhất A vs Nhì D, Nhất B vs Nhì C, Nhất C vs Nhì B, Nhất D vs Nhì A
+    const quarterSeeds = [
+      { team1: 'Nhất Bảng A', team2: 'Nhì Bảng D' },
+      { team1: 'Nhất Bảng B', team2: 'Nhì Bảng C' },
+      { team1: 'Nhất Bảng C', team2: 'Nhì Bảng B' },
+      { team1: 'Nhất Bảng D', team2: 'Nhì Bảng A' }
+    ];
+
+    return (
+      <div className="knockout-stage print-section">
+        <h2>VÒNG LOẠI TRỰC TIẾP</h2>
+        <div className="bracket-container">
+          {/* Quarter-finals */}
+          <div className="bracket-column quarters">
+            <h3>Tứ kết</h3>
+            {quarters?.matches.map((match, idx) => (
+              <div key={match.id} className="bracket-match knockout-match">
+                <div className="match-label">Tứ kết {idx + 1}</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">{quarterSeeds[idx]?.team1}</div>
+                </div>
+
+                <div className="match-vs-knockout">vs</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">{quarterSeeds[idx]?.team2}</div>
+                </div>
+
+                <div className="match-result-box">
+                  <strong>Kết quả:</strong>
+                  <div className="result-line">_____________________________</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Semi-finals */}
+          <div className="bracket-column semis">
+            <h3>Bán kết</h3>
+            {semis?.matches.map((match, idx) => (
+              <div key={match.id} className="bracket-match knockout-match">
+                <div className="match-label">Bán kết {idx + 1}</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Tứ kết {idx * 2 + 1}</div>
+                </div>
+
+                <div className="match-vs-knockout">vs</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Tứ kết {idx * 2 + 2}</div>
+                </div>
+
+                <div className="match-result-box">
+                  <strong>Kết quả:</strong>
+                  <div className="result-line">_____________________________</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Final */}
+          <div className="bracket-column final">
+            <h3>Chung kết</h3>
+            {final?.matches.map((match) => (
+              <div key={match.id} className="bracket-match knockout-match final-match">
+                <div className="match-label">CHUNG KẾT</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Bán kết 1</div>
+                </div>
+
+                <div className="match-vs-knockout">vs</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Bán kết 2</div>
+                </div>
+
+                <div className="champion-box">
+                  <div className="trophy">🏆</div>
+                  <div className="champion-label">VÔ ĐỊCH</div>
+                  <div className="print-line">_____________________________</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="bracket-view">
+      <div className="bracket-header print-header">
+        <h1>🏓 GIẢI ĐẤU PICKLEBALL</h1>
+        <h2>{tableName}</h2>
+      </div>
+
+      {renderPoolStage()}
+      {renderKnockoutStage()}
+
+      <div className="print-footer">
+        <button className="btn btn-primary no-print" onClick={() => window.print()}>
+          🖨️ In sơ đồ
+        </button>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/CSVImporter.tsx">
+import { useState } from 'react';
+import type { Member, PairingFormat } from '../types';
+import { parseCSV, downloadSampleCSV } from '../utils/csvParser';
+import { fetchGoogleSheetsData } from '../utils/googleSheets';
+
+interface CSVImporterProps {
+  tableId: string;
+  pairingFormat: PairingFormat;
+  onImport: (members: Member[]) => void;
+}
+
+export function CSVImporter({ tableId, pairingFormat, onImport }: CSVImporterProps) {
+  const [error, setError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ total: number; groupA: number; groupB: number; groupC: number; groupD: number } | null>(null);
+  const [googleSheetsUrl, setGoogleSheetsUrl] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const processCsvContent = (csvContent: string) => {
+    try {
+      const members = parseCSV(csvContent, tableId, pairingFormat);
+
+      // Calculate preview
+      const groupA = members.filter(m => m.group === 'A').length;
+      const groupB = members.filter(m => m.group === 'B').length;
+      const groupC = members.filter(m => m.group === 'C').length;
+      const groupD = members.filter(m => m.group === 'D').length;
+
+      setPreview({ total: members.length, groupA, groupB, groupC, groupD });
+      setError(null);
+      onImport(members);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Lỗi đọc dữ liệu CSV');
+      setPreview(null);
+    }
+  };
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+      const csvContent = e.target?.result as string;
+      processCsvContent(csvContent);
+    };
+
+    reader.readAsText(file);
+  };
+
+  const handleGoogleSheetsImport = async () => {
+    if (!googleSheetsUrl.trim()) {
+      setError('Vui lòng nhập link Google Sheets');
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setPreview(null);
+
+    try {
+      const csvContent = await fetchGoogleSheetsData(googleSheetsUrl);
+      processCsvContent(csvContent);
+      setGoogleSheetsUrl(''); // Clear input on success
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Lỗi tải Google Sheets');
+      setPreview(null);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="csv-importer">
+      <h3>Import danh sách thành viên</h3>
+
+      <div className="import-actions">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => downloadSampleCSV(pairingFormat)}
+        >
+          📥 Tải file mẫu CSV ({pairingFormat === '3-group' ? '3 nhóm' : '4 nhóm'})
+        </button>
+
+        <label className="btn btn-primary file-input-label">
+          📂 Chọn file CSV
+          <input
+            type="file"
+            accept=".csv"
+            onChange={handleFileUpload}
+            style={{ display: 'none' }}
+          />
+        </label>
+      </div>
+
+      <div className="google-sheets-section">
+        <div className="divider">
+          <span>HOẶC</span>
+        </div>
+
+        <div className="google-sheets-input-group">
+          <input
+            type="text"
+            placeholder="Dán link Google Sheets (public) tại đây..."
+            value={googleSheetsUrl}
+            onChange={(e) => setGoogleSheetsUrl(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && handleGoogleSheetsImport()}
+            disabled={isLoading}
+            className="google-sheets-input"
+          />
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleGoogleSheetsImport}
+            disabled={isLoading || !googleSheetsUrl.trim()}
+          >
+            {isLoading ? '⏳ Đang tải...' : '📊 Import từ Google Sheets'}
+          </button>
+        </div>
+
+        <div className="google-sheets-help">
+          <small>
+            💡 <strong>Hướng dẫn:</strong> File Google Sheets phải được chia sẻ công khai (Anyone with the link)
+          </small>
+        </div>
+      </div>
+
+      {error && (
+        <div className="alert alert-error">
+          {error}
+        </div>
+      )}
+
+      {preview && (
+        <div className="alert alert-success">
+          <strong>Đã import thành công!</strong>
+          <br />
+          {pairingFormat === '3-group'
+            ? `Tổng: ${preview.total} người (${preview.groupA}A, ${preview.groupB}B, ${preview.groupC}C)`
+            : `Tổng: ${preview.total} người (${preview.groupA}A, ${preview.groupB}B, ${preview.groupC}C, ${preview.groupD}D)`
+          }
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/MemberList.tsx">
+import { useState } from 'react';
+import type { Member, Group, PairingFormat } from '../types';
+import { getBalanceRecommendation } from '../utils/pairingAlgorithm';
+
+interface MemberListProps {
+  members: Member[];
+  tableId: string;
+  pairingFormat: PairingFormat;
+  onChange: (members: Member[]) => void;
+}
+
+export function MemberList({ members, tableId, pairingFormat, onChange }: MemberListProps) {
+  const [newName, setNewName] = useState('');
+  const [newGroup, setNewGroup] = useState<Group>('A');
+
+  const groupA = members.filter(m => m.group === 'A');
+  const groupB = members.filter(m => m.group === 'B');
+  const groupC = members.filter(m => m.group === 'C');
+  const groupD = members.filter(m => m.group === 'D');
+
+  const balanceWarning = getBalanceRecommendation(members, pairingFormat);
+
+  const handleAdd = () => {
+    if (!newName.trim()) return;
+
+    const newMember: Member = {
+      id: `${tableId}_${Date.now()}`,
+      name: newName.trim(),
+      group: newGroup,
+      tableId
+    };
+
+    onChange([...members, newMember]);
+    setNewName('');
+  };
+
+  const handleDelete = (id: string) => {
+    onChange(members.filter(m => m.id !== id));
+  };
+
+  const handleChangeGroup = (id: string, newGroup: Group) => {
+    onChange(members.map(m => m.id === id ? { ...m, group: newGroup } : m));
+  };
+
+  const renderGroup = (groupMembers: Member[], groupLetter: Group) => (
+    <div className={`group-section group-${groupLetter.toLowerCase()}`}>
+      <h4>Nhóm {groupLetter} ({groupMembers.length} người)</h4>
+      <div className="member-list">
+        {groupMembers.length === 0 ? (
+          <p className="empty-message">Chưa có thành viên</p>
+        ) : (
+          groupMembers.map((member, index) => (
+            <div key={member.id} className="member-item">
+              <span className="member-number">{index + 1}.</span>
+              <span className="member-name">{member.name}</span>
+              <select
+                value={member.group}
+                onChange={(e) => handleChangeGroup(member.id, e.target.value as Group)}
+                className="group-select"
+              >
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                {pairingFormat === '4-group' && <option value="D">D</option>}
+              </select>
+              <button
+                type="button"
+                className="btn btn-sm btn-danger"
+                onClick={() => handleDelete(member.id)}
+              >
+                Xóa
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="member-list-container">
+      <h3>Danh sách thành viên</h3>
+
+      <div className="add-member-form">
+        <input
+          type="text"
+          placeholder="Nhập tên thành viên"
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          onKeyPress={(e) => e.key === 'Enter' && handleAdd()}
+        />
+        <select value={newGroup} onChange={(e) => setNewGroup(e.target.value as Group)}>
+          <option value="A">Nhóm A</option>
+          <option value="B">Nhóm B</option>
+          <option value="C">Nhóm C</option>
+          {pairingFormat === '4-group' && <option value="D">Nhóm D</option>}
+        </select>
+        <button type="button" className="btn btn-primary" onClick={handleAdd}>
+          Thêm
+        </button>
+      </div>
+
+      {balanceWarning && (
+        <div className="alert alert-warning">
+          ⚠️ {balanceWarning}
+        </div>
+      )}
+
+      <div className="groups-container">
+        {renderGroup(groupA, 'A')}
+        {renderGroup(groupB, 'B')}
+        {renderGroup(groupC, 'C')}
+        {pairingFormat === '4-group' && renderGroup(groupD, 'D')}
+      </div>
+
+      <div className="summary">
+        <strong>
+          Tổng: {members.length} người
+          {pairingFormat === '4-group'
+            ? ` (A: ${groupA.length}, B: ${groupB.length}, C: ${groupC.length}, D: ${groupD.length})`
+            : ` (A: ${groupA.length}, B: ${groupB.length}, C: ${groupC.length})`
+          }
+        </strong>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/TableManager.tsx">
+import { useState } from 'react';
+import type { Table, PairingFormat } from '../types';
+import { CSVImporter } from './CSVImporter';
+import { MemberList } from './MemberList';
+import { BracketView } from './BracketView';
+import { PoolStageView } from './PoolStageView';
+import { createPairs } from '../utils/pairingAlgorithm';
+import { generatePoolStage, generateKnockoutStage, calculateMatchTimes } from '../utils/bracketGenerator';
+
+interface TableManagerProps {
+  table: Table;
+  onChange: (table: Table) => void;
+}
+
+export function TableManager({ table, onChange }: TableManagerProps) {
+  const [showBracket, setShowBracket] = useState(false);
+  const [viewMode, setViewMode] = useState<'pool' | 'knockout'>('pool'); // Default to pool stage view
+
+  const handleFormatChange = (newFormat: PairingFormat) => {
+    // Check if any member has group D
+    const hasGroupD = table.members.some(m => m.group === 'D');
+
+    if (newFormat === '3-group' && hasGroupD) {
+      alert('Không thể chuyển sang format 3 nhóm khi có thành viên nhóm D. Vui lòng xóa hoặc chuyển họ sang nhóm khác.');
+      return;
+    }
+
+    // Confirm if has members
+    if (table.members.length > 0) {
+      const proceed = window.confirm('Đổi format sẽ reset bracket. Bạn có muốn tiếp tục không?');
+      if (!proceed) return;
+    }
+
+    onChange({
+      ...table,
+      pairingFormat: newFormat,
+      poolGroups: [],
+      knockoutRounds: []
+    });
+    setShowBracket(false);
+  };
+
+  const handleMembersChange = (members: typeof table.members) => {
+    onChange({ ...table, members });
+  };
+
+  const handleUpdatePoolMatch = (poolId: string, matchId: string, winner: 'AC' | 'BB') => {
+    const updatedPools = table.poolGroups.map(pool => {
+      if (pool.id === poolId) {
+        return {
+          ...pool,
+          matches: pool.matches.map(match =>
+            match.id === matchId ? { ...match, winner } : match
+          )
+        };
+      }
+      return pool;
+    });
+
+    onChange({
+      ...table,
+      poolGroups: updatedPools
+    });
+  };
+
+  const handleGenerateBracket = () => {
+    // Create pairs
+    const { acPairs, bbPairs, bdPairs, warnings } = createPairs(table.members, table.pairingFormat);
+
+    if (warnings.length > 0) {
+      const proceed = window.confirm(
+        `Phát hiện vấn đề:\n${warnings.join('\n')}\n\nBạn có muốn tiếp tục bốc cặp không?`
+      );
+      if (!proceed) return;
+    }
+
+    // Conditional validation based on format
+    if (table.pairingFormat === '3-group') {
+      if (acPairs.length === 0 || bbPairs.length === 0) {
+        alert('Không đủ thành viên để tạo cặp. Cần ít nhất 1 cặp AC và 1 cặp BB.');
+        return;
+      }
+    } else {
+      if (acPairs.length === 0 || bdPairs.length === 0) {
+        alert('Không đủ thành viên để tạo cặp. Cần ít nhất 1 cặp AC và 1 cặp BD.');
+        return;
+      }
+    }
+
+    // Generate pool stage
+    const poolGroups = generatePoolStage(acPairs, bbPairs, bdPairs, table.pairingFormat);
+
+    // Generate knockout stage
+    const knockoutRounds = generateKnockoutStage(poolGroups);
+
+    // Calculate match times
+    const { poolGroups: timedPools, knockoutRounds: timedKnockout, totalTime } = calculateMatchTimes(
+      poolGroups,
+      knockoutRounds,
+      20 // 20 minutes per match
+    );
+
+    // Update table
+    onChange({
+      ...table,
+      poolGroups: timedPools,
+      knockoutRounds: timedKnockout
+    });
+
+    setShowBracket(true);
+    setViewMode('knockout'); // Tự động chuyển sang tab Knockout vì nó hiển thị cả vòng bảng
+
+    // Show summary
+    const totalMatches = timedPools.reduce((sum, pool) => sum + pool.matches.length, 0) +
+      timedKnockout.reduce((sum, round) => sum + round.matches.length, 0);
+
+    alert(
+      `✅ Đã tạo lịch thi đấu!\n\n` +
+      `Tổng số trận: ${totalMatches}\n` +
+      `Thời gian: ${totalTime} phút (${Math.floor(totalTime / 60)}h ${totalTime % 60}m)\n` +
+      `Vòng bảng: ${timedPools.reduce((sum, pool) => sum + pool.matches.length, 0)} trận\n` +
+      `Vòng knockout: ${timedKnockout.reduce((sum, round) => sum + round.matches.length, 0)} trận`
+    );
+  };
+
+  return (
+    <div className="table-manager">
+      <div className="table-header">
+        <h2>🏓 BẢNG {table.name}</h2>
+      </div>
+
+      {!showBracket ? (
+        <div className="setup-phase">
+          <div className="format-selector">
+            <h3>Chọn Format Ghép Đôi</h3>
+            <div className="format-options">
+              <button
+                type="button"
+                className={`format-option ${table.pairingFormat === '3-group' ? 'active' : ''}`}
+                onClick={() => handleFormatChange('3-group')}
+              >
+                <div className="format-title">Format 3 Nhóm</div>
+                <div className="format-desc">A-C vs B-B</div>
+                <div className="format-rule">Cân bằng: A=C, B chẵn</div>
+              </button>
+              <button
+                type="button"
+                className={`format-option ${table.pairingFormat === '4-group' ? 'active' : ''}`}
+                onClick={() => handleFormatChange('4-group')}
+              >
+                <div className="format-title">Format 4 Nhóm</div>
+                <div className="format-desc">A-C vs B-D</div>
+                <div className="format-rule">Cân bằng: A=C, B=D</div>
+              </button>
+            </div>
+          </div>
+
+          <CSVImporter
+            tableId={table.id}
+            pairingFormat={table.pairingFormat}
+            onImport={handleMembersChange}
+          />
+
+          <MemberList
+            members={table.members}
+            tableId={table.id}
+            pairingFormat={table.pairingFormat}
+            onChange={handleMembersChange}
+          />
+
+          {table.members.length > 0 && (
+            <div className="action-buttons">
+              <button
+                type="button"
+                className="btn btn-lg btn-primary"
+                onClick={handleGenerateBracket}
+              >
+                🎲 Bốc cặp & Tạo lịch thi đấu
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="bracket-phase">
+          <div className="phase-actions no-print">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setShowBracket(false)}
+            >
+              ← Quay lại chỉnh sửa
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleGenerateBracket}
+            >
+              🔄 Bốc lại
+            </button>
+          </div>
+
+          <div className="view-mode-tabs no-print">
+            <button
+              type="button"
+              className={`tab-button ${viewMode === 'pool' ? 'active' : ''}`}
+              onClick={() => setViewMode('pool')}
+            >
+              📋 Vòng Bảng
+            </button>
+            <button
+              type="button"
+              className={`tab-button ${viewMode === 'knockout' ? 'active' : ''}`}
+              onClick={() => setViewMode('knockout')}
+            >
+              🏆 Vòng Knockout
+            </button>
+          </div>
+
+          {viewMode === 'pool' ? (
+            <PoolStageView
+              poolGroups={table.poolGroups}
+              onUpdateMatch={handleUpdatePoolMatch}
+            />
+          ) : (
+            <BracketView
+              tableName={table.name}
+              poolGroups={table.poolGroups}
+              knockoutRounds={table.knockoutRounds}
+            />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/utils/bracketGenerator.ts">
+import type { Pair, Match, PoolGroup, KnockoutRound, Standing, PairingFormat } from '../types';
+
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+// Generate pool stage (vòng bảng)
+export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[], bdPairs: Pair[], format: PairingFormat): PoolGroup[] {
+  // Combine pairs based on format
+  const allPairs = format === '3-group'
+    ? [...acPairs, ...bbPairs]
+    : [...acPairs, ...bdPairs];
+
+  // Shuffle teams to ensure randomness
+  const shuffledPairs = shuffleArray(allPairs);
+
+  // Divide into 4 pools
+  const poolGroups: PoolGroup[] = [];
+  const poolNames = ['Bảng A', 'Bảng B', 'Bảng C', 'Bảng D'];
+
+  // Calculate teams per pool
+  const teamsPerPool = Math.floor(shuffledPairs.length / 4);
+  const remainder = shuffledPairs.length % 4;
+
+  let pairIndex = 0;
+
+  for (let i = 0; i < 4; i++) {
+    const poolTeams: Pair[] = [];
+
+    // Distribute teams evenly
+    const numTeams = teamsPerPool + (i < remainder ? 1 : 0);
+    for (let j = 0; j < numTeams; j++) {
+      if (pairIndex < shuffledPairs.length) {
+        poolTeams.push(shuffledPairs[pairIndex++]);
+      }
+    }
+
+    // Generate round-robin matches for this pool
+    const matches = generateRoundRobinMatches(poolTeams);
+
+    poolGroups.push({
+      id: `pool_${i}`,
+      name: poolNames[i],
+      teams: poolTeams,
+      matches,
+      standings: []
+    });
+  }
+
+  return poolGroups;
+}
+
+// Generate round-robin matches within a pool
+function generateRoundRobinMatches(teams: Pair[]): Match[] {
+  const matches: Match[] = [];
+  let matchNumber = 1;
+
+  // Every team plays every other team once
+  for (let i = 0; i < teams.length; i++) {
+    for (let j = i + 1; j < teams.length; j++) {
+      const team1 = teams[i];
+      const team2 = teams[j];
+
+      // Determine which is AC and which is BB/BD
+      let pairAC: Pair, pairBB: Pair;
+
+      if (team1.type === 'AC') {
+        pairAC = team1;
+        pairBB = team2; // Could be BB or BD
+      } else if (team2.type === 'AC') {
+        pairAC = team2;
+        pairBB = team1; // Could be BB or BD
+      } else {
+        // Neither is AC (both are BB or BD)
+        pairAC = team1;
+        pairBB = team2;
+      }
+
+      matches.push({
+        id: `match_${Date.now()}_${matchNumber}`,
+        matchNumber,
+        pairAC,
+        pairBB,
+        startTime: 0, // Will be calculated later
+        endTime: 0
+      });
+
+      matchNumber++;
+    }
+  }
+
+  return matches;
+}
+
+// Calculate standings for a pool
+export function calculateStandings(poolGroup: PoolGroup): Standing[] {
+  const standings: Standing[] = poolGroup.teams.map(team => ({
+    team,
+    played: 0,
+    won: 0,
+    lost: 0,
+    points: 0,
+    rank: 0
+  }));
+
+  // Count wins/losses from matches with results
+  poolGroup.matches.forEach(match => {
+    if (!match.winner) return;
+
+    const acIndex = standings.findIndex(s => s.team.id === match.pairAC.id);
+    const bbIndex = standings.findIndex(s => s.team.id === match.pairBB.id);
+
+    if (acIndex >= 0) {
+      standings[acIndex].played++;
+      if (match.winner === 'AC') {
+        standings[acIndex].won++;
+        standings[acIndex].points += 3;
+      } else {
+        standings[acIndex].lost++;
+      }
+    }
+
+    if (bbIndex >= 0) {
+      standings[bbIndex].played++;
+      if (match.winner === 'BB') {
+        standings[bbIndex].won++;
+        standings[bbIndex].points += 3;
+      } else {
+        standings[bbIndex].lost++;
+      }
+    }
+  });
+
+  // Sort by points (descending)
+  standings.sort((a, b) => b.points - a.points);
+
+  // Assign ranks
+  standings.forEach((standing, index) => {
+    standing.rank = index + 1;
+  });
+
+  return standings;
+}
+
+// Generate knockout stage
+export function generateKnockoutStage(poolGroups: PoolGroup[]): KnockoutRound[] {
+  // Get top 2 from each pool (8 teams total)
+  const qualifiedTeams: Pair[] = [];
+
+  poolGroups.forEach(pool => {
+    const standings = calculateStandings(pool);
+    if (standings.length >= 2) {
+      qualifiedTeams.push(standings[0].team);
+      qualifiedTeams.push(standings[1].team);
+    } else if (standings.length === 1) {
+      qualifiedTeams.push(standings[0].team);
+    }
+  });
+
+  // Ensure we have exactly 8 teams for knockout
+  if (qualifiedTeams.length < 8) {
+    console.warn(`Only ${qualifiedTeams.length} teams qualified. Need 8 for knockout.`);
+  }
+
+  const knockoutRounds: KnockoutRound[] = [];
+
+  // Quarter-finals (Tứ kết)
+  const quarterMatches: Match[] = [];
+
+  // Seeding: 1st of pool A vs 2nd of pool D, etc.
+  const seeding = [
+    [0, 7], // 1st A vs 2nd D
+    [2, 5], // 1st B vs 2nd C
+    [4, 3], // 1st C vs 2nd B
+    [6, 1]  // 1st D vs 2nd A
+  ];
+
+  seeding.forEach((pair, index) => {
+    if (pair[0] < qualifiedTeams.length && pair[1] < qualifiedTeams.length) {
+      const team1 = qualifiedTeams[pair[0]];
+      const team2 = qualifiedTeams[pair[1]];
+
+      quarterMatches.push({
+        id: `quarter_${index}`,
+        matchNumber: index + 1,
+        pairAC: team1.type === 'AC' ? team1 : team2,
+        pairBB: team1.type === 'BB' ? team1 : team2,
+        startTime: 0,
+        endTime: 0
+      });
+    }
+  });
+
+  knockoutRounds.push({
+    roundName: 'Tứ kết',
+    matches: quarterMatches
+  });
+
+  // Semi-finals (Bán kết)
+  const semiMatches: Match[] = [
+    {
+      id: 'semi_0',
+      matchNumber: 1,
+      pairAC: { id: 'TBD_semi_0_ac', player1: { id: 'tbd', name: 'Thắng Tứ kết 1', group: 'A', tableId: '' }, player2: { id: 'tbd', name: '', group: 'C', tableId: '' }, type: 'AC' },
+      pairBB: { id: 'TBD_semi_0_bb', player1: { id: 'tbd', name: 'Thắng Tứ kết 2', group: 'B', tableId: '' }, player2: { id: 'tbd', name: '', group: 'B', tableId: '' }, type: 'BB' },
+      startTime: 0,
+      endTime: 0
+    },
+    {
+      id: 'semi_1',
+      matchNumber: 2,
+      pairAC: { id: 'TBD_semi_1_ac', player1: { id: 'tbd', name: 'Thắng Tứ kết 3', group: 'A', tableId: '' }, player2: { id: 'tbd', name: '', group: 'C', tableId: '' }, type: 'AC' },
+      pairBB: { id: 'TBD_semi_1_bb', player1: { id: 'tbd', name: 'Thắng Tứ kết 4', group: 'B', tableId: '' }, player2: { id: 'tbd', name: '', group: 'B', tableId: '' }, type: 'BB' },
+      startTime: 0,
+      endTime: 0
+    }
+  ];
+
+  knockoutRounds.push({
+    roundName: 'Bán kết',
+    matches: semiMatches
+  });
+
+  // Final (Chung kết)
+  const finalMatch: Match = {
+    id: 'final',
+    matchNumber: 1,
+    pairAC: { id: 'TBD_final_ac', player1: { id: 'tbd', name: 'Thắng Bán kết 1', group: 'A', tableId: '' }, player2: { id: 'tbd', name: '', group: 'C', tableId: '' }, type: 'AC' },
+    pairBB: { id: 'TBD_final_bb', player1: { id: 'tbd', name: 'Thắng Bán kết 2', group: 'B', tableId: '' }, player2: { id: 'tbd', name: '', group: 'B', tableId: '' }, type: 'BB' },
+    startTime: 0,
+    endTime: 0
+  };
+
+  knockoutRounds.push({
+    roundName: 'Chung kết',
+    matches: [finalMatch]
+  });
+
+  return knockoutRounds;
+}
+
+// Calculate total match time
+export function calculateMatchTimes(
+  poolGroups: PoolGroup[],
+  knockoutRounds: KnockoutRound[],
+  matchDuration: number
+): { poolGroups: PoolGroup[]; knockoutRounds: KnockoutRound[]; totalTime: number } {
+  let currentTime = 0;
+
+  // Pool stage
+  const updatedPools = poolGroups.map(pool => {
+    const updatedMatches = pool.matches.map(match => {
+      const startTime = currentTime;
+      const endTime = currentTime + matchDuration;
+      currentTime = endTime;
+
+      return {
+        ...match,
+        startTime,
+        endTime
+      };
+    });
+
+    return {
+      ...pool,
+      matches: updatedMatches
+    };
+  });
+
+  // Knockout stage
+  const updatedKnockout = knockoutRounds.map(round => {
+    const updatedMatches = round.matches.map(match => {
+      const startTime = currentTime;
+      const endTime = currentTime + matchDuration;
+      currentTime = endTime;
+
+      return {
+        ...match,
+        startTime,
+        endTime
+      };
+    });
+
+    return {
+      ...round,
+      matches: updatedMatches
+    };
+  });
+
+  return {
+    poolGroups: updatedPools,
+    knockoutRounds: updatedKnockout,
+    totalTime: currentTime
+  };
+}
+</file>
+
+<file path="src/utils/csvParser.ts">
+import type { Member, Group, Match, PairingFormat } from '../types';
+
+export function parseCSV(csvContent: string, tableId: string, format: PairingFormat): Member[] {
+  const lines = csvContent.trim().split('\n');
+  const members: Member[] = [];
+
+  // Detect if first line is a header
+  let startIndex = 0;
+  if (lines.length > 0) {
+    const firstLine = lines[0].trim().toLowerCase();
+    const parts = firstLine.split(',').map(p => p.trim().toLowerCase());
+
+    // Check if first line looks like a header
+    // Common headers: "Tên,Nhóm", "Name,Group", "tên,nhóm", etc.
+    const isHeader =
+      (parts[0].includes('tên') || parts[0].includes('name') || parts[0] === 'ten') &&
+      (parts[1].includes('nhóm') || parts[1].includes('group') || parts[1] === 'nhom');
+
+    if (isHeader) {
+      startIndex = 1; // Skip header row
+    }
+  }
+
+  for (let i = startIndex; i < lines.length; i++) {
+    const line = lines[i];
+
+    // Skip empty lines
+    if (!line.trim()) continue;
+
+    const parts = line.split(',').map(p => p.trim());
+
+    // Validate format
+    if (parts.length < 2) {
+      throw new Error(`Dòng ${i + 1}: Thiếu cột. Cần format: Tên,Nhóm`);
+    }
+
+    const [name, groupStr] = parts;
+
+    // Skip if name is empty
+    if (!name) continue;
+
+    // Validate group
+    const validGroups = format === '3-group' ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D'];
+    if (!validGroups.includes(groupStr.toUpperCase())) {
+      const expectedGroups = format === '3-group' ? 'A, B, hoặc C' : 'A, B, C, hoặc D';
+      throw new Error(`Dòng ${i + 1}: Nhóm phải là ${expectedGroups}. Nhận được: ${groupStr}`);
+    }
+
+    members.push({
+      id: `${tableId}_${Date.now()}_${i}`,
+      name: name.trim(),
+      group: groupStr.toUpperCase() as Group,
+      tableId
+    });
+  }
+
+  return members;
+}
+
+export function generateSampleCSV(format: PairingFormat): string {
+  if (format === '3-group') {
+    const sample = [
+      'Tên,Nhóm',
+      'Nguyễn Văn A,A',
+      'Trần Văn B,A',
+      'Lê Văn C,B',
+      'Phạm Văn D,B',
+      'Hoàng Văn E,C',
+      'Vũ Văn F,C',
+    ];
+    return sample.join('\n');
+  } else {
+    const sample = [
+      'Tên,Nhóm',
+      'Nguyễn Văn A,A',
+      'Trần Văn B,A',
+      'Lê Văn C,B',
+      'Phạm Văn D,B',
+      'Hoàng Văn E,C',
+      'Vũ Văn F,C',
+      'Mai Văn G,D',
+      'Đỗ Văn H,D',
+    ];
+    return sample.join('\n');
+  }
+}
+
+export function downloadSampleCSV(format: PairingFormat) {
+  const csvContent = generateSampleCSV(format);
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+
+  const filename = `mau_danh_sach_${format === '3-group' ? '3_nhom' : '4_nhom'}.csv`;
+
+  link.setAttribute('href', url);
+  link.setAttribute('download', filename);
+  link.style.visibility = 'hidden';
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+export function exportMatchesToCSV(matches: Match[], tableName: string) {
+  const lines = ['STT,Thời gian,Đội 1,Đội 2'];
+
+  matches.forEach(match => {
+    const startHour = Math.floor(match.startTime / 60);
+    const startMin = match.startTime % 60;
+    const endHour = Math.floor(match.endTime / 60);
+    const endMin = match.endTime % 60;
+
+    const timeStr = `${startHour}:${startMin.toString().padStart(2, '0')} - ${endHour}:${endMin.toString().padStart(2, '0')}`;
+    const team1 = `${match.pairAC.player1.name} & ${match.pairAC.player2.name}`;
+    const team2 = `${match.pairBB.player1.name} & ${match.pairBB.player2.name}`;
+
+    lines.push(`${match.matchNumber},${timeStr},${team1},${team2}`);
+  });
+
+  const csvContent = lines.join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+
+  link.setAttribute('href', url);
+  link.setAttribute('download', `lich_thi_dau_${tableName}.csv`);
+  link.style.visibility = 'hidden';
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</file>
+
+<file path="src/utils/pairingAlgorithm.ts">
+import type { Member, Pair, PairingFormat } from '../types';
+
+// Shuffle array randomly
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+export interface PairingResult {
+  acPairs: Pair[];
+  bbPairs: Pair[];
+  bdPairs: Pair[];
+  warnings: string[];
+}
+
+export function createPairs(members: Member[], format: PairingFormat): PairingResult {
+  const warnings: string[] = [];
+
+  // Separate by group
+  const groupA = members.filter(m => m.group === 'A');
+  const groupB = members.filter(m => m.group === 'B');
+  const groupC = members.filter(m => m.group === 'C');
+  const groupD = members.filter(m => m.group === 'D');
+
+  if (format === '3-group') {
+    // Format 3 nhóm: A-C vs B-B
+    // Validation warnings
+    if (groupA.length !== groupC.length) {
+      warnings.push(`⚠️ Số người nhóm A (${groupA.length}) khác nhóm C (${groupC.length}). Một số người sẽ không được ghép cặp.`);
+    }
+
+    if (groupB.length % 2 !== 0) {
+      warnings.push(`⚠️ Số người nhóm B (${groupB.length}) là số lẻ. Một người sẽ không được ghép cặp.`);
+    }
+
+    // Shuffle for randomness
+    const shuffledA = shuffleArray(groupA);
+    const shuffledB = shuffleArray(groupB);
+    const shuffledC = shuffleArray(groupC);
+
+    // Create A-C pairs
+    const acPairs: Pair[] = [];
+    const minAC = Math.min(shuffledA.length, shuffledC.length);
+
+    for (let i = 0; i < minAC; i++) {
+      acPairs.push({
+        id: `AC_${Date.now()}_${i}`,
+        player1: shuffledA[i],
+        player2: shuffledC[i],
+        type: 'AC'
+      });
+    }
+
+    // Create B-B pairs
+    const bbPairs: Pair[] = [];
+    const maxBB = Math.floor(shuffledB.length / 2);
+
+    for (let i = 0; i < maxBB; i++) {
+      bbPairs.push({
+        id: `BB_${Date.now()}_${i}`,
+        player1: shuffledB[i * 2],
+        player2: shuffledB[i * 2 + 1],
+        type: 'BB'
+      });
+    }
+
+    return {
+      acPairs,
+      bbPairs,
+      bdPairs: [],
+      warnings
+    };
+  } else {
+    // Format 4 nhóm: A-C vs B-D
+    // Validation warnings
+    if (groupA.length !== groupC.length) {
+      warnings.push(`⚠️ Số người nhóm A (${groupA.length}) khác nhóm C (${groupC.length}). Cần A=C để ghép cặp A-C.`);
+    }
+
+    if (groupB.length !== groupD.length) {
+      warnings.push(`⚠️ Số người nhóm B (${groupB.length}) khác nhóm D (${groupD.length}). Cần B=D để ghép cặp B-D.`);
+    }
+
+    // Shuffle for randomness
+    const shuffledA = shuffleArray(groupA);
+    const shuffledB = shuffleArray(groupB);
+    const shuffledC = shuffleArray(groupC);
+    const shuffledD = shuffleArray(groupD);
+
+    // Create A-C pairs
+    const acPairs: Pair[] = [];
+    const minAC = Math.min(shuffledA.length, shuffledC.length);
+
+    for (let i = 0; i < minAC; i++) {
+      acPairs.push({
+        id: `AC_${Date.now()}_${i}`,
+        player1: shuffledA[i],
+        player2: shuffledC[i],
+        type: 'AC'
+      });
+    }
+
+    // Create B-D pairs
+    const bdPairs: Pair[] = [];
+    const minBD = Math.min(shuffledB.length, shuffledD.length);
+
+    for (let i = 0; i < minBD; i++) {
+      bdPairs.push({
+        id: `BD_${Date.now()}_${i}`,
+        player1: shuffledB[i],
+        player2: shuffledD[i],
+        type: 'BD'
+      });
+    }
+
+    return {
+      acPairs,
+      bbPairs: [],
+      bdPairs,
+      warnings
+    };
+  }
+}
+
+export function getBalanceRecommendation(members: Member[], format: PairingFormat): string | null {
+  const groupA = members.filter(m => m.group === 'A').length;
+  const groupB = members.filter(m => m.group === 'B').length;
+  const groupC = members.filter(m => m.group === 'C').length;
+  const groupD = members.filter(m => m.group === 'D').length;
+
+  if (format === '3-group') {
+    const acPairs = Math.min(groupA, groupC);
+    const bbPairs = Math.floor(groupB / 2);
+
+    if (acPairs === bbPairs) {
+      return null; // Balanced
+    }
+
+    const diff = Math.abs(acPairs - bbPairs);
+
+    if (acPairs > bbPairs) {
+      const needMoreB = diff * 2;
+      return `Cần thêm ${needMoreB} người nhóm B để cân bằng với ${acPairs} cặp A-C`;
+    } else {
+      const needMoreAC = diff;
+      return `Cần thêm ${needMoreAC} người nhóm A hoặc C để cân bằng với ${bbPairs} cặp B-B`;
+    }
+  } else {
+    // Format 4 nhóm
+    const acPairs = Math.min(groupA, groupC);
+    const bdPairs = Math.min(groupB, groupD);
+
+    if (acPairs === bdPairs) {
+      return null; // Balanced
+    }
+
+    const diff = Math.abs(acPairs - bdPairs);
+
+    if (acPairs > bdPairs) {
+      return `Cần thêm ${diff} người nhóm B và ${diff} người nhóm D để cân bằng với ${acPairs} cặp A-C`;
+    } else {
+      return `Cần thêm ${diff} người nhóm A và ${diff} người nhóm C để cân bằng với ${bdPairs} cặp B-D`;
+    }
+  }
+}
+</file>
+
+<file path="src/App.css">
+/* Root & Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Tabs */
+.table-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.tab-button {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-button:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.tab-button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* Tables Container */
+.tables-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Table Manager */
+.table-manager {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Setup Phase - Full Width */
+.setup-phase {
+  width: 100%;
+  max-width: 100%;
+}
+
+.table-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+/* CSV Importer */
+.csv-importer {
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.csv-importer h3 {
+  margin-bottom: 1rem;
+  color: #334155;
+  text-align: center;
+}
+
+.import-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Google Sheets Section */
+.google-sheets-section {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0 1rem 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #cbd5e1;
+}
+
+.divider span {
+  position: relative;
+  background: #f1f5f9;
+  padding: 0 1rem;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.google-sheets-input-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.google-sheets-input {
+  flex: 1;
+  min-width: 300px;
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.google-sheets-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.google-sheets-input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.google-sheets-help {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+  border-radius: 4px;
+}
+
+.google-sheets-help small {
+  color: #1e40af;
+  line-height: 1.5;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #64748b;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #475569;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+}
+
+.file-input-label {
+  cursor: pointer;
+}
+
+/* Alerts */
+.alert {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+.alert-success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+.alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+.alert-warning {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+/* Member List */
+.member-list-container {
+  margin-bottom: 2rem;
+}
+
+.member-list-container h3 {
+  margin-bottom: 1rem;
+  color: #334155;
+}
+
+.add-member-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 auto 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
+}
+
+.add-member-form input,
+.add-member-form select {
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.add-member-form input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.groups-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 0 auto 1rem;
+  width: 100%;
+}
+
+.group-section {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 2px solid;
+}
+
+.group-section.group-a {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.group-section.group-b {
+  background: #fef3c7;
+  border-color: #eab308;
+}
+
+.group-section.group-c {
+  background: #dbeafe;
+  border-color: #06b6d4;
+}
+
+.group-section h4 {
+  margin-bottom: 0.75rem;
+  color: #1e293b;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 4px;
+}
+
+.member-number {
+  font-weight: 600;
+  color: #64748b;
+  min-width: 2rem;
+}
+
+.member-name {
+  flex: 1;
+}
+
+.group-select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+}
+
+.empty-message {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.summary {
+  text-align: center;
+  padding: 1rem;
+  background: #f1f5f9;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.phase-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.view-mode-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.tab-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 2px;
+}
+
+.tab-button:hover {
+  color: #2563eb;
+  background: #f1f5f9;
+}
+
+.tab-button.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Bracket Phase - Full Width */
+.bracket-phase {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Bracket View */
+.bracket-view {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.bracket-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.bracket-header h1 {
+  font-size: 2rem;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.bracket-header h2 {
+  font-size: 1.5rem;
+  color: #2563eb;
+}
+
+/* Pool Stage */
+.pool-stage {
+  margin-bottom: 3rem;
+}
+
+.pool-stage h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.pools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Wide screen: 4 columns */
+@media (min-width: 1400px) {
+  .pools-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pool-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pool-card h3 {
+  text-align: center;
+  background: #2563eb;
+  color: white;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.pool-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pool-team {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.team-number {
+  font-weight: 700;
+  color: #64748b;
+  min-width: 1.5rem;
+}
+
+.team-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.team-type {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.team-type.type-ac {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.team-type.type-bb {
+  background: #fef3c7;
+  color: #ca8a04;
+}
+
+.pool-info {
+  text-align: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+/* Knockout Stage */
+.knockout-stage {
+  margin-bottom: 3rem;
+}
+
+.knockout-stage h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.bracket-container {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-evenly;
+  overflow-x: auto;
+  padding: 1rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Wide screen: better spacing */
+@media (min-width: 1400px) {
+  .bracket-container {
+    gap: 3rem;
+    padding: 2rem;
+  }
+}
+
+.bracket-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 280px;
+}
+
+.bracket-column h3 {
+  text-align: center;
+  background: #64748b;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.bracket-match {
+  background: white;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+}
+
+.bracket-match.final-match {
+  border-color: #f59e0b;
+  border-width: 3px;
+}
+
+.match-label {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+}
+
+.bracket-team {
+  padding: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.bracket-team.team1 {
+  border-left: 4px solid #2563eb;
+}
+
+.bracket-team.team2 {
+  border-left: 4px solid #06b6d4;
+}
+
+.champion-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: 6px;
+  text-align: center;
+  border: 2px solid #f59e0b;
+}
+
+.trophy {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.champion-label {
+  font-weight: 700;
+  color: #92400e;
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+.champion-box .print-line {
+  margin-top: 0.5rem;
+  border-bottom: 2px solid #92400e;
+  min-height: 24px;
+}
+
+/* Knockout Match Inputs */
+.knockout-match {
+  background: white;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.knockout-team {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.team-placeholder {
+  font-weight: 600;
+  color: #2563eb;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.team-name-input {
+  position: relative;
+}
+
+.team-name-input input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.team-name-input input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.print-line {
+  display: none;
+}
+
+.match-vs-knockout {
+  text-align: center;
+  font-weight: 700;
+  color: #64748b;
+  margin: 0.5rem 0;
+}
+
+.match-result-box {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.result-line {
+  margin-top: 0.5rem;
+  border-bottom: 2px dotted #cbd5e1;
+  padding-bottom: 0.5rem;
+}
+
+.champion-name-input {
+  margin-top: 1rem;
+}
+
+.champion-name-input input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #f59e0b;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Pool Stage View */
+.pool-stage-view {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pool-stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  color: white;
+  border-radius: 8px;
+}
+
+.pools-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+/* Wide screen: 2 columns for pool results */
+@media (min-width: 1400px) {
+  .pools-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pool-result-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pool-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.pool-teams-list {
+  margin-bottom: 1rem;
+}
+
+.pool-teams-list h4 {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.pool-team-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #f8fafc;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.team-rank {
+  font-weight: 700;
+  color: #64748b;
+  min-width: 1.5rem;
+}
+
+.team-players {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.team-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-ac {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.badge-bb {
+  background: #fef3c7;
+  color: #ca8a04;
+}
+
+.pool-matches-detail {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.match-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.match-number {
+  font-weight: 600;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.match-team {
+  flex: 1;
+  padding: 0.5rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.match-team.winner {
+  background: #dcfce7;
+  border-color: #16a34a;
+  font-weight: 600;
+}
+
+.match-vs {
+  font-weight: 700;
+  color: #64748b;
+}
+
+.match-result {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn-result {
+  flex: 1;
+  padding: 0.5rem;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-result:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.btn-result.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.match-winner-display {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #dcfce7;
+  border-left: 3px solid #16a34a;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+/* Print-only Pool Match Sheet */
+.print-only {
+  display: none;
+}
+
+.pool-match-sheet {
+  margin-top: 1.5rem;
+}
+
+.match-sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.match-sheet-table th,
+.match-sheet-table td {
+  border: 1px solid #000;
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.match-sheet-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+.result-cell {
+  min-width: 80px;
+}
+
+.pool-standings-summary {
+  margin-top: 2rem;
+  page-break-before: always;
+}
+
+.standings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.standing-card {
+  border: 2px solid #000;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.standing-card h4 {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.standing-card ol {
+  margin-left: 1.5rem;
+}
+
+.standing-card li {
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+/* Print Footer */
+.print-footer {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* App Footer */
+.app-footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .app {
+    padding: 0;
+  }
+
+  .bracket-view {
+    margin: 0;
+  }
+
+  .print-section {
+    page-break-inside: avoid;
+  }
+
+  .print-header {
+    page-break-after: avoid;
+  }
+
+  .pool-stage {
+    page-break-after: always;
+  }
+
+  .bracket-container {
+    overflow: visible;
+  }
+
+  .pool-card,
+  .bracket-match {
+    box-shadow: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .pools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bracket-container {
+    gap: 1rem;
+  }
+
+  .bracket-column {
+    min-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 0.5rem;
+  }
+
+  .app-header {
+    padding: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .table-tabs {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .tab-button {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .table-manager {
+    padding: 1rem;
+  }
+
+  .groups-container {
+    grid-template-columns: 1fr;
+  }
+
+  .pools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pool-card {
+    padding: 1rem;
+  }
+
+  .bracket-container {
+    flex-direction: column;
+    padding: 0.5rem;
+  }
+
+  .bracket-column {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .add-member-form {
+    flex-direction: column;
+  }
+
+  .add-member-form input,
+  .add-member-form select {
+    width: 100%;
+  }
+
+  .google-sheets-input-group {
+    flex-direction: column;
+  }
+
+  .google-sheets-input {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .import-actions {
+    flex-direction: column;
+  }
+
+  .import-actions button,
+  .import-actions label {
+    width: 100%;
+  }
+
+  .btn-lg {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .member-item {
+    flex-wrap: wrap;
+  }
+
+  .member-name {
+    flex-basis: 100%;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .pool-team {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .team-type {
+    align-self: flex-start;
+  }
+
+  .bracket-match {
+    padding: 0.75rem;
+  }
+
+  .bracket-team {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+  /* Hide non-printable elements */
+  .no-print,
+  .print-hidden {
+    display: none !important;
+  }
+
+  /* Show print-only elements */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+
+  body {
+    background: white;
+  }
+
+  /* Header styling for print */
+  .print-header,
+  .bracket-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    page-break-after: avoid;
+  }
+
+  .print-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .print-header h2 {
+    font-size: 1.25rem;
+  }
+
+  /* Pool Stage Print Sections */
+  .print-section {
+    page-break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+
+  .pool-stage {
+    page-break-after: always;
+  }
+
+  /* Pool cards for print */
+  .pools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .pool-card {
+    border: 2px solid #000;
+    page-break-inside: avoid;
+  }
+
+  /* Knockout bracket print layout */
+  .bracket-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .bracket-column {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Knockout team inputs - hide inputs, show lines */
+  .team-name-input input {
+    display: none !important;
+  }
+
+  .team-name-input .print-line {
+    display: block !important;
+    border-bottom: 1px solid #000;
+    min-height: 20px;
+    margin-top: 0.25rem;
+  }
+
+  .champion-name-input input {
+    display: none !important;
+  }
+
+  .champion-name-input .print-line {
+    display: block !important;
+    border-bottom: 2px solid #000;
+    min-height: 24px;
+    margin-top: 0.5rem;
+  }
+
+  /* Result boxes */
+  .match-result-box {
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid #000;
+  }
+
+  .result-line {
+    display: block !important;
+    border-bottom: 1px solid #000;
+    min-height: 20px;
+    margin-top: 0.25rem;
+  }
+
+  /* Pool stage view print */
+  .pool-stage-view {
+    width: 100%;
+  }
+
+  .pool-result-card {
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem;
+    border: 2px solid #000;
+    padding: 1rem;
+  }
+
+  .pools-results-grid {
+    display: block;
+  }
+
+  /* Match sheet table */
+  .match-sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  .match-sheet-table th,
+  .match-sheet-table td {
+    border: 1px solid #000;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .match-sheet-table th {
+    background: #f0f0f0 !important;
+    font-weight: 700;
+  }
+
+  /* Standings summary */
+  .pool-standings-summary {
+    page-break-before: always;
+    margin-top: 2rem;
+  }
+
+  .standings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .standing-card {
+    border: 2px solid #000;
+    padding: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .standing-card ol {
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .standing-card li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Champion box */
+  .champion-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 3px solid #000;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  .trophy {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Footer */
+  .print-footer {
+    display: none !important;
+  }
+
+  /* Remove shadows and backgrounds for print */
+  .card,
+  .pool-card,
+  .bracket-match,
+  .knockout-match {
+    box-shadow: none !important;
+  }
+
+  /* Ensure black text for print */
+  body,
+  h1, h2, h3, h4, h5, h6,
+  p, span, div, td, th {
+    color: #000 !important;
+  }
+
+  /* Team badges */
+  .team-type,
+  .team-badge {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+  }
+
+  .badge-bd,
+  .team-type.type-bd {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+  }
+}
+
+/* ===================================
+   GROUP D AND BD PAIR STYLING
+   =================================== */
+
+/* Group D section styling - Pink theme */
+.group-section.group-d {
+  background: #fce7f3;  /* Light pink */
+  border-color: #ec4899;  /* Pink-500 */
+}
+
+/* BD badges - Pink theme */
+.badge-bd,
+.team-type.type-bd {
+  background: #fce7f3;
+  color: #be185d;  /* Pink-700 */
+}
+
+/* ===================================
+   FORMAT SELECTOR STYLING
+   =================================== */
+
+.format-selector {
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  text-align: center;
+}
+
+.format-selector h3 {
+  margin-bottom: 1rem;
+  color: #1e293b;
+  font-size: 1.25rem;
+}
+
+.format-options {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.format-option {
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+  padding: 1.5rem;
+  border: 3px solid #e2e8f0;
+  background: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.format-option:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.format-option.active {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.format-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.format-option.active .format-title {
+  color: #2563eb;
+}
+
+.format-desc {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.format-rule {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Responsive format selector */
+@media (max-width: 768px) {
+  .format-options {
+    flex-direction: column;
+  }
+
+  .format-option {
+    max-width: 100%;
+  }
+}
+</file>
+
+<file path="src/App.tsx">
+import { useState } from 'react';
+import './App.css';
+import type { Table } from './types';
+import { TableManager } from './components/TableManager';
+
+function App() {
+  const [tables, setTables] = useState<Table[]>([
+    {
+      id: 'VUI_KHOE',
+      name: 'VUI KHOẺ',
+      members: [],
+      poolGroups: [],
+      knockoutRounds: [],
+      pairingFormat: '3-group'
+    },
+    {
+      id: 'SONG_KHOE',
+      name: 'SỐNG KHOẺ',
+      members: [],
+      poolGroups: [],
+      knockoutRounds: [],
+      pairingFormat: '3-group'
+    }
+  ]);
+
+  const [activeTableIndex, setActiveTableIndex] = useState(0);
+
+  const handleTableChange = (index: number, updatedTable: Table) => {
+    const newTables = [...tables];
+    newTables[index] = updatedTable;
+    setTables(newTables);
+  };
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <h1>🏓 Hệ thống Bốc cặp Pickleball</h1>
+        <p className="subtitle">Hỗ trợ: 3 nhóm (A-C vs B-B) & 4 nhóm (A-C vs B-D) | Format: Vòng bảng + Knockout</p>
+      </header>
+
+      <div className="table-tabs no-print">
+        {tables.map((table, index) => (
+          <button
+            key={table.id}
+            className={`tab-button ${activeTableIndex === index ? 'active' : ''}`}
+            onClick={() => setActiveTableIndex(index)}
+          >
+            Bảng {table.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="tables-container">
+        <TableManager
+          table={tables[activeTableIndex]}
+          onChange={(updatedTable) => handleTableChange(activeTableIndex, updatedTable)}
+        />
+      </div>
+
+      <footer className="app-footer no-print">
+        <p>
+          Hệ thống bốc cặp Pickleball - Format: A-C vs B-B
+        </p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
+</file>
+
+<file path="src/index.css">
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+</file>
+
+<file path="src/main.tsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+</file>
+
+<file path="src/types.ts">
+export type Group = 'A' | 'B' | 'C' | 'D';
+export type PairingFormat = '3-group' | '4-group';
+
+export interface Member {
+  id: string;
+  name: string;
+  group: Group;
+  tableId: string; // 'VUI_KHOE' or 'SONG_KHOE'
+}
+
+export interface Pair {
+  id: string;
+  player1: Member;
+  player2: Member;
+  type: 'AC' | 'BB' | 'BD'; // A-C pair, B-B pair, or B-D pair
+}
+
+export interface Match {
+  id: string;
+  matchNumber: number;
+  pairAC: Pair;
+  pairBB: Pair;
+  startTime: number; // minutes from start
+  endTime: number;
+  winner?: 'AC' | 'BB'; // for knockout stage
+}
+
+export interface PoolGroup {
+  id: string;
+  name: string; // "Bảng A", "Bảng B", etc.
+  teams: Pair[]; // Teams in this pool
+  matches: Match[];
+  standings?: Standing[];
+}
+
+export interface Standing {
+  team: Pair;
+  played: number;
+  won: number;
+  lost: number;
+  points: number; // 3 for win, 0 for loss
+  rank: number;
+}
+
+export interface KnockoutRound {
+  roundName: string; // "Tứ kết", "Bán kết", "Chung kết"
+  matches: Match[];
+}
+
+export interface Table {
+  id: string;
+  name: string;
+  members: Member[];
+  poolGroups: PoolGroup[]; // Vòng bảng
+  knockoutRounds: KnockoutRound[]; // Vòng knockout
+  pairingFormat: PairingFormat; // Format ghép đôi
+}
+
+export interface TournamentConfig {
+  matchDuration: number; // minutes per match
+  totalTime: number; // total available time in minutes
+  minMatchesPerPerson: number;
+  maxMatchesPerPerson: number;
+}
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+  },
+])
+</file>
+
+<file path="HUONG_DAN_SU_DUNG.md">
+# Hướng dẫn sử dụng Hệ thống Bốc cặp Pickleball
+
+## Tổng quan
+
+Hệ thống giúp bốc cặp tự động cho giải đấu Pickleball với format: **Vòng bảng + Knockout**
+
+**Đặc điểm:**
+- 2 bảng thi đấu: VUI KHOẺ và SỐNG KHOẺ
+- Mỗi bảng có 3 nhóm: A, B, C
+- Format trận: 2v2 (Cặp A-C đối đầu với cặp B-B)
+- Mỗi người: 2-3 trận (công bằng)
+- Thời gian: ~480 phút/bảng (8 giờ)
+
+---
+
+## Bước 1: Cài đặt & Chạy
+
+```bash
+# Cài đặt dependencies
+npm install
+
+# Chạy development server
+npm run dev
+
+# Mở trình duyệt tại: http://localhost:5173
+```
+
+---
+
+## Bước 2: Nhập danh sách thành viên
+
+### Cách 1: Import từ file CSV (Khuyến nghị)
+
+1. **Tải file mẫu CSV**
+   - Click button "📥 Tải file mẫu CSV"
+   - File mẫu sẽ được tải xuống: `mau_danh_sach_thanh_vien.csv`
+
+2. **Chỉnh sửa file CSV**
+   - Mở file bằng Excel hoặc Google Sheets
+   - Format: 2 cột `Tên,Nhóm`
+   - **Có thể có hoặc không có dòng header** (hệ thống tự động detect)
+
+   **Cách 1: Có header (Khuyến nghị)**
+   ```csv
+   Tên,Nhóm
+   Nguyễn Văn A,A
+   Trần Văn B,A
+   Lê Văn C,B
+   Phạm Văn D,B
+   Hoàng Văn E,C
+   Vũ Văn F,C
+   ```
+
+   **Cách 2: Không có header**
+   ```csv
+   Nguyễn Văn A,A
+   Trần Văn B,A
+   Lê Văn C,B
+   Phạm Văn D,B
+   Hoàng Văn E,C
+   Vũ Văn F,C
+   ```
+
+   **Lưu ý:** Hệ thống tự động nhận diện và bỏ qua dòng header nếu có
+
+3. **Upload file CSV**
+   - Click "📂 Chọn file CSV"
+   - Chọn file đã chỉnh sửa
+   - Hệ thống sẽ hiển thị preview: "Tổng: X người (XA, XB, XC)"
+
+### Cách 2: Import từ Google Sheets (Khuyến nghị - Dễ dàng nhất)
+
+1. **Tạo Google Sheets**
+   - Tạo file Google Sheets mới
+   - Format: 2 cột `Tên,Nhóm`
+   - **Có thể có hoặc không có dòng header** (hệ thống tự động detect)
+   - Ví dụ (có header - khuyến nghị):
+
+   | Tên              | Nhóm |
+   |------------------|------|
+   | Nguyễn Văn A     | A    |
+   | Trần Văn B       | A    |
+   | Lê Văn C         | B    |
+   | Phạm Văn D       | B    |
+   | Hoàng Văn E      | C    |
+   | Vũ Văn F         | C    |
+
+2. **Chia sẻ công khai**
+   - Click nút "Share" (góc trên bên phải)
+   - Chọn "Anyone with the link"
+   - Quyền: "Viewer" (chỉ xem)
+   - Click "Copy link"
+
+3. **Import vào hệ thống**
+   - Dán link vào ô "Dán link Google Sheets (public) tại đây..."
+   - Click "📊 Import từ Google Sheets" hoặc nhấn Enter
+   - Hệ thống sẽ tự động tải và import dữ liệu
+
+**Ưu điểm:**
+- ✅ Không cần tải file lên
+- ✅ Có thể cập nhật trực tiếp trên Google Sheets
+- ✅ Dễ chia sẻ và cộng tác
+- ✅ Tự động đồng bộ dữ liệu mới nhất
+
+**Lưu ý:**
+- ⚠️ File phải được chia sẻ công khai (Anyone with the link)
+- ⚠️ Link mẫu: `https://docs.google.com/spreadsheets/d/{ID}/edit?gid={GID}#gid={GID}`
+
+### Cách 3: Thêm thủ công
+
+1. Nhập tên thành viên vào ô "Nhập tên thành viên"
+2. Chọn nhóm (A, B, hoặc C)
+3. Click "Thêm"
+4. Lặp lại cho tất cả thành viên
+
+---
+
+## Bước 3: Điều chỉnh nhóm (nếu cần)
+
+Hệ thống sẽ cảnh báo nếu số lượng nhóm mất cân bằng:
+- ⚠️ "Số người nhóm A (8) khác nhóm C (6)..."
+- ⚠️ "Số người nhóm B (11) là số lẻ..."
+
+**Để cân bằng:**
+- Thêm/bớt thành viên
+- Hoặc thay đổi nhóm bằng dropdown bên cạnh tên
+
+**Quy tắc cân bằng:**
+- Số người A = Số người C (để tạo cặp A-C)
+- Số người B phải chẵn (để tạo cặp B-B)
+- Số cặp A-C = Số cặp B-B (tối ưu nhất)
+
+---
+
+## Bước 4: Bốc cặp & Tạo lịch thi đấu
+
+1. **Click button "🎲 Bốc cặp & Tạo lịch thi đấu"**
+
+2. **Hệ thống sẽ:**
+   - Shuffle ngẫu nhiên các thành viên
+   - Tạo cặp A-C và B-B
+   - Chia 4 bảng cho vòng bảng
+   - Tạo lịch knockout (Tứ kết, Bán kết, Chung kết)
+   - Tính toán thời gian cho từng trận
+
+3. **Popup thông báo:**
+   ```
+   ✅ Đã tạo lịch thi đấu!
+
+   Tổng số trận: 22
+   Thời gian: 440 phút (7h 20m)
+   Vòng bảng: 15 trận
+   Vòng knockout: 7 trận
+   ```
+
+---
+
+## Bước 5: Xem & In sơ đồ bracket
+
+### Vòng bảng
+
+Hiển thị 4 bảng nhỏ (A, B, C, D):
+- Danh sách các đội trong mỗi bảng
+- Số trận mỗi bảng phải đấu
+- Đội AC được đánh dấu màu xanh lá
+- Đội BB được đánh dấu màu vàng
+
+### Vòng Knockout
+
+Hiển thị bracket từ:
+- **Tứ kết** (8 đội → 4 đội)
+- **Bán kết** (4 đội → 2 đội)
+- **Chung kết** (2 đội → 1 vô địch 🏆)
+
+### In sơ đồ
+
+1. Click button "🖨️ In sơ đồ"
+2. Hộp thoại Print sẽ mở ra
+3. Chọn máy in hoặc "Save as PDF"
+4. Click "Print"
+
+**Lưu ý:** CSS đã được tối ưu cho in ấn:
+- Ẩn các button điều hướng
+- Tự động ngắt trang giữa các phần
+- Bỏ shadow và màu nền thừa
+
+---
+
+## Bước 6: Bốc lại (nếu cần)
+
+Nếu không hài lòng với kết quả bốc cặp:
+
+1. Click "🔄 Bốc lại"
+2. Hệ thống sẽ shuffle và tạo lại toàn bộ bracket mới
+3. Hoặc click "← Quay lại chỉnh sửa" để thay đổi danh sách
+
+---
+
+## Các tính năng bổ sung
+
+### Chuyển đổi giữa 2 bảng
+
+- Click tab "Bảng VUI KHOẺ" hoặc "Bảng SỐNG KHOẺ" ở đầu trang
+- Mỗi bảng có danh sách thành viên riêng
+- 2 bảng thi đấu độc lập, không ghép chéo
+
+### Chỉnh sửa thành viên
+
+- **Xóa:** Click button "Xóa" bên cạnh tên
+- **Đổi nhóm:** Chọn nhóm mới từ dropdown
+- **Thêm:** Dùng form "Nhập tên thành viên"
+
+---
+
+## Cấu trúc file
+
+```
+src/
+├── types.ts                 # Định nghĩa types
+├── utils/
+│   ├── csvParser.ts         # Import/Export CSV
+│   ├── pairingAlgorithm.ts  # Thuật toán ghép cặp
+│   └── bracketGenerator.ts  # Tạo vòng bảng & knockout
+├── components/
+│   ├── CSVImporter.tsx      # Import CSV
+│   ├── MemberList.tsx       # Quản lý danh sách
+│   ├── TableManager.tsx     # Quản lý 1 bảng
+│   └── BracketView.tsx      # Hiển thị bracket
+├── App.tsx                  # Component chính
+└── App.css                  # Styles
+```
+
+---
+
+## Troubleshooting
+
+### Lỗi: "Thiếu cột. Cần format: Tên,Nhóm"
+- File CSV không đúng format
+- Đảm bảo mỗi dòng có 2 cột, phân tách bởi dấu phẩy
+
+### Lỗi: "Nhóm phải là A, B, hoặc C"
+- Cột thứ 2 phải là A, B, hoặc C (không phân biệt hoa thường)
+- Kiểm tra không có ký tự lạ
+- **Đã fix:** Hệ thống tự động bỏ qua dòng header nếu có (Tên,Nhóm)
+
+### Cảnh báo: "Số người mất cân bằng"
+- Điều chỉnh số lượng theo gợi ý của hệ thống
+- Hoặc click "Tiếp tục" nếu chấp nhận mất cân bằng
+
+### Không có button "Bốc cặp"
+- Phải có ít nhất 4 người (2A, 2B, 2C hoặc 4B)
+- Kiểm tra đã nhập đủ thành viên chưa
+
+### Lỗi Google Sheets: "Không thể truy cập Google Sheets"
+**Nguyên nhân:** File chưa được chia sẻ công khai
+
+**Giải pháp:**
+1. Mở file Google Sheets
+2. Click nút "Share" (góc trên bên phải)
+3. Chọn "Anyone with the link"
+4. Đảm bảo quyền là "Viewer" hoặc "Commenter"
+5. Click "Copy link" và thử lại
+
+### Lỗi: "URL Google Sheets không hợp lệ"
+- Kiểm tra link có đúng format không
+- Link phải chứa `/spreadsheets/d/`
+- Ví dụ hợp lệ: `https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=586627924#gid=586627924`
+
+### Lỗi: "Google Sheets trống hoặc không có dữ liệu"
+- Kiểm tra sheet có dữ liệu không
+- Đảm bảo đang ở đúng tab/sheet (kiểm tra `gid` trong URL)
+- Dữ liệu phải bắt đầu từ dòng 1 (không có header nếu không muốn)
+
+### Google Sheets import bị chậm
+- Bình thường, chờ vài giây
+- Kiểm tra kết nối internet
+- Nếu quá lâu (>10s), thử refresh lại trang
+
+---
+
+## Build cho production
+
+```bash
+# Build
+npm run build
+
+# Preview build
+npm run preview
+```
+
+File build sẽ ở thư mục `dist/`
+
+---
+
+## Liên hệ & Hỗ trợ
+
+Nếu có vấn đề hoặc góp ý, vui lòng liên hệ người quản trị hệ thống.
+
+**Chúc bạn tổ chức giải thành công! 🏓**
+</file>
+
+<file path="IMPLEMENTATION_PLAN.md">
+# Plan Triển Khai Hệ Thống Bốc Cặp Pickleball
+
+## Tóm tắt yêu cầu đã xác nhận:
+- 2 bảng: VUI KHOẺ và SỐNG KHOẺ (thi đấu riêng, không ghép chéo)
+- Mỗi bảng có 3 nhóm: A, B, C (số lượng có thể điều chỉnh trên UI)
+- Hình thức: 2v2 (A-C vs B-B)
+- Mỗi người: 2-3 trận
+- Mỗi bảng: 480 phút (24 trận × 20 phút/trận)
+- Import/Export CSV (format: Tên, Nhóm)
+
+---
+
+## Kiến trúc tổng thể
+
+### 1. Cấu trúc thư mục
+```
+src/
+├── types.ts              # Định nghĩa types/interfaces
+├── utils/
+│   ├── csvParser.ts      # Xử lý import/export CSV
+│   ├── pairingAlgorithm.ts  # Thuật toán bốc cặp
+│   └── matchScheduler.ts    # Xếp lịch thi đấu
+├── components/
+│   ├── TableManager.tsx     # Quản lý 1 bảng (VUI KHOẺ/SỐNG KHOẺ)
+│   ├── MemberList.tsx       # Hiển thị danh sách thành viên
+│   ├── CSVImporter.tsx      # Import CSV + Download template
+│   ├── PairingResult.tsx    # Hiển thị kết quả bốc cặp
+│   └── MatchSchedule.tsx    # Lịch thi đấu
+├── App.tsx               # Component chính
+└── App.css               # Styles
+```
+
+---
+
+## Chi tiết từng phần
+
+### Phase 1: Data Types & Utilities
+
+#### 1.1 Types (src/types.ts)
+```typescript
+- Group: 'A' | 'B' | 'C'
+- Member: { id, name, group, tableId }
+- Pair: { id, player1, player2, type: 'AC' | 'BB' }
+- Match: { id, matchNumber, pairAC, pairBB, startTime, endTime }
+- Table: { id, name, members, matches }
+```
+
+#### 1.2 CSV Parser (src/utils/csvParser.ts)
+```typescript
+- parseCSV(file): Member[]
+  → Đọc file CSV, validate format, tạo Member objects
+
+- generateSampleCSV(): string
+  → Tạo nội dung CSV mẫu để download
+
+- exportMatchesToCSV(matches): string
+  → Export lịch đấu ra CSV
+```
+
+#### 1.3 Pairing Algorithm (src/utils/pairingAlgorithm.ts)
+```typescript
+- createPairs(members): { acPairs: Pair[], bbPairs: Pair[] }
+  → Input: danh sách members
+  → Output: các cặp AC và BB đã shuffle random
+  → Logic:
+    - Lọc A, B, C riêng
+    - Shuffle random
+    - Ghép: A[i] với C[i] → AC pairs
+    - Ghép: B[i] với B[i+1] → BB pairs
+```
+
+#### 1.4 Match Scheduler (src/utils/matchScheduler.ts)
+```typescript
+- scheduleMatches(acPairs, bbPairs, config): Match[]
+  → Input: AC pairs, BB pairs, config (thời gian, số trận/người)
+  → Output: lịch thi đấu
+  → Logic:
+    - Track số trận mỗi người đã chơi
+    - Lặp để tạo matches:
+      • Chọn 1 AC pair (người chơi < max trận)
+      • Chọn 1 BB pair (người chơi < max trận)
+      • Tạo Match, cập nhật thời gian
+    - Đảm bảo: min 2 trận/người, max 3 trận/người
+    - Stop khi: hết thời gian hoặc không ghép được nữa
+```
+
+---
+
+### Phase 2: Components
+
+#### 2.1 CSVImporter Component
+**Chức năng:**
+- Button "Tải file mẫu" → download template.csv
+- Input file upload → parse CSV → emit members
+- Hiển thị preview sau khi import
+
+**UI:**
+```
+┌─────────────────────────────────┐
+│ Import danh sách thành viên      │
+├─────────────────────────────────┤
+│ [Tải file mẫu CSV]               │
+│ [Chọn file CSV] (No file chosen)│
+│                                  │
+│ Preview: 10 người (3A, 4B, 3C)   │
+└─────────────────────────────────┘
+```
+
+#### 2.2 MemberList Component
+**Chức năng:**
+- Hiển thị danh sách members theo nhóm A, B, C
+- Cho phép thêm/xóa/sửa thành viên thủ công
+- Hiển thị số lượng từng nhóm và cảnh báo nếu mất cân bằng
+
+**UI:**
+```
+┌─────────────────────────────────┐
+│ Nhóm A (8 người)        [+Thêm]  │
+│ 1. Nguyễn Văn A         [Xóa]   │
+│ 2. Trần Văn B           [Xóa]   │
+│ ...                              │
+├─────────────────────────────────┤
+│ Nhóm B (12 người)       [+Thêm]  │
+│ ...                              │
+├─────────────────────────────────┤
+│ Nhóm C (8 người)        [+Thêm]  │
+│ ...                              │
+├─────────────────────────────────┤
+│ ⚠️ Cảnh báo: Cần thêm 2 người B  │
+│    để cân bằng với A-C           │
+└─────────────────────────────────┘
+```
+
+#### 2.3 TableManager Component
+**Chức năng:**
+- Quản lý 1 bảng đấu (VUI KHOẺ hoặc SỐNG KHOẺ)
+- Chứa: CSVImporter + MemberList
+- Button "Bốc cặp" → gọi algorithm → hiển thị kết quả
+
+**UI:**
+```
+┌─────────────────────────────────┐
+│ 🏓 BẢNG VUI KHOẺ                │
+├─────────────────────────────────┤
+│ [CSVImporter component]          │
+│ [MemberList component]           │
+│                                  │
+│ [🎲 Bốc cặp ngẫu nhiên]         │
+└─────────────────────────────────┘
+```
+
+#### 2.4 MatchSchedule Component
+**Chức năng:**
+- Hiển thị lịch thi đấu theo timeline
+- Mỗi trận: số thứ tự, thời gian, 4 người chơi
+
+**UI:**
+```
+┌──────────────────────────────────────┐
+│ Lịch thi đấu - Bảng VUI KHOẺ         │
+├──────────────────────────────────────┤
+│ Trận 1 (0:00 - 0:20)                 │
+│ Đội 1: Nguyễn Văn A (A) & Lê C (C)   │
+│    vs                                 │
+│ Đội 2: Trần B (B) & Phạm D (B)       │
+├──────────────────────────────────────┤
+│ Trận 2 (0:20 - 0:40)                 │
+│ ...                                  │
+├──────────────────────────────────────┤
+│ Tổng: 24 trận - 480 phút             │
+│ [📥 Xuất lịch thi đấu CSV]           │
+└──────────────────────────────────────┘
+```
+
+---
+
+### Phase 3: Main App Layout
+
+#### 3.1 App.tsx Structure
+```typescript
+function App() {
+  const [tables, setTables] = useState<Table[]>([
+    { id: 'VUI_KHOE', name: 'VUI KHOẺ', members: [], matches: [] },
+    { id: 'SONG_KHOE', name: 'SỐNG KHOẺ', members: [], matches: [] }
+  ]);
+
+  return (
+    <div className="app">
+      <header>
+        <h1>🏓 Hệ thống bốc cặp Pickleball</h1>
+      </header>
+
+      <div className="tables-container">
+        <TableManager table={tables[0]} onChange={...} />
+        <TableManager table={tables[1]} onChange={...} />
+      </div>
+    </div>
+  );
+}
+```
+
+#### 3.2 Layout
+```
+┌─────────────────────────────────────────────┐
+│ 🏓 Hệ thống bốc cặp Pickleball              │
+└─────────────────────────────────────────────┘
+┌──────────────────┬──────────────────────────┐
+│ BẢNG VUI KHOẺ    │ BẢNG SỐNG KHOẺ           │
+│                  │                          │
+│ [CSVImporter]    │ [CSVImporter]            │
+│ [MemberList]     │ [MemberList]             │
+│ [Bốc cặp]        │ [Bốc cặp]                │
+│                  │                          │
+│ [MatchSchedule]  │ [MatchSchedule]          │
+└──────────────────┴──────────────────────────┘
+```
+
+---
+
+## Thuật toán bốc cặp chi tiết
+
+### Input:
+- Danh sách members (đã phân nhóm A, B, C)
+- Config: minMatches=2, maxMatches=3, matchDuration=20, totalTime=480
+
+### Steps:
+
+**Step 1: Tạo pool các cặp**
+```typescript
+// Shuffle ngẫu nhiên
+shuffleArray(groupA);
+shuffleArray(groupB);
+shuffleArray(groupC);
+
+// Tạo AC pairs
+const acPairs = groupA.map((a, i) => ({ player1: a, player2: groupC[i] }));
+
+// Tạo BB pairs
+const bbPairs = [];
+for (let i = 0; i < groupB.length; i += 2) {
+  bbPairs.push({ player1: groupB[i], player2: groupB[i+1] });
+}
+```
+
+**Step 2: Tạo matches**
+```typescript
+const matches = [];
+const playCount = {}; // track số trận mỗi người
+
+while (matches.length < maxMatches && timeRemaining > 0) {
+  // Tìm AC pair có tất cả người chơi < maxMatches
+  const acPair = findAvailablePair(acPairs, playCount, maxMatches);
+
+  // Tìm BB pair có tất cả người chơi < maxMatches
+  const bbPair = findAvailablePair(bbPairs, playCount, maxMatches);
+
+  if (!acPair || !bbPair) break;
+
+  // Tạo match
+  matches.push({
+    matchNumber: matches.length + 1,
+    pairAC: acPair,
+    pairBB: bbPair,
+    startTime: matches.length * 20,
+    endTime: (matches.length + 1) * 20
+  });
+
+  // Update play count
+  updatePlayCount(playCount, [acPair.player1, acPair.player2,
+                               bbPair.player1, bbPair.player2]);
+}
+```
+
+**Step 3: Kiểm tra min matches**
+```typescript
+// Nếu có người < minMatches, thêm matches cho họ
+const underplayed = findUnderplayedMembers(playCount, minMatches);
+// ... logic điều chỉnh
+```
+
+---
+
+## Styling Plan
+
+### Theme/Colors:
+- Primary: #2563eb (blue) - cho buttons, headers
+- Success: #16a34a (green) - cho nhóm A
+- Warning: #eab308 (yellow) - cho nhóm B
+- Info: #06b6d4 (cyan) - cho nhóm C
+- Background: #f8fafc (light gray)
+- Card: white với shadow
+
+### Typography:
+- Font: system-ui, -apple-system, sans-serif
+- Headers: font-weight 600-700
+- Body: font-weight 400
+
+### Layout:
+- Responsive: 2 columns trên desktop, 1 column trên mobile
+- Card-based design với border-radius và shadow
+- Spacing: 16px/24px grid
+
+---
+
+## Validation & Error Handling
+
+1. **CSV Import:**
+   - Kiểm tra format (phải có 2 cột)
+   - Kiểm tra nhóm (phải là A, B, hoặc C)
+   - Thông báo lỗi rõ ràng nếu sai format
+
+2. **Pairing:**
+   - Cảnh báo nếu số A ≠ số C
+   - Cảnh báo nếu số B lẻ
+   - Gợi ý điều chỉnh để cân bằng
+
+3. **Match Scheduling:**
+   - Đảm bảo min 2 trận/người
+   - Hiển thị thống kê: số trận/người
+
+---
+
+## Testing Strategy
+
+1. **Test cases:**
+   - Import CSV đúng format
+   - Import CSV sai format
+   - Bốc cặp với số lượng cân bằng
+   - Bốc cặp với số lượng mất cân bằng
+   - Kiểm tra min/max matches
+
+2. **Manual testing:**
+   - Test responsive trên mobile
+   - Test UX flow hoàn chỉnh
+
+---
+
+## Timeline ước tính các bước:
+
+1. ✅ Setup types & utilities (csvParser, algorithm)
+2. ✅ Build CSVImporter component
+3. ✅ Build MemberList component
+4. ✅ Build TableManager component
+5. ✅ Build MatchSchedule component
+6. ✅ Integrate vào App.tsx
+7. ✅ Styling & responsive
+8. ✅ Testing & bug fixes
+
+---
+
+Bạn có góp ý gì về plan này không? Hoặc cần điều chỉnh phần nào?
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pickleball-pairing-web</title>
+  </head>
+  <body>
+    <div style="width: 100%" id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "pickleball-pairing-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.2.4"
+  }
+}
+</file>
+
+<file path="README.md">
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+</file>
+
+<file path="REQUIREMENTS.md">
+# Yêu cầu chi tiết cho hệ thống bốc cặp Pickleball
+
+## 1. Thông tin về danh sách thành viên
+- Số lượng danh sách: 2 bảng riêng biệt
+- Mỗi bảng có các nhóm: A, B, C
+
+### Bảng 1: VUI KHOẺ
+- Tên bảng:
+- Số lượng thành viên nhóm A: 8
+- Số lượng thành viên nhóm B: 10
+- Số lượng thành viên nhóm C: 8
+
+### Bảng 2: SỐNG KHOẺ
+- Tên bảng:
+- Số lượng thành viên nhóm A: 8
+- Số lượng thành viên nhóm B: 12
+- Số lượng thành viên nhóm C: 8
+
+## 2. Quy tắc bốc cặp
+- Số lượng các thành viên có thể điều chỉnh thêm hoặc bớt 2 để cho dễ
+- Mỗi thành viên được đánh tối thiểu 2 trận tránh việc phải tắm sớm.
+- A ghép với C
+- B ghép với B
+- Tổng thời gian tổ chức là 480 tiếng ( mỗi trận đánh trong 20 phút )
+
+## 3. Chức năng cần có
+- [ ] Nhập danh sách thành viên cho mỗi bảng ( có thể cho load từ file csv cho nhanh. Hãy cho tải mẫu file dữ liệu)
+- [ ] Dữ liệu nhập vào có phân loại thành viên vào nhóm A, B, C
+- [ ] Bốc cặp tự động theo quy tắc
+- [ ] Hiển thị kết quả bốc cặp
+- [ ] Ghép cặp vào bảng đấu
+
+## 4. Giao diện mong muốn
+
+
+
+## 5. Các yêu cầu đặc biệt khác
+(Ví dụ: lưu kết quả, in ấn, xuất file, etc.)
+</file>
+
+<file path="TOURNAMENT_BRACKET.md">
+# Sơ đồ giải đấu Pickleball
+
+## Cấu trúc đội:
+
+### Bảng VUI KHOẺ: 13 đội
+- 8 đội AC: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8
+- 5 đội BB: BB-1, BB-2, BB-3, BB-4, BB-5
+
+### Bảng SỐNG KHOẺ: 14 đội
+- 8 đội AC: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8
+- 6 đội BB: BB-1, BB-2, BB-3, BB-4, BB-5, BB-6
+
+---
+
+## PHƯƠNG ÁN: Vòng bảng + Tứ kết (Khuyến nghị)
+
+### Giai đoạn 1: Vòng bảng (Round Robin)
+
+**🔄 LOGIC MỚI - Cân bằng AC giữa các bảng:**
+- ✅ Mỗi bảng có **2 đội AC** (cố định)
+- ✅ Đội BB được chia đều vào 4 bảng
+- ✅ Random shuffle để công bằng
+- ✅ Đảm bảo mọi bảng đều có cả AC và BB
+
+Chia 13-14 đội thành 4 bảng nhỏ:
+
+#### Bảng VUI KHOẺ - Chia 4 bảng (8 AC + 5 BB):
+```
+┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
+│   BẢNG A (3)    │   BẢNG B (3)    │   BẢNG C (4)    │   BẢNG D (3)    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ 1. AC-1 ⚡      │ 1. AC-3 ⚡      │ 1. AC-5 ⚡      │ 1. AC-7 ⚡      │
+│ 2. AC-2 ⚡      │ 2. AC-4 ⚡      │ 2. AC-6 ⚡      │ 2. AC-8 ⚡      │
+│ 3. BB-1 🔶      │ 3. BB-2 🔶      │ 3. BB-3 🔶      │ 3. BB-5 🔶      │
+│                 │                 │ 4. BB-4 🔶      │                 │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ 2 AC + 1 BB     │ 2 AC + 1 BB     │ 2 AC + 2 BB     │ 2 AC + 1 BB     │
+│ Mỗi đội: 2 trận │ Mỗi đội: 2 trận │ Mỗi đội: 3 trận │ Mỗi đội: 2 trận │
+│ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+```
+
+**✅ Cân bằng AC:** Mỗi bảng đều có 2 đội AC (⚡)
+**Số trận vòng bảng:**
+- Bảng A: C(3,2) = 3 trận
+- Bảng B: C(3,2) = 3 trận
+- Bảng C: C(4,2) = 6 trận
+- Bảng D: C(3,2) = 3 trận
+- **Tổng vòng bảng: 15 trận**
+
+---
+
+#### Bảng SỐNG KHOẺ - Chia 4 bảng (8 AC + 6 BB):
+```
+┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
+│   BẢNG A (3)    │   BẢNG B (4)    │   BẢNG C (4)    │   BẢNG D (3)    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ 1. AC-1 ⚡      │ 1. AC-3 ⚡      │ 1. AC-5 ⚡      │ 1. AC-7 ⚡      │
+│ 2. AC-2 ⚡      │ 2. AC-4 ⚡      │ 2. AC-6 ⚡      │ 2. AC-8 ⚡      │
+│ 3. BB-1 🔶      │ 3. BB-2 🔶      │ 3. BB-3 🔶      │ 3. BB-6 🔶      │
+│                 │ 4. BB-4 🔶      │ 4. BB-5 🔶      │                 │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ 2 AC + 1 BB     │ 2 AC + 2 BB     │ 2 AC + 2 BB     │ 2 AC + 1 BB     │
+│ Mỗi đội: 2 trận │ Mỗi đội: 3 trận │ Mỗi đội: 3 trận │ Mỗi đội: 2 trận │
+│ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+```
+
+**✅ Cân bằng AC:** Mỗi bảng đều có 2 đội AC (⚡)
+**Số trận vòng bảng:**
+- Bảng A: C(3,2) = 3 trận
+- Bảng B: C(4,2) = 6 trận
+- Bảng C: C(4,2) = 6 trận
+- Bảng D: C(3,2) = 3 trận
+- **Tổng vòng bảng: 18 trận**
+
+---
+
+### Giai đoạn 2: Vòng loại trực tiếp (8 đội)
+
+```
+                        TỨ KẾT                    BÁN KẾT              CHUNG KẾT
+                    (4 trận x 20' = 80')      (2 trận x 20' = 40')  (1 trận x 20')
+
+   ┌──────────────────┐
+   │  Nhất Bảng A     │──┐
+   └──────────────────┘  │  ┌─────────────┐
+                         ├──┤  Thắng 1    │──┐
+   ┌──────────────────┐  │  └─────────────┘  │
+   │  Nhì Bảng D      │──┘                   │  ┌─────────────┐
+   └──────────────────┘                      ├──┤  Thắng 5    │──┐
+   ┌──────────────────┐                      │  └─────────────┘  │
+   │  Nhất Bảng B     │──┐                   │                   │
+   └──────────────────┘  │  ┌─────────────┐  │                   │
+                         ├──┤  Thắng 2    │──┘                   │
+   ┌──────────────────┐  │  └─────────────┘                      │
+   │  Nhì Bảng C      │──┘                                       │
+   └──────────────────┘                                          │  ┌──────────────┐
+   ┌──────────────────┐                                          ├──┤  VÔ ĐỊCH     │
+   │  Nhất Bảng C     │──┐                                       │  └──────────────┘
+   └──────────────────┘  │  ┌─────────────┐                      │
+                         ├──┤  Thắng 3    │──┐                   │
+   ┌──────────────────┐  │  └─────────────┘  │                   │
+   │  Nhì Bảng B      │──┘                   │  ┌─────────────┐  │
+   └──────────────────┘                      ├──┤  Thắng 6    │──┘
+   ┌──────────────────┐                      │  └─────────────┘
+   │  Nhất Bảng D     │──┐                   │
+   └──────────────────┘  │  ┌─────────────┐  │
+                         ├──┤  Thắng 4    │──┘
+   ┌──────────────────┐  │  └─────────────┘
+   │  Nhì Bảng A      │──┘
+   └──────────────────┘
+
+```
+
+**Số trận knockout:**
+- Tứ kết: 4 trận
+- Bán kết: 2 trận
+- Chung kết: 1 trận
+- **Tổng knockout: 7 trận**
+
+---
+
+### Tranh hạng 3 (Optional):
+```
+   ┌──────────────────┐
+   │  Thua Bán kết 1  │──┐
+   └──────────────────┘  │  ┌─────────────┐
+                         ├──┤  HẠNG 3     │
+   ┌──────────────────┐  │  └─────────────┘
+   │  Thua Bán kết 2  │──┘
+   └──────────────────┘
+```
++1 trận nữa
+
+---
+
+## TỔNG KẾT PHƯƠNG ÁN:
+
+### Bảng VUI KHOẺ:
+- Vòng bảng: 15 trận
+- Knockout: 7 trận (có thể +1 tranh hạng 3)
+- **Tổng: 22-23 trận**
+- **Thời gian: 440-460 phút** ✅ Vừa đủ 480 phút
+
+### Bảng SỐNG KHOẺ:
+- Vòng bảng: 18 trận
+- Knockout: 7 trận (có thể +1 tranh hạng 3)
+- **Tổng: 25-26 trận**
+- **Thời gian: 500-520 phút** ⚠️ Vượt 480 phút (20-40 phút)
+
+**Mỗi đội đánh:**
+- Vòng bảng: 2-3 trận
+- Nếu vào knockout: +1 đến +3 trận nữa
+- **Tổng: 2-6 trận/đội** (tùy thành tích)
+</file>
+
+<file path="tsconfig.app.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="vite.config.ts">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: process.env.PORT ? parseInt(process.env.PORT) : 5173,
+  },
+})
+</file>
+
+<file path="WARP.md">
+# WARP.md
+
+This file provides guidance to WARP (warp.dev) when working with code in this repository.
+
+## Tooling and Commands
+
+This is a React + TypeScript single-page application built with Vite.
+
+- Install dependencies (npm is implied by `package-lock.json`):
+  - `npm install`
+- Run the development server (hot reload via Vite):
+  - `npm run dev`
+- Create a production build (type-check + bundle):
+  - `npm run build`
+  - This runs `tsc -b` against the root `tsconfig.json`, then `vite build` using `vite.config.ts`.
+- Preview the production build locally:
+  - `npm run preview`
+- Lint the project (ESLint flat config in `eslint.config.js`):
+  - `npm run lint`
+  - To lint a single file, you can also run `npx eslint src/App.tsx` or any other path.
+
+### Tests
+
+There is currently **no test runner configured**:
+- There are no Jest/Vitest configs and no `test`-related scripts in `package.json`.
+- If you add a test setup later, prefer wiring it through `package.json` scripts (for example, `npm test` and `npm test -- --runTestsByPath <file>` or the Vitest equivalent) so future agents can rely on those commands.
+
+## Project Structure and Architecture
+
+High-level layout (only non-obvious parts):
+
+- **Entry HTML**: `index.html`
+  - Provides the root DOM element (`<div id="root">`) that the React app mounts into.
+- **Client entrypoint**: `src/main.tsx`
+  - Imports global styles from `src/index.css`.
+  - Creates the React root (`createRoot`) and renders the app inside React `StrictMode`.
+  - This is the correct place to wire global providers (routing, state management, query clients, etc.).
+- **Root UI composition**: `src/App.tsx`
+  - Currently contains the default Vite + React counter example.
+  - As the app grows, this should evolve into the main top-level layout and routing shell; keep it focused on composition and high-level UI structure rather than low-level logic.
+- **Styling and assets**:
+  - `src/index.css` holds global styles applied from the app entrypoint.
+  - `src/App.css` styles the root app component.
+  - `src/assets/` contains static assets (for example, logo SVGs) imported directly into components.
+
+## Build and Tooling Configuration
+
+- **Vite configuration**: `vite.config.ts`
+  - Uses `@vitejs/plugin-react` as the only plugin.
+  - If you need aliases, dev server proxies, or build-time optimizations, extend this `defineConfig` call.
+- **TypeScript configuration**:
+  - Root `tsconfig.json` is a project reference configuration pointing at:
+    - `tsconfig.app.json` – app/browser config (strict mode, React JSX, bundler module resolution, `noEmit` build mode, DOM libs, etc.).
+    - `tsconfig.node.json` – Node/tooling config (used by Vite and other Node-based tooling).
+  - The `build` script uses `tsc -b` with this referenced setup, so keep new TypeScript entrypoints covered by the appropriate `tsconfig.*.json`.
+- **ESLint configuration**: `eslint.config.js`
+  - Flat-config setup composed from:
+    - `@eslint/js` recommended rules.
+    - `typescript-eslint` recommended rules.
+    - `eslint-plugin-react-hooks` recommended rules.
+    - `eslint-plugin-react-refresh` Vite-specific rules.
+  - Ignores `dist` globally via `globalIgnores(['dist'])`.
+  - All TypeScript/React linting behavior should be adjusted here rather than via legacy `.eslintrc` files.
+
+## Notes for Future Agents
+
+- This repository currently matches the standard Vite React + TypeScript template with minimal customization.
+- When adding significant new features (routing, state management, API layer, etc.), prefer organizing code under `src/` into feature- or domain-oriented modules so that future agents can quickly locate related components and logic.
+- If you introduce project-level rules for AI/code assistants (for example, additional MD files similar to this one), surface any important behavioral constraints here as well so they are easy to discover.
+</file>
+
+</files>

@@ -1,4 +1,4 @@
-import { Pair, Match, PoolGroup, KnockoutRound, Standing } from '../types';
+import type { Pair, Match, PoolGroup, KnockoutRound, Standing, PairingFormat } from '../types';
 
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
@@ -10,26 +10,35 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 // Generate pool stage (vòng bảng)
-export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[]): PoolGroup[] {
-  // Combine all teams
-  const allTeams = [...acPairs, ...bbPairs];
-  const totalTeams = allTeams.length;
+export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[], bdPairs: Pair[], format: PairingFormat): PoolGroup[] {
+  // Combine pairs based on format
+  const allPairs = format === '3-group'
+    ? [...acPairs, ...bbPairs]
+    : [...acPairs, ...bdPairs];
 
-  // Shuffle teams
-  const shuffled = shuffleArray(allTeams);
+  // Shuffle teams to ensure randomness
+  const shuffledPairs = shuffleArray(allPairs);
 
   // Divide into 4 pools
   const poolGroups: PoolGroup[] = [];
   const poolNames = ['Bảng A', 'Bảng B', 'Bảng C', 'Bảng D'];
 
-  // Calculate teams per pool (distribute evenly)
-  const baseSize = Math.floor(totalTeams / 4);
-  const remainder = totalTeams % 4;
+  // Calculate teams per pool
+  const teamsPerPool = Math.floor(shuffledPairs.length / 4);
+  const remainder = shuffledPairs.length % 4;
 
-  let teamIndex = 0;
+  let pairIndex = 0;
+
   for (let i = 0; i < 4; i++) {
-    const poolSize = baseSize + (i < remainder ? 1 : 0);
-    const poolTeams = shuffled.slice(teamIndex, teamIndex + poolSize);
+    const poolTeams: Pair[] = [];
+
+    // Distribute teams evenly
+    const numTeams = teamsPerPool + (i < remainder ? 1 : 0);
+    for (let j = 0; j < numTeams; j++) {
+      if (pairIndex < shuffledPairs.length) {
+        poolTeams.push(shuffledPairs[pairIndex++]);
+      }
+    }
 
     // Generate round-robin matches for this pool
     const matches = generateRoundRobinMatches(poolTeams);
@@ -41,8 +50,6 @@ export function generatePoolStage(acPairs: Pair[], bbPairs: Pair[]): PoolGroup[]
       matches,
       standings: []
     });
-
-    teamIndex += poolSize;
   }
 
   return poolGroups;
@@ -59,21 +66,17 @@ function generateRoundRobinMatches(teams: Pair[]): Match[] {
       const team1 = teams[i];
       const team2 = teams[j];
 
-      // Determine which is AC and which is BB
+      // Determine which is AC and which is BB/BD
       let pairAC: Pair, pairBB: Pair;
 
-      if (team1.type === 'AC' && team2.type === 'BB') {
+      if (team1.type === 'AC') {
         pairAC = team1;
-        pairBB = team2;
-      } else if (team1.type === 'BB' && team2.type === 'AC') {
+        pairBB = team2; // Could be BB or BD
+      } else if (team2.type === 'AC') {
         pairAC = team2;
-        pairBB = team1;
-      } else if (team1.type === 'AC' && team2.type === 'AC') {
-        // Both AC - designate one as "AC" and other as "BB" for display
-        pairAC = team1;
-        pairBB = team2;
+        pairBB = team1; // Could be BB or BD
       } else {
-        // Both BB
+        // Neither is AC (both are BB or BD)
         pairAC = team1;
         pairBB = team2;
       }

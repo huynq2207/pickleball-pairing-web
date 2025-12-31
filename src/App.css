@@ -18,6 +18,8 @@ body {
 .app {
   min-height: 100vh;
   padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 /* Header */
@@ -73,8 +75,9 @@ body {
 
 /* Tables Container */
 .tables-container {
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
+  padding: 0 1rem;
 }
 
 /* Table Manager */
@@ -83,6 +86,14 @@ body {
   border-radius: 12px;
   padding: 2rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Setup Phase - Full Width */
+.setup-phase {
+  width: 100%;
+  max-width: 100%;
 }
 
 .table-header h2 {
@@ -93,21 +104,96 @@ body {
 
 /* CSV Importer */
 .csv-importer {
-  margin-bottom: 2rem;
+  margin: 0 auto 2rem;
   padding: 1.5rem;
   background: #f1f5f9;
   border-radius: 8px;
+  width: 100%;
 }
 
 .csv-importer h3 {
   margin-bottom: 1rem;
   color: #334155;
+  text-align: center;
 }
 
 .import-actions {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Google Sheets Section */
+.google-sheets-section {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0 1rem 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #cbd5e1;
+}
+
+.divider span {
+  position: relative;
+  background: #f1f5f9;
+  padding: 0 1rem;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.google-sheets-input-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.google-sheets-input {
+  flex: 1;
+  min-width: 300px;
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.google-sheets-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.google-sheets-input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.google-sheets-help {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+  border-radius: 4px;
+}
+
+.google-sheets-help small {
+  color: #1e40af;
+  line-height: 1.5;
 }
 
 /* Buttons */
@@ -201,8 +287,10 @@ body {
 .add-member-form {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
   flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
 }
 
 .add-member-form input,
@@ -222,7 +310,8 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
+  width: 100%;
 }
 
 .group-section {
@@ -306,13 +395,55 @@ body {
 .phase-actions {
   display: flex;
   gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.view-mode-tabs {
+  display: flex;
+  gap: 0.5rem;
   margin-bottom: 2rem;
   justify-content: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.tab-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 2px;
+}
+
+.tab-button:hover {
+  color: #2563eb;
+  background: #f1f5f9;
+}
+
+.tab-button.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Bracket Phase - Full Width */
+.bracket-phase {
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Bracket View */
 .bracket-view {
   margin-top: 2rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 .bracket-header {
@@ -345,8 +476,16 @@ body {
 
 .pools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
+  width: 100%;
+}
+
+/* Wide screen: 4 columns */
+@media (min-width: 1400px) {
+  .pools-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .pool-card {
@@ -433,9 +572,19 @@ body {
 .bracket-container {
   display: flex;
   gap: 2rem;
-  justify-content: center;
+  justify-content: space-evenly;
   overflow-x: auto;
   padding: 1rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Wide screen: better spacing */
+@media (min-width: 1400px) {
+  .bracket-container {
+    gap: 3rem;
+    padding: 2rem;
+  }
 }
 
 .bracket-column {
@@ -511,6 +660,351 @@ body {
   font-weight: 700;
   color: #92400e;
   font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+.champion-box .print-line {
+  margin-top: 0.5rem;
+  border-bottom: 2px solid #92400e;
+  min-height: 24px;
+}
+
+/* Knockout Match Inputs */
+.knockout-match {
+  background: white;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.knockout-team {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.team-placeholder {
+  font-weight: 600;
+  color: #2563eb;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.team-name-input {
+  position: relative;
+}
+
+.team-name-input input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.team-name-input input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.print-line {
+  display: none;
+}
+
+.match-vs-knockout {
+  text-align: center;
+  font-weight: 700;
+  color: #64748b;
+  margin: 0.5rem 0;
+}
+
+.match-result-box {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.result-line {
+  margin-top: 0.5rem;
+  border-bottom: 2px dotted #cbd5e1;
+  padding-bottom: 0.5rem;
+}
+
+.champion-name-input {
+  margin-top: 1rem;
+}
+
+.champion-name-input input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #f59e0b;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Pool Stage View */
+.pool-stage-view {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pool-stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  color: white;
+  border-radius: 8px;
+}
+
+.pools-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+/* Wide screen: 2 columns for pool results */
+@media (min-width: 1400px) {
+  .pools-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pool-result-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pool-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.pool-teams-list {
+  margin-bottom: 1rem;
+}
+
+.pool-teams-list h4 {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.pool-team-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #f8fafc;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.team-rank {
+  font-weight: 700;
+  color: #64748b;
+  min-width: 1.5rem;
+}
+
+.team-players {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.team-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-ac {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.badge-bb {
+  background: #fef3c7;
+  color: #ca8a04;
+}
+
+.pool-matches-detail {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.match-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.match-number {
+  font-weight: 600;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.match-team {
+  flex: 1;
+  padding: 0.5rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.match-team.winner {
+  background: #dcfce7;
+  border-color: #16a34a;
+  font-weight: 600;
+}
+
+.match-vs {
+  font-weight: 700;
+  color: #64748b;
+}
+
+.match-result {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn-result {
+  flex: 1;
+  padding: 0.5rem;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-result:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.btn-result.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.match-winner-display {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #dcfce7;
+  border-left: 3px solid #16a34a;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+/* Print-only Pool Match Sheet */
+.print-only {
+  display: none;
+}
+
+.pool-match-sheet {
+  margin-top: 1.5rem;
+}
+
+.match-sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.match-sheet-table th,
+.match-sheet-table td {
+  border: 1px solid #000;
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.match-sheet-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+.result-cell {
+  min-width: 80px;
+}
+
+.pool-standings-summary {
+  margin-top: 2rem;
+  page-break-before: always;
+}
+
+.standings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.standing-card {
+  border: 2px solid #000;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.standing-card h4 {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.standing-card ol {
+  margin-left: 1.5rem;
+}
+
+.standing-card li {
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
 }
 
 /* Print Footer */
@@ -565,32 +1059,473 @@ body {
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .pools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bracket-container {
+    gap: 1rem;
+  }
+
+  .bracket-column {
+    min-width: 240px;
+  }
+}
+
 @media (max-width: 768px) {
   .app {
+    padding: 0.5rem;
+  }
+
+  .app-header {
     padding: 1rem;
   }
 
   .app-header h1 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
   }
 
   .table-tabs {
-    flex-direction: column;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .tab-button {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .table-manager {
+    padding: 1rem;
   }
 
   .groups-container {
     grid-template-columns: 1fr;
   }
 
+  .pools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pool-card {
+    padding: 1rem;
+  }
+
   .bracket-container {
     flex-direction: column;
+    padding: 0.5rem;
+  }
+
+  .bracket-column {
+    min-width: unset;
+    width: 100%;
   }
 
   .add-member-form {
     flex-direction: column;
   }
 
-  .add-member-form input {
+  .add-member-form input,
+  .add-member-form select {
     width: 100%;
+  }
+
+  .google-sheets-input-group {
+    flex-direction: column;
+  }
+
+  .google-sheets-input {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .import-actions {
+    flex-direction: column;
+  }
+
+  .import-actions button,
+  .import-actions label {
+    width: 100%;
+  }
+
+  .btn-lg {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .member-item {
+    flex-wrap: wrap;
+  }
+
+  .member-name {
+    flex-basis: 100%;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .pool-team {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .team-type {
+    align-self: flex-start;
+  }
+
+  .bracket-match {
+    padding: 0.75rem;
+  }
+
+  .bracket-team {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+@media print {
+  /* Hide non-printable elements */
+  .no-print,
+  .print-hidden {
+    display: none !important;
+  }
+
+  /* Show print-only elements */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+
+  body {
+    background: white;
+  }
+
+  /* Header styling for print */
+  .print-header,
+  .bracket-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    page-break-after: avoid;
+  }
+
+  .print-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .print-header h2 {
+    font-size: 1.25rem;
+  }
+
+  /* Pool Stage Print Sections */
+  .print-section {
+    page-break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+
+  .pool-stage {
+    page-break-after: always;
+  }
+
+  /* Pool cards for print */
+  .pools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .pool-card {
+    border: 2px solid #000;
+    page-break-inside: avoid;
+  }
+
+  /* Knockout bracket print layout */
+  .bracket-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .bracket-column {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Knockout team inputs - hide inputs, show lines */
+  .team-name-input input {
+    display: none !important;
+  }
+
+  .team-name-input .print-line {
+    display: block !important;
+    border-bottom: 1px solid #000;
+    min-height: 20px;
+    margin-top: 0.25rem;
+  }
+
+  .champion-name-input input {
+    display: none !important;
+  }
+
+  .champion-name-input .print-line {
+    display: block !important;
+    border-bottom: 2px solid #000;
+    min-height: 24px;
+    margin-top: 0.5rem;
+  }
+
+  /* Result boxes */
+  .match-result-box {
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid #000;
+  }
+
+  .result-line {
+    display: block !important;
+    border-bottom: 1px solid #000;
+    min-height: 20px;
+    margin-top: 0.25rem;
+  }
+
+  /* Pool stage view print */
+  .pool-stage-view {
+    width: 100%;
+  }
+
+  .pool-result-card {
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem;
+    border: 2px solid #000;
+    padding: 1rem;
+  }
+
+  .pools-results-grid {
+    display: block;
+  }
+
+  /* Match sheet table */
+  .match-sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  .match-sheet-table th,
+  .match-sheet-table td {
+    border: 1px solid #000;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .match-sheet-table th {
+    background: #f0f0f0 !important;
+    font-weight: 700;
+  }
+
+  /* Standings summary */
+  .pool-standings-summary {
+    page-break-before: always;
+    margin-top: 2rem;
+  }
+
+  .standings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .standing-card {
+    border: 2px solid #000;
+    padding: 1rem;
+    page-break-inside: avoid;
+  }
+
+  .standing-card ol {
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .standing-card li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Champion box */
+  .champion-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 3px solid #000;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  .trophy {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Footer */
+  .print-footer {
+    display: none !important;
+  }
+
+  /* Remove shadows and backgrounds for print */
+  .card,
+  .pool-card,
+  .bracket-match,
+  .knockout-match {
+    box-shadow: none !important;
+  }
+
+  /* Ensure black text for print */
+  body,
+  h1, h2, h3, h4, h5, h6,
+  p, span, div, td, th {
+    color: #000 !important;
+  }
+
+  /* Team badges */
+  .team-type,
+  .team-badge {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+  }
+
+  .badge-bd,
+  .team-type.type-bd {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+  }
+}
+
+/* ===================================
+   GROUP D AND BD PAIR STYLING
+   =================================== */
+
+/* Group D section styling - Pink theme */
+.group-section.group-d {
+  background: #fce7f3;  /* Light pink */
+  border-color: #ec4899;  /* Pink-500 */
+}
+
+/* BD badges - Pink theme */
+.badge-bd,
+.team-type.type-bd {
+  background: #fce7f3;
+  color: #be185d;  /* Pink-700 */
+}
+
+/* ===================================
+   FORMAT SELECTOR STYLING
+   =================================== */
+
+.format-selector {
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  text-align: center;
+}
+
+.format-selector h3 {
+  margin-bottom: 1rem;
+  color: #1e293b;
+  font-size: 1.25rem;
+}
+
+.format-options {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.format-option {
+  flex: 1;
+  min-width: 200px;
+  max-width: 300px;
+  padding: 1.5rem;
+  border: 3px solid #e2e8f0;
+  background: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.format-option:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.format-option.active {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.format-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.format-option.active .format-title {
+  color: #2563eb;
+}
+
+.format-desc {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.format-rule {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Responsive format selector */
+@media (max-width: 768px) {
+  .format-options {
+    flex-direction: column;
+  }
+
+  .format-option {
+    max-width: 100%;
   }
 }

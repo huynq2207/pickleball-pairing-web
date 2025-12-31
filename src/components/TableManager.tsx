@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Table } from '../types';
+import type { Table, PairingFormat } from '../types';
 import { CSVImporter } from './CSVImporter';
 import { MemberList } from './MemberList';
 import { BracketView } from './BracketView';
+import { PoolStageView } from './PoolStageView';
 import { createPairs } from '../utils/pairingAlgorithm';
 import { generatePoolStage, generateKnockoutStage, calculateMatchTimes } from '../utils/bracketGenerator';
 
@@ -13,14 +14,58 @@ interface TableManagerProps {
 
 export function TableManager({ table, onChange }: TableManagerProps) {
   const [showBracket, setShowBracket] = useState(false);
+  const [viewMode, setViewMode] = useState<'pool' | 'knockout'>('pool'); // Default to pool stage view
+
+  const handleFormatChange = (newFormat: PairingFormat) => {
+    // Check if any member has group D
+    const hasGroupD = table.members.some(m => m.group === 'D');
+
+    if (newFormat === '3-group' && hasGroupD) {
+      alert('Không thể chuyển sang format 3 nhóm khi có thành viên nhóm D. Vui lòng xóa hoặc chuyển họ sang nhóm khác.');
+      return;
+    }
+
+    // Confirm if has members
+    if (table.members.length > 0) {
+      const proceed = window.confirm('Đổi format sẽ reset bracket. Bạn có muốn tiếp tục không?');
+      if (!proceed) return;
+    }
+
+    onChange({
+      ...table,
+      pairingFormat: newFormat,
+      poolGroups: [],
+      knockoutRounds: []
+    });
+    setShowBracket(false);
+  };
 
   const handleMembersChange = (members: typeof table.members) => {
     onChange({ ...table, members });
   };
 
+  const handleUpdatePoolMatch = (poolId: string, matchId: string, winner: 'AC' | 'BB') => {
+    const updatedPools = table.poolGroups.map(pool => {
+      if (pool.id === poolId) {
+        return {
+          ...pool,
+          matches: pool.matches.map(match =>
+            match.id === matchId ? { ...match, winner } : match
+          )
+        };
+      }
+      return pool;
+    });
+
+    onChange({
+      ...table,
+      poolGroups: updatedPools
+    });
+  };
+
   const handleGenerateBracket = () => {
     // Create pairs
-    const { acPairs, bbPairs, warnings } = createPairs(table.members);
+    const { acPairs, bbPairs, bdPairs, warnings } = createPairs(table.members, table.pairingFormat);
 
     if (warnings.length > 0) {
       const proceed = window.confirm(
@@ -29,13 +74,21 @@ export function TableManager({ table, onChange }: TableManagerProps) {
       if (!proceed) return;
     }
 
-    if (acPairs.length === 0 || bbPairs.length === 0) {
-      alert('Không đủ thành viên để tạo cặp. Cần ít nhất 1 cặp AC và 1 cặp BB.');
-      return;
+    // Conditional validation based on format
+    if (table.pairingFormat === '3-group') {
+      if (acPairs.length === 0 || bbPairs.length === 0) {
+        alert('Không đủ thành viên để tạo cặp. Cần ít nhất 1 cặp AC và 1 cặp BB.');
+        return;
+      }
+    } else {
+      if (acPairs.length === 0 || bdPairs.length === 0) {
+        alert('Không đủ thành viên để tạo cặp. Cần ít nhất 1 cặp AC và 1 cặp BD.');
+        return;
+      }
     }
 
     // Generate pool stage
-    const poolGroups = generatePoolStage(acPairs, bbPairs);
+    const poolGroups = generatePoolStage(acPairs, bbPairs, bdPairs, table.pairingFormat);
 
     // Generate knockout stage
     const knockoutRounds = generateKnockoutStage(poolGroups);
@@ -55,6 +108,7 @@ export function TableManager({ table, onChange }: TableManagerProps) {
     });
 
     setShowBracket(true);
+    setViewMode('knockout'); // Tự động chuyển sang tab Knockout vì nó hiển thị cả vòng bảng
 
     // Show summary
     const totalMatches = timedPools.reduce((sum, pool) => sum + pool.matches.length, 0) +
@@ -77,14 +131,40 @@ export function TableManager({ table, onChange }: TableManagerProps) {
 
       {!showBracket ? (
         <div className="setup-phase">
+          <div className="format-selector">
+            <h3>Chọn Format Ghép Đôi</h3>
+            <div className="format-options">
+              <button
+                type="button"
+                className={`format-option ${table.pairingFormat === '3-group' ? 'active' : ''}`}
+                onClick={() => handleFormatChange('3-group')}
+              >
+                <div className="format-title">Format 3 Nhóm</div>
+                <div className="format-desc">A-C vs B-B</div>
+                <div className="format-rule">Cân bằng: A=C, B chẵn</div>
+              </button>
+              <button
+                type="button"
+                className={`format-option ${table.pairingFormat === '4-group' ? 'active' : ''}`}
+                onClick={() => handleFormatChange('4-group')}
+              >
+                <div className="format-title">Format 4 Nhóm</div>
+                <div className="format-desc">A-C vs B-D</div>
+                <div className="format-rule">Cân bằng: A=C, B=D</div>
+              </button>
+            </div>
+          </div>
+
           <CSVImporter
             tableId={table.id}
+            pairingFormat={table.pairingFormat}
             onImport={handleMembersChange}
           />
 
           <MemberList
             members={table.members}
             tableId={table.id}
+            pairingFormat={table.pairingFormat}
             onChange={handleMembersChange}
           />
 
@@ -119,11 +199,35 @@ export function TableManager({ table, onChange }: TableManagerProps) {
             </button>
           </div>
 
-          <BracketView
-            tableName={table.name}
-            poolGroups={table.poolGroups}
-            knockoutRounds={table.knockoutRounds}
-          />
+          <div className="view-mode-tabs no-print">
+            <button
+              type="button"
+              className={`tab-button ${viewMode === 'pool' ? 'active' : ''}`}
+              onClick={() => setViewMode('pool')}
+            >
+              📋 Vòng Bảng
+            </button>
+            <button
+              type="button"
+              className={`tab-button ${viewMode === 'knockout' ? 'active' : ''}`}
+              onClick={() => setViewMode('knockout')}
+            >
+              🏆 Vòng Knockout
+            </button>
+          </div>
+
+          {viewMode === 'pool' ? (
+            <PoolStageView
+              poolGroups={table.poolGroups}
+              onUpdateMatch={handleUpdatePoolMatch}
+            />
+          ) : (
+            <BracketView
+              tableName={table.name}
+              poolGroups={table.poolGroups}
+              knockoutRounds={table.knockoutRounds}
+            />
+          )}
         </div>
       )}
     </div>

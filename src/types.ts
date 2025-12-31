@@ -1,4 +1,5 @@
-export type Group = 'A' | 'B' | 'C';
+export type Group = 'A' | 'B' | 'C' | 'D';
+export type PairingFormat = '3-group' | '4-group';
 
 export interface Member {
   id: string;
@@ -11,7 +12,7 @@ export interface Pair {
   id: string;
   player1: Member;
   player2: Member;
-  type: 'AC' | 'BB'; // A-C pair or B-B pair
+  type: 'AC' | 'BB' | 'BD'; // A-C pair, B-B pair, or B-D pair
 }
 
 export interface Match {
@@ -52,6 +53,7 @@ export interface Table {
   members: Member[];
   poolGroups: PoolGroup[]; // Vòng bảng
   knockoutRounds: KnockoutRound[]; // Vòng knockout
+  pairingFormat: PairingFormat; // Format ghép đôi
 }
 
 export interface TournamentConfig {

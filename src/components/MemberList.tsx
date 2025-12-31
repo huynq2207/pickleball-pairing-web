@@ -1,22 +1,24 @@
 import { useState } from 'react';
-import { Member, Group } from '../types';
+import type { Member, Group, PairingFormat } from '../types';
 import { getBalanceRecommendation } from '../utils/pairingAlgorithm';
 
 interface MemberListProps {
   members: Member[];
   tableId: string;
+  pairingFormat: PairingFormat;
   onChange: (members: Member[]) => void;
 }
 
-export function MemberList({ members, tableId, onChange }: MemberListProps) {
+export function MemberList({ members, tableId, pairingFormat, onChange }: MemberListProps) {
   const [newName, setNewName] = useState('');
   const [newGroup, setNewGroup] = useState<Group>('A');
 
   const groupA = members.filter(m => m.group === 'A');
   const groupB = members.filter(m => m.group === 'B');
   const groupC = members.filter(m => m.group === 'C');
+  const groupD = members.filter(m => m.group === 'D');
 
-  const balanceWarning = getBalanceRecommendation(members);
+  const balanceWarning = getBalanceRecommendation(members, pairingFormat);
 
   const handleAdd = () => {
     if (!newName.trim()) return;
@@ -40,7 +42,7 @@ export function MemberList({ members, tableId, onChange }: MemberListProps) {
     onChange(members.map(m => m.id === id ? { ...m, group: newGroup } : m));
   };
 
-  const renderGroup = (groupMembers: Member[], groupName: string, groupLetter: Group) => (
+  const renderGroup = (groupMembers: Member[], groupLetter: Group) => (
     <div className={`group-section group-${groupLetter.toLowerCase()}`}>
       <h4>Nhóm {groupLetter} ({groupMembers.length} người)</h4>
       <div className="member-list">
@@ -59,6 +61,7 @@ export function MemberList({ members, tableId, onChange }: MemberListProps) {
                 <option value="A">A</option>
                 <option value="B">B</option>
                 <option value="C">C</option>
+                {pairingFormat === '4-group' && <option value="D">D</option>}
               </select>
               <button
                 type="button"
@@ -90,6 +93,7 @@ export function MemberList({ members, tableId, onChange }: MemberListProps) {
           <option value="A">Nhóm A</option>
           <option value="B">Nhóm B</option>
           <option value="C">Nhóm C</option>
+          {pairingFormat === '4-group' && <option value="D">Nhóm D</option>}
         </select>
         <button type="button" className="btn btn-primary" onClick={handleAdd}>
           Thêm
@@ -103,13 +107,20 @@ export function MemberList({ members, tableId, onChange }: MemberListProps) {
       )}
 
       <div className="groups-container">
-        {renderGroup(groupA, 'A', 'A')}
-        {renderGroup(groupB, 'B', 'B')}
-        {renderGroup(groupC, 'C', 'C')}
+        {renderGroup(groupA, 'A')}
+        {renderGroup(groupB, 'B')}
+        {renderGroup(groupC, 'C')}
+        {pairingFormat === '4-group' && renderGroup(groupD, 'D')}
       </div>
 
       <div className="summary">
-        <strong>Tổng: {members.length} người</strong>
+        <strong>
+          Tổng: {members.length} người
+          {pairingFormat === '4-group'
+            ? ` (A: ${groupA.length}, B: ${groupB.length}, C: ${groupC.length}, D: ${groupD.length})`
+            : ` (A: ${groupA.length}, B: ${groupB.length}, C: ${groupC.length})`
+          }
+        </strong>
       </div>
     </div>
   );

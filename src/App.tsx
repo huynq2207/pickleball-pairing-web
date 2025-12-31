@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './App.css';
-import { Table } from './types';
+import type { Table } from './types';
 import { TableManager } from './components/TableManager';
 
 function App() {
@@ -10,14 +10,16 @@ function App() {
       name: 'VUI KHOẺ',
       members: [],
       poolGroups: [],
-      knockoutRounds: []
+      knockoutRounds: [],
+      pairingFormat: '3-group'
     },
     {
       id: 'SONG_KHOE',
       name: 'SỐNG KHOẺ',
       members: [],
       poolGroups: [],
-      knockoutRounds: []
+      knockoutRounds: [],
+      pairingFormat: '3-group'
     }
   ]);
 
@@ -33,7 +35,7 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>🏓 Hệ thống Bốc cặp Pickleball</h1>
-        <p className="subtitle">Format: Vòng bảng + Knockout | Mỗi người: 2-3 trận</p>
+        <p className="subtitle">Hỗ trợ: 3 nhóm (A-C vs B-B) & 4 nhóm (A-C vs B-D) | Format: Vòng bảng + Knockout</p>
       </header>
 
       <div className="table-tabs no-print">

@@ -1,15 +1,38 @@
 import { useState } from 'react';
-import { Member } from '../types';
+import type { Member, PairingFormat } from '../types';
 import { parseCSV, downloadSampleCSV } from '../utils/csvParser';
+import { fetchGoogleSheetsData } from '../utils/googleSheets';
 
 interface CSVImporterProps {
   tableId: string;
+  pairingFormat: PairingFormat;
   onImport: (members: Member[]) => void;
 }
 
-export function CSVImporter({ tableId, onImport }: CSVImporterProps) {
+export function CSVImporter({ tableId, pairingFormat, onImport }: CSVImporterProps) {
   const [error, setError] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ total: number; groupA: number; groupB: number; groupC: number } | null>(null);
+  const [preview, setPreview] = useState<{ total: number; groupA: number; groupB: number; groupC: number; groupD: number } | null>(null);
+  const [googleSheetsUrl, setGoogleSheetsUrl] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const processCsvContent = (csvContent: string) => {
+    try {
+      const members = parseCSV(csvContent, tableId, pairingFormat);
+
+      // Calculate preview
+      const groupA = members.filter(m => m.group === 'A').length;
+      const groupB = members.filter(m => m.group === 'B').length;
+      const groupC = members.filter(m => m.group === 'C').length;
+      const groupD = members.filter(m => m.group === 'D').length;
+
+      setPreview({ total: members.length, groupA, groupB, groupC, groupD });
+      setError(null);
+      onImport(members);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Lỗi đọc dữ liệu CSV');
+      setPreview(null);
+    }
+  };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -18,25 +41,33 @@ export function CSVImporter({ tableId, onImport }: CSVImporterProps) {
     const reader = new FileReader();
 
     reader.onload = (e) => {
-      try {
-        const csvContent = e.target?.result as string;
-        const members = parseCSV(csvContent, tableId);
-
-        // Calculate preview
-        const groupA = members.filter(m => m.group === 'A').length;
-        const groupB = members.filter(m => m.group === 'B').length;
-        const groupC = members.filter(m => m.group === 'C').length;
-
-        setPreview({ total: members.length, groupA, groupB, groupC });
-        setError(null);
-        onImport(members);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Lỗi đọc file CSV');
-        setPreview(null);
-      }
+      const csvContent = e.target?.result as string;
+      processCsvContent(csvContent);
     };
 
     reader.readAsText(file);
+  };
+
+  const handleGoogleSheetsImport = async () => {
+    if (!googleSheetsUrl.trim()) {
+      setError('Vui lòng nhập link Google Sheets');
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setPreview(null);
+
+    try {
+      const csvContent = await fetchGoogleSheetsData(googleSheetsUrl);
+      processCsvContent(csvContent);
+      setGoogleSheetsUrl(''); // Clear input on success
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Lỗi tải Google Sheets');
+      setPreview(null);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -47,9 +78,9 @@ export function CSVImporter({ tableId, onImport }: CSVImporterProps) {
         <button
           type="button"
           className="btn btn-secondary"
-          onClick={downloadSampleCSV}
+          onClick={() => downloadSampleCSV(pairingFormat)}
         >
-          📥 Tải file mẫu CSV
+          📥 Tải file mẫu CSV ({pairingFormat === '3-group' ? '3 nhóm' : '4 nhóm'})
         </button>
 
         <label className="btn btn-primary file-input-label">
@@ -63,6 +94,38 @@ export function CSVImporter({ tableId, onImport }: CSVImporterProps) {
         </label>
       </div>
 
+      <div className="google-sheets-section">
+        <div className="divider">
+          <span>HOẶC</span>
+        </div>
+
+        <div className="google-sheets-input-group">
+          <input
+            type="text"
+            placeholder="Dán link Google Sheets (public) tại đây..."
+            value={googleSheetsUrl}
+            onChange={(e) => setGoogleSheetsUrl(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && handleGoogleSheetsImport()}
+            disabled={isLoading}
+            className="google-sheets-input"
+          />
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleGoogleSheetsImport}
+            disabled={isLoading || !googleSheetsUrl.trim()}
+          >
+            {isLoading ? '⏳ Đang tải...' : '📊 Import từ Google Sheets'}
+          </button>
+        </div>
+
+        <div className="google-sheets-help">
+          <small>
+            💡 <strong>Hướng dẫn:</strong> File Google Sheets phải được chia sẻ công khai (Anyone with the link)
+          </small>
+        </div>
+      </div>
+
       {error && (
         <div className="alert alert-error">
           {error}
@@ -73,7 +136,10 @@ export function CSVImporter({ tableId, onImport }: CSVImporterProps) {
         <div className="alert alert-success">
           <strong>Đã import thành công!</strong>
           <br />
-          Tổng: {preview.total} người ({preview.groupA}A, {preview.groupB}B, {preview.groupC}C)
+          {pairingFormat === '3-group'
+            ? `Tổng: ${preview.total} người (${preview.groupA}A, ${preview.groupB}B, ${preview.groupC}C)`
+            : `Tổng: ${preview.total} người (${preview.groupA}A, ${preview.groupB}B, ${preview.groupC}C, ${preview.groupD}D)`
+          }
         </div>
       )}
     </div>

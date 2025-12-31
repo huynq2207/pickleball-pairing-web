@@ -38,22 +38,75 @@ npm run dev
 2. **Chỉnh sửa file CSV**
    - Mở file bằng Excel hoặc Google Sheets
    - Format: 2 cột `Tên,Nhóm`
-   - Ví dụ:
-     ```
-     Nguyễn Văn A,A
-     Trần Văn B,A
-     Lê Văn C,B
-     Phạm Văn D,B
-     Hoàng Văn E,C
-     Vũ Văn F,C
-     ```
+   - **Có thể có hoặc không có dòng header** (hệ thống tự động detect)
+
+   **Cách 1: Có header (Khuyến nghị)**
+   ```csv
+   Tên,Nhóm
+   Nguyễn Văn A,A
+   Trần Văn B,A
+   Lê Văn C,B
+   Phạm Văn D,B
+   Hoàng Văn E,C
+   Vũ Văn F,C
+   ```
+
+   **Cách 2: Không có header**
+   ```csv
+   Nguyễn Văn A,A
+   Trần Văn B,A
+   Lê Văn C,B
+   Phạm Văn D,B
+   Hoàng Văn E,C
+   Vũ Văn F,C
+   ```
+
+   **Lưu ý:** Hệ thống tự động nhận diện và bỏ qua dòng header nếu có
 
 3. **Upload file CSV**
    - Click "📂 Chọn file CSV"
    - Chọn file đã chỉnh sửa
    - Hệ thống sẽ hiển thị preview: "Tổng: X người (XA, XB, XC)"
 
-### Cách 2: Thêm thủ công
+### Cách 2: Import từ Google Sheets (Khuyến nghị - Dễ dàng nhất)
+
+1. **Tạo Google Sheets**
+   - Tạo file Google Sheets mới
+   - Format: 2 cột `Tên,Nhóm`
+   - **Có thể có hoặc không có dòng header** (hệ thống tự động detect)
+   - Ví dụ (có header - khuyến nghị):
+
+   | Tên              | Nhóm |
+   |------------------|------|
+   | Nguyễn Văn A     | A    |
+   | Trần Văn B       | A    |
+   | Lê Văn C         | B    |
+   | Phạm Văn D       | B    |
+   | Hoàng Văn E      | C    |
+   | Vũ Văn F         | C    |
+
+2. **Chia sẻ công khai**
+   - Click nút "Share" (góc trên bên phải)
+   - Chọn "Anyone with the link"
+   - Quyền: "Viewer" (chỉ xem)
+   - Click "Copy link"
+
+3. **Import vào hệ thống**
+   - Dán link vào ô "Dán link Google Sheets (public) tại đây..."
+   - Click "📊 Import từ Google Sheets" hoặc nhấn Enter
+   - Hệ thống sẽ tự động tải và import dữ liệu
+
+**Ưu điểm:**
+- ✅ Không cần tải file lên
+- ✅ Có thể cập nhật trực tiếp trên Google Sheets
+- ✅ Dễ chia sẻ và cộng tác
+- ✅ Tự động đồng bộ dữ liệu mới nhất
+
+**Lưu ý:**
+- ⚠️ File phải được chia sẻ công khai (Anyone with the link)
+- ⚠️ Link mẫu: `https://docs.google.com/spreadsheets/d/{ID}/edit?gid={GID}#gid={GID}`
+
+### Cách 3: Thêm thủ công
 
 1. Nhập tên thành viên vào ô "Nhập tên thành viên"
 2. Chọn nhóm (A, B, hoặc C)
@@ -188,6 +241,7 @@ src/
 ### Lỗi: "Nhóm phải là A, B, hoặc C"
 - Cột thứ 2 phải là A, B, hoặc C (không phân biệt hoa thường)
 - Kiểm tra không có ký tự lạ
+- **Đã fix:** Hệ thống tự động bỏ qua dòng header nếu có (Tên,Nhóm)
 
 ### Cảnh báo: "Số người mất cân bằng"
 - Điều chỉnh số lượng theo gợi ý của hệ thống
@@ -196,6 +250,31 @@ src/
 ### Không có button "Bốc cặp"
 - Phải có ít nhất 4 người (2A, 2B, 2C hoặc 4B)
 - Kiểm tra đã nhập đủ thành viên chưa
+
+### Lỗi Google Sheets: "Không thể truy cập Google Sheets"
+**Nguyên nhân:** File chưa được chia sẻ công khai
+
+**Giải pháp:**
+1. Mở file Google Sheets
+2. Click nút "Share" (góc trên bên phải)
+3. Chọn "Anyone with the link"
+4. Đảm bảo quyền là "Viewer" hoặc "Commenter"
+5. Click "Copy link" và thử lại
+
+### Lỗi: "URL Google Sheets không hợp lệ"
+- Kiểm tra link có đúng format không
+- Link phải chứa `/spreadsheets/d/`
+- Ví dụ hợp lệ: `https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=586627924#gid=586627924`
+
+### Lỗi: "Google Sheets trống hoặc không có dữ liệu"
+- Kiểm tra sheet có dữ liệu không
+- Đảm bảo đang ở đúng tab/sheet (kiểm tra `gid` trong URL)
+- Dữ liệu phải bắt đầu từ dòng 1 (không có header nếu không muốn)
+
+### Google Sheets import bị chậm
+- Bình thường, chờ vài giây
+- Kiểm tra kết nối internet
+- Nếu quá lâu (>10s), thử refresh lại trang
 
 ---
 

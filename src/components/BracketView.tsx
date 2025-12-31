@@ -1,20 +1,13 @@
-import { PoolGroup, KnockoutRound, Match } from '../types';
+import type { PoolGroup, KnockoutRound } from '../types';
 
 interface BracketViewProps {
   tableName: string;
   poolGroups: PoolGroup[];
   knockoutRounds: KnockoutRound[];
+  onUpdatePoolMatch?: (poolId: string, matchId: string, winner: 'AC' | 'BB') => void;
 }
 
 export function BracketView({ tableName, poolGroups, knockoutRounds }: BracketViewProps) {
-  const formatTeamName = (match: Match, isAC: boolean) => {
-    const pair = isAC ? match.pairAC : match.pairBB;
-    if (pair.player1.id === 'tbd') {
-      return pair.player1.name; // TBD placeholder
-    }
-    return `${pair.player1.name} & ${pair.player2.name}`;
-  };
-
   const renderPoolStage = () => (
     <div className="pool-stage print-section">
       <h2>VÒNG BẢNG</h2>
@@ -49,6 +42,14 @@ export function BracketView({ tableName, poolGroups, knockoutRounds }: BracketVi
     const semis = knockoutRounds.find(r => r.roundName === 'Bán kết');
     const final = knockoutRounds.find(r => r.roundName === 'Chung kết');
 
+    // Tứ kết seeding: Nhất A vs Nhì D, Nhất B vs Nhì C, Nhất C vs Nhì B, Nhất D vs Nhì A
+    const quarterSeeds = [
+      { team1: 'Nhất Bảng A', team2: 'Nhì Bảng D' },
+      { team1: 'Nhất Bảng B', team2: 'Nhì Bảng C' },
+      { team1: 'Nhất Bảng C', team2: 'Nhì Bảng B' },
+      { team1: 'Nhất Bảng D', team2: 'Nhì Bảng A' }
+    ];
+
     return (
       <div className="knockout-stage print-section">
         <h2>VÒNG LOẠI TRỰC TIẾP</h2>
@@ -57,13 +58,22 @@ export function BracketView({ tableName, poolGroups, knockoutRounds }: BracketVi
           <div className="bracket-column quarters">
             <h3>Tứ kết</h3>
             {quarters?.matches.map((match, idx) => (
-              <div key={match.id} className="bracket-match">
-                <div className="match-label">Trận {idx + 1}</div>
-                <div className="bracket-team team1">
-                  {formatTeamName(match, true)}
+              <div key={match.id} className="bracket-match knockout-match">
+                <div className="match-label">Tứ kết {idx + 1}</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">{quarterSeeds[idx]?.team1}</div>
                 </div>
-                <div className="bracket-team team2">
-                  {formatTeamName(match, false)}
+
+                <div className="match-vs-knockout">vs</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">{quarterSeeds[idx]?.team2}</div>
+                </div>
+
+                <div className="match-result-box">
+                  <strong>Kết quả:</strong>
+                  <div className="result-line">_____________________________</div>
                 </div>
               </div>
             ))}
@@ -73,13 +83,22 @@ export function BracketView({ tableName, poolGroups, knockoutRounds }: BracketVi
           <div className="bracket-column semis">
             <h3>Bán kết</h3>
             {semis?.matches.map((match, idx) => (
-              <div key={match.id} className="bracket-match">
-                <div className="match-label">Trận {idx + 1}</div>
-                <div className="bracket-team team1">
-                  {formatTeamName(match, true)}
+              <div key={match.id} className="bracket-match knockout-match">
+                <div className="match-label">Bán kết {idx + 1}</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Tứ kết {idx * 2 + 1}</div>
                 </div>
-                <div className="bracket-team team2">
-                  {formatTeamName(match, false)}
+
+                <div className="match-vs-knockout">vs</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Tứ kết {idx * 2 + 2}</div>
+                </div>
+
+                <div className="match-result-box">
+                  <strong>Kết quả:</strong>
+                  <div className="result-line">_____________________________</div>
                 </div>
               </div>
             ))}
@@ -89,17 +108,23 @@ export function BracketView({ tableName, poolGroups, knockoutRounds }: BracketVi
           <div className="bracket-column final">
             <h3>Chung kết</h3>
             {final?.matches.map((match) => (
-              <div key={match.id} className="bracket-match final-match">
+              <div key={match.id} className="bracket-match knockout-match final-match">
                 <div className="match-label">CHUNG KẾT</div>
-                <div className="bracket-team team1">
-                  {formatTeamName(match, true)}
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Bán kết 1</div>
                 </div>
-                <div className="bracket-team team2">
-                  {formatTeamName(match, false)}
+
+                <div className="match-vs-knockout">vs</div>
+
+                <div className="knockout-team">
+                  <div className="team-placeholder">Thắng Bán kết 2</div>
                 </div>
+
                 <div className="champion-box">
                   <div className="trophy">🏆</div>
                   <div className="champion-label">VÔ ĐỊCH</div>
+                  <div className="print-line">_____________________________</div>
                 </div>
               </div>
             ))}

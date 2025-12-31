@@ -12,27 +12,35 @@
 
 ---
 
-## PHƯƠNG ÁN 1: Vòng bảng + Tứ kết (Khuyến nghị)
+## PHƯƠNG ÁN: Vòng bảng + Tứ kết (Khuyến nghị)
 
 ### Giai đoạn 1: Vòng bảng (Round Robin)
 
+**🔄 LOGIC MỚI - Cân bằng AC giữa các bảng:**
+- ✅ Mỗi bảng có **2 đội AC** (cố định)
+- ✅ Đội BB được chia đều vào 4 bảng
+- ✅ Random shuffle để công bằng
+- ✅ Đảm bảo mọi bảng đều có cả AC và BB
+
 Chia 13-14 đội thành 4 bảng nhỏ:
 
-#### Bảng VUI KHOẺ - Chia 4 bảng:
+#### Bảng VUI KHOẺ - Chia 4 bảng (8 AC + 5 BB):
 ```
 ┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
 │   BẢNG A (3)    │   BẢNG B (3)    │   BẢNG C (4)    │   BẢNG D (3)    │
 ├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
-│ 1. AC-1         │ 1. AC-4         │ 1. AC-7         │ 1. BB-3         │
-│ 2. AC-2         │ 2. AC-5         │ 2. AC-8         │ 2. BB-4         │
-│ 3. AC-3         │ 3. AC-6         │ 3. BB-1         │ 3. BB-5         │
-│                 │                 │ 4. BB-2         │                 │
+│ 1. AC-1 ⚡      │ 1. AC-3 ⚡      │ 1. AC-5 ⚡      │ 1. AC-7 ⚡      │
+│ 2. AC-2 ⚡      │ 2. AC-4 ⚡      │ 2. AC-6 ⚡      │ 2. AC-8 ⚡      │
+│ 3. BB-1 🔶      │ 3. BB-2 🔶      │ 3. BB-3 🔶      │ 3. BB-5 🔶      │
+│                 │                 │ 4. BB-4 🔶      │                 │
 ├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ 2 AC + 1 BB     │ 2 AC + 1 BB     │ 2 AC + 2 BB     │ 2 AC + 1 BB     │
 │ Mỗi đội: 2 trận │ Mỗi đội: 2 trận │ Mỗi đội: 3 trận │ Mỗi đội: 2 trận │
 │ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │
 └─────────────────┴─────────────────┴─────────────────┴─────────────────┘
 ```
 
+**✅ Cân bằng AC:** Mỗi bảng đều có 2 đội AC (⚡)
 **Số trận vòng bảng:**
 - Bảng A: C(3,2) = 3 trận
 - Bảng B: C(3,2) = 3 trận
@@ -42,25 +50,27 @@ Chia 13-14 đội thành 4 bảng nhỏ:
 
 ---
 
-#### Bảng SỐNG KHOẺ - Chia 4 bảng:
+#### Bảng SỐNG KHOẺ - Chia 4 bảng (8 AC + 6 BB):
 ```
 ┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
-│   BẢNG A (4)    │   BẢNG B (4)    │   BẢNG C (3)    │   BẢNG D (3)    │
+│   BẢNG A (3)    │   BẢNG B (4)    │   BẢNG C (4)    │   BẢNG D (3)    │
 ├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
-│ 1. AC-1         │ 1. AC-5         │ 1. BB-1         │ 1. BB-4         │
-│ 2. AC-2         │ 2. AC-6         │ 2. BB-2         │ 2. BB-5         │
-│ 3. AC-3         │ 3. AC-7         │ 3. BB-3         │ 3. BB-6         │
-│ 4. AC-4         │ 4. AC-8         │                 │                 │
+│ 1. AC-1 ⚡      │ 1. AC-3 ⚡      │ 1. AC-5 ⚡      │ 1. AC-7 ⚡      │
+│ 2. AC-2 ⚡      │ 2. AC-4 ⚡      │ 2. AC-6 ⚡      │ 2. AC-8 ⚡      │
+│ 3. BB-1 🔶      │ 3. BB-2 🔶      │ 3. BB-3 🔶      │ 3. BB-6 🔶      │
+│                 │ 4. BB-4 🔶      │ 4. BB-5 🔶      │                 │
 ├─────────────────┼─────────────────┼─────────────────┼─────────────────┤
-│ Mỗi đội: 3 trận │ Mỗi đội: 3 trận │ Mỗi đội: 2 trận │ Mỗi đội: 2 trận │
+│ 2 AC + 1 BB     │ 2 AC + 2 BB     │ 2 AC + 2 BB     │ 2 AC + 1 BB     │
+│ Mỗi đội: 2 trận │ Mỗi đội: 3 trận │ Mỗi đội: 3 trận │ Mỗi đội: 2 trận │
 │ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │ Top 2 vào TK    │
 └─────────────────┴─────────────────┴─────────────────┴─────────────────┘
 ```
 
+**✅ Cân bằng AC:** Mỗi bảng đều có 2 đội AC (⚡)
 **Số trận vòng bảng:**
-- Bảng A: C(4,2) = 6 trận
+- Bảng A: C(3,2) = 3 trận
 - Bảng B: C(4,2) = 6 trận
-- Bảng C: C(3,2) = 3 trận
+- Bảng C: C(4,2) = 6 trận
 - Bảng D: C(3,2) = 3 trận
 - **Tổng vòng bảng: 18 trận**
 
@@ -125,7 +135,7 @@ Chia 13-14 đội thành 4 bảng nhỏ:
 
 ---
 
-## TỔNG KẾT PHƯƠNG ÁN 1:
+## TỔNG KẾT PHƯƠNG ÁN:
 
 ### Bảng VUI KHOẺ:
 - Vòng bảng: 15 trận
@@ -143,100 +153,3 @@ Chia 13-14 đội thành 4 bảng nhỏ:
 - Vòng bảng: 2-3 trận
 - Nếu vào knockout: +1 đến +3 trận nữa
 - **Tổng: 2-6 trận/đội** (tùy thành tích)
-
----
-
-## PHƯƠNG ÁN 2: Knockout đơn giản (16 đội)
-
-Để đơn giản hơn, có thể làm tròn lên 16 đội:
-
-### Bảng VUI KHOẺ: Thêm 3 đội "BYE" (bỏ trống)
-- 13 đội thực + 3 BYE = 16 đội
-- Vòng 1/8: 8 trận (6 trận thực, 3 đội thắng BYE tự động vào vòng sau)
-- Tứ kết: 4 trận
-- Bán kết: 2 trận
-- Chung kết: 1 trận
-- **Tổng: 15 trận**
-- **Thời gian: 300 phút** ✅
-
-### Bảng SỐNG KHOẺ: Thêm 2 đội "BYE"
-- 14 đội thực + 2 BYE = 16 đội
-- Vòng 1/8: 8 trận (7 trận thực, 2 đội thắng BYE tự động)
-- Tứ kết: 4 trận
-- Bán kết: 2 trận
-- Chung kết: 1 trận
-- **Tổng: 15 trận**
-- **Thời gian: 300 phút** ✅
-
-```
-VÒNG 1/8          TỨ KẾT           BÁN KẾT          CHUNG KẾT
-(8 trận)          (4 trận)         (2 trận)         (1 trận)
-
-AC-1 ─┐
-      ├───► W1 ─┐
-BB-1 ─┘         │
-                ├───► W9 ─┐
-AC-2 ─┐         │         │
-      ├───► W2 ─┘         │
-BB-2 ─┘                   │
-                          ├───► W13 ─┐
-AC-3 ─┐                   │          │
-      ├───► W3 ─┐         │          │
-BB-3 ─┘         │         │          │
-                ├───► W10─┘          │
-AC-4 ─┐         │                    │
-      ├───► W4 ─┘                    │
-BYE  ─┘                              │
-                                     ├───► VÔ ĐỊCH
-AC-5 ─┐                              │
-      ├───► W5 ─┐                    │
-BB-4 ─┘         │                    │
-                ├───► W11─┐          │
-AC-6 ─┐         │         │          │
-      ├───► W6 ─┘         │          │
-BB-5 ─┘                   │          │
-                          ├───► W14 ─┘
-AC-7 ─┐                   │
-      ├───► W7 ─┐         │
-BYE  ─┘         │         │
-                ├───► W12─┘
-AC-8 ─┐         │
-      ├───► W8 ─┘
-BYE  ─┘
-```
-
-**Mỗi đội đánh:**
-- Thua ngay vòng 1: 1 trận
-- Thua tứ kết: 2 trận
-- Thua bán kết: 3 trận
-- Thua chung kết: 4 trận
-- **Vấn đề:** Không đảm bảo tối thiểu 2 trận/đội ❌
-
----
-
-## SO SÁNH 2 PHƯƠNG ÁN:
-
-| Tiêu chí | PA1: Vòng bảng + Knockout | PA2: Knockout đơn thuần |
-|----------|---------------------------|-------------------------|
-| **Số trận** | 22-26 trận | 15 trận |
-| **Thời gian** | 440-520 phút | 300 phút |
-| **Trận/đội (min)** | 2-3 trận | 1 trận ❌ |
-| **Trận/đội (max)** | 6 trận | 4 trận |
-| **Công bằng** | ✅ Mọi đội ít nhất 2 trận | ❌ Một số đội chỉ 1 trận |
-| **Hấp dẫn** | ✅ Nhiều trận hơn | ⚠️ Nhanh, ít trận |
-| **Phù hợp yêu cầu** | ✅ Đúng "min 2 trận" | ❌ Không đảm bảo |
-
----
-
-## KHUYẾN NGHỊ:
-
-**→ Chọn PHƯƠNG ÁN 1: Vòng bảng + Knockout**
-
-**Lý do:**
-1. ✅ Đảm bảo mỗi đội ít nhất 2 trận (đúng yêu cầu)
-2. ✅ Công bằng hơn cho mọi người
-3. ✅ Nhiều trận đấu = sôi động hơn
-4. ⚠️ Bảng SỐNG KHOẺ cần điều chỉnh nhẹ (giảm 1-2 trận vòng bảng hoặc bỏ tranh hạng 3)
-
-**Điều chỉnh cho Bảng SỐNG KHOẺ:**
-- Bỏ trận tranh hạng 3 → 25 trận (500 phút) - vượt 20 phút
