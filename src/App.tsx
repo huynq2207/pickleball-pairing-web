@@ -1,0 +1,67 @@
+import { useState } from 'react';
+import './App.css';
+import { Table } from './types';
+import { TableManager } from './components/TableManager';
+
+function App() {
+  const [tables, setTables] = useState<Table[]>([
+    {
+      id: 'VUI_KHOE',
+      name: 'VUI KHOẺ',
+      members: [],
+      poolGroups: [],
+      knockoutRounds: []
+    },
+    {
+      id: 'SONG_KHOE',
+      name: 'SỐNG KHOẺ',
+      members: [],
+      poolGroups: [],
+      knockoutRounds: []
+    }
+  ]);
+
+  const [activeTableIndex, setActiveTableIndex] = useState(0);
+
+  const handleTableChange = (index: number, updatedTable: Table) => {
+    const newTables = [...tables];
+    newTables[index] = updatedTable;
+    setTables(newTables);
+  };
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <h1>🏓 Hệ thống Bốc cặp Pickleball</h1>
+        <p className="subtitle">Format: Vòng bảng + Knockout | Mỗi người: 2-3 trận</p>
+      </header>
+
+      <div className="table-tabs no-print">
+        {tables.map((table, index) => (
+          <button
+            key={table.id}
+            className={`tab-button ${activeTableIndex === index ? 'active' : ''}`}
+            onClick={() => setActiveTableIndex(index)}
+          >
+            Bảng {table.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="tables-container">
+        <TableManager
+          table={tables[activeTableIndex]}
+          onChange={(updatedTable) => handleTableChange(activeTableIndex, updatedTable)}
+        />
+      </div>
+
+      <footer className="app-footer no-print">
+        <p>
+          Hệ thống bốc cặp Pickleball - Format: A-C vs B-B
+        </p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
