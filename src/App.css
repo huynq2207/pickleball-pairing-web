@@ -43,6 +43,99 @@ body {
   opacity: 0.9;
 }
 
+/* Tracker Links */
+.tracker-links {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tracker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #f39c12, #e74c3c);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tracker-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Tracker Navigation */
+.tracker-nav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tracker-nav .nav-link {
+  flex: 1;
+  padding: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tracker-nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.tracker-nav .nav-link.active {
+  background: linear-gradient(135deg, #f39c12, #e74c3c);
+  color: #fff;
+}
+
+.tracker-nav .nav-link.admin {
+  flex: 0;
+  min-width: 90px;
+  background: rgba(52, 152, 219, 0.3);
+  font-size: 0.8rem;
+}
+
+.tracker-nav .nav-link.admin:hover {
+  background: rgba(52, 152, 219, 0.5);
+}
+
+/* Admin Navigation */
+.admin-nav {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
 /* Tabs */
 .table-tabs {
   display: flex;

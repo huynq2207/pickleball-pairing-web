@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 import type { Table } from './types';
 import { TableManager } from './components/TableManager';
+import { TrackerPage } from './pages/TrackerPage';
 
-function App() {
+function AdminPage() {
   const [tables, setTables] = useState<Table[]>([
     {
       id: 'VUI_KHOE',
@@ -40,6 +42,10 @@ function App() {
         <p className="subtitle">Hỗ trợ: 3 nhóm (A-C vs B-B) & 4 nhóm (A-C vs B-D) | Format: Vòng bảng + Knockout</p>
       </header>
 
+      <div className="admin-nav no-print">
+        <Link to="/" className="back-link">← Về trang theo dõi</Link>
+      </div>
+
       <div className="table-tabs no-print">
         {tables.map((table, index) => (
           <button
@@ -60,11 +66,18 @@ function App() {
       </div>
 
       <footer className="app-footer no-print">
-        <p>
-          Hệ thống bốc cặp Pickleball - Format: A-C vs B-B
-        </p>
+        <p>Hệ thống bốc cặp Pickleball</p>
       </footer>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<TrackerPage />} />
+      <Route path="/admin" element={<AdminPage />} />
+    </Routes>
   );
 }
 
