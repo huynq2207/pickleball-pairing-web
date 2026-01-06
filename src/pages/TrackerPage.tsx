@@ -22,7 +22,7 @@ export function TrackerPage() {
           VUI KHOẺ
         </button>
         <Link to="/admin" className="nav-link admin">
-          ⚙️ Quản lý
+          Quản lý
         </Link>
       </nav>
       <TournamentTracker type={activeType} />

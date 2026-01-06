@@ -14,6 +14,13 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.tournament-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
 .tracker-header h1 {
   margin: 0;
   font-size: 1.5rem;
@@ -50,11 +57,40 @@
 }
 
 .standings-section {
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Matches + Chat Row Layout */
+.matches-chat-row {
+  display: flex;
+  gap: 1rem;
+  min-height: 400px;
 }
 
 .matches-section {
-  margin-top: 1.5rem;
+  flex: 2;
+  min-width: 0;
+}
+
+.chat-section {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Mobile: Stack vertically */
+@media (max-width: 900px) {
+  .matches-chat-row {
+    flex-direction: column;
+  }
+
+  .chat-section {
+    max-width: 100%;
+    height: 400px;
+  }
 }
 
 /* Content */
@@ -279,14 +315,14 @@
 }
 
 .match-teams .team-name {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: 1.3;
-  max-height: 2.6em;
+  line-height: 1.4;
+  max-height: 2.8em;
 }
 
 .match-score {

@@ -3,6 +3,7 @@ import type { TournamentData, TournamentType } from '../../types/tournament-trac
 import { fetchTournamentData } from '../../utils/tournament-data-parser';
 import { StandingsTable } from './StandingsTable';
 import { MatchesList } from './MatchesList';
+import { ChatContainer } from '../chat/ChatContainer';
 import './TournamentTracker.css';
 
 interface TournamentTrackerProps {
@@ -60,9 +61,10 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
   return (
     <div className="tournament-tracker">
       <header className="tracker-header">
+        <h2 className="tournament-title">Giải tất niên cuối năm CLB Đông Ngạc 1</h2>
         <h1>{data.name}</h1>
         <div className="header-meta">
-          <span className="team-count">{data.teams.length} đội</span>
+          <span className="team-count">{Object.values(data.standings).flat().length} đội</span>
           <span className="last-updated">
             Cập nhật: {data.lastUpdated.toLocaleTimeString('vi-VN')}
           </span>
@@ -74,14 +76,20 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
 
       <main className="tracker-content">
         <section className="standings-section">
-          <h2 className="section-title">🏆 Bảng xếp hạng</h2>
+          <h2 className="section-title">Bảng xếp hạng</h2>
           <StandingsTable standings={data.standings} />
         </section>
 
-        <section className="matches-section">
-          <h2 className="section-title">⚔️ Lịch thi đấu</h2>
-          <MatchesList matches={data.matches} />
-        </section>
+        <div className="matches-chat-row">
+          <section className="matches-section">
+            <h2 className="section-title">Lịch thi đấu</h2>
+            <MatchesList matches={data.matches} />
+          </section>
+
+          <aside className="chat-section">
+            <ChatContainer embedded />
+          </aside>
+        </div>
       </main>
 
       <footer className="tracker-footer">
