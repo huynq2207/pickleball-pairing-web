@@ -477,7 +477,7 @@
 /* Add padding to content to avoid bottom nav overlap */
 .tracker-content {
   padding: 1rem;
-  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
 }
 
 /* Chat section - fixed position below header, above bottom-nav */
@@ -491,8 +491,8 @@
   z-index: 50;
 }
 
-/* Reduce tracker-content padding when showing chat */
-.tracker-content:has(.chat-section-full) {
+/* Reduce tracker-content padding when showing chat (only when not hidden) */
+.tracker-content:has(.chat-section-full:not(.hidden)) {
   padding: 0;
 }
 
