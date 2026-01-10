@@ -98,9 +98,12 @@ function parseMatches(lines: string[][]): TrackerMatch[] {
   const matches: TrackerMatch[] = [];
 
   for (const cols of lines) {
-    // Format: STT, Vòng, Hạng mục, Bảng, Sân, Đội1 Mã, VS, Đội2 Mã, Tên1, Tên2, Điểm1, Điểm2, KQ
+    // Format: STT, Round (Vòng/Block/etc), Hạng mục, Bảng, Sân, Đội1 Mã, VS, Đội2 Mã, Tên1, Tên2, Điểm1, Điểm2, KQ
     const stt = parseInt(cols[0]);
-    if (!isNaN(stt) && cols[1]?.startsWith('Vòng') && cols[5]?.match(/^[SV]\d+$/)) {
+    // Accept any round format: Vòng 1, Block 1, etc. (column must have text and team code must match pattern)
+    const hasRoundName = cols[1]?.trim().length > 0;
+    const hasValidTeamCode = cols[5]?.match(/^[SV]\d+$/);
+    if (!isNaN(stt) && hasRoundName && hasValidTeamCode) {
       matches.push({
         id: stt,
         round: cols[1],

@@ -1,25 +1,37 @@
 import { useState } from 'react';
 import type { TrackerMatch } from '../../types/tournament-tracker';
 
+// Calculate estimated match time: starts at 8:00 AM, 20 min per match
+const START_HOUR = 8;
+const MATCH_DURATION_MIN = 20;
+
+function getEstimatedTime(matchId: number): string {
+  const minutesFromStart = (matchId - 1) * MATCH_DURATION_MIN;
+  const hours = START_HOUR + Math.floor(minutesFromStart / 60);
+  const minutes = minutesFromStart % 60;
+  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+}
+
 interface MatchesListProps {
   matches: TrackerMatch[];
 }
 
 export function MatchesList({ matches }: MatchesListProps) {
-  // Group by round
-  const matchesByRound = matches.reduce((acc, match) => {
-    if (!acc[match.round]) acc[match.round] = [];
-    acc[match.round].push(match);
+  // Group by table (Bảng A, B, C)
+  const matchesByGroup = matches.reduce((acc, match) => {
+    const groupKey = match.group || 'Khác';
+    if (!acc[groupKey]) acc[groupKey] = [];
+    acc[groupKey].push(match);
     return acc;
   }, {} as Record<string, TrackerMatch[]>);
 
-  const rounds = Object.keys(matchesByRound).sort((a, b) => {
-    const numA = parseInt(a.replace(/\D/g, ''));
-    const numB = parseInt(b.replace(/\D/g, ''));
-    return numA - numB;
+  // Sort groups: A, B, C...
+  const groups = Object.keys(matchesByGroup).sort((a, b) => {
+    const extractLetter = (s: string) => s.replace(/[^A-Z]/gi, '');
+    return extractLetter(a).localeCompare(extractLetter(b));
   });
 
-  const [activeRound, setActiveRound] = useState(rounds[0] || '');
+  const [activeGroup, setActiveGroup] = useState(groups[0] || '');
 
   if (matches.length === 0) {
     return <div className="no-data">Chưa có lịch thi đấu</div>;
@@ -34,18 +46,20 @@ export function MatchesList({ matches }: MatchesListProps) {
     return 'pending';
   };
 
-  const currentMatches = matchesByRound[activeRound] || [];
+  // Sort matches by ID (STT) within group
+  const currentMatches = (matchesByGroup[activeGroup] || [])
+    .sort((a, b) => a.id - b.id);
 
   return (
     <div className="matches-container">
       <nav className="round-tabs">
-        {rounds.map(round => (
+        {groups.map(group => (
           <button
-            key={round}
-            className={`round-tab ${activeRound === round ? 'active' : ''}`}
-            onClick={() => setActiveRound(round)}
+            key={group}
+            className={`round-tab ${activeGroup === group ? 'active' : ''}`}
+            onClick={() => setActiveGroup(group)}
           >
-            {round.replace('Vòng ', 'V')}
+            {group}
           </button>
         ))}
       </nav>
@@ -53,11 +67,13 @@ export function MatchesList({ matches }: MatchesListProps) {
       <div className="matches-grid">
         {currentMatches.map(match => {
           const status = getMatchStatus(match);
+          const estimatedTime = getEstimatedTime(match.id);
 
           return (
             <div key={match.id} className={`match-card ${status}`}>
               <div className="match-meta">
-                <span className="match-group">{match.group}</span>
+                <span className="match-time">⏰ &nbsp; {estimatedTime}</span>
+                <span className="match-round">{match.round}</span>
                 <span className="match-court">{match.court}</span>
               </div>
 

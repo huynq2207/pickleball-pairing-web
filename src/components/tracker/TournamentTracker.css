@@ -30,6 +30,38 @@
   background-clip: text;
 }
 
+.event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.event-info > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.event-icon {
+  font-size: 1rem;
+}
+
+.event-info a {
+  color: #3498db;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.event-info a:hover {
+  color: #5dade2;
+  text-decoration: underline;
+}
+
 .header-meta {
   display: flex;
   align-items: center;
@@ -242,9 +274,32 @@
 .match-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.7rem;
   color: rgba(255, 255, 255, 0.5);
   margin-bottom: 0.5rem;
+}
+
+.match-time {
+  color: #f39c12;
+  font-weight: 600;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  width: 60px;
+}
+
+.match-round {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  width: 60px;
+}
+
+.match-court {
+  flex-shrink: 0;
+  width: 60px;
+  text-align: right;
 }
 
 .match-teams {
@@ -405,22 +460,20 @@
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
 
-/* Chat tab: remove extra bottom padding since chat-section-full handles it */
-.tracker-content:has(.chat-section-full) {
-  padding-bottom: 0;
-}
-
-/* Chat section full height - accounts for top header + top nav + bottom nav */
+/* Chat section - fits within tracker content (no header when chat active) */
 .chat-section-full {
-  position: fixed;
-  top: 145px;
-  left: 0;
-  right: 0;
-  bottom: calc(80px + env(safe-area-inset-bottom));
+  /* Fallback for older browsers */
+  height: calc(100vh - 220px);
+  /* Modern browsers with dvh support */
+  height: calc(100dvh - 180px);
   background: rgba(0, 0, 0, 0.2);
-  margin: 0 1rem;
   border-radius: 12px;
   overflow: hidden;
+}
+
+/* Ensure chat input is above bottom nav on mobile */
+.chat-section-full .message-input-form {
+  padding-bottom: calc(0px + env(safe-area-inset-bottom));
 }
 
 /* Desktop Responsive */
