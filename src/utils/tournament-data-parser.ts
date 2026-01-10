@@ -94,15 +94,14 @@ function parseStandings(lines: string[][]): Record<string, TrackerStanding[]> {
 }
 
 // Parse matches from CSV
+// Format: STT, Block, Hạng Mục, Bảng, Sân, Giờ Dự Kiến, Đội 1 (Mã), VS, Đội 2 (Mã), Tên Đội 1, Tên Đội 2, Điểm 1, Điểm 2, Kết Quả
 function parseMatches(lines: string[][]): TrackerMatch[] {
   const matches: TrackerMatch[] = [];
 
   for (const cols of lines) {
-    // Format: STT, Round (Vòng/Block/etc), Hạng mục, Bảng, Sân, Đội1 Mã, VS, Đội2 Mã, Tên1, Tên2, Điểm1, Điểm2, KQ
     const stt = parseInt(cols[0]);
-    // Accept any round format: Vòng 1, Block 1, etc. (column must have text and team code must match pattern)
     const hasRoundName = cols[1]?.trim().length > 0;
-    const hasValidTeamCode = cols[5]?.match(/^[SV]\d+$/);
+    const hasValidTeamCode = cols[6]?.match(/^[SV]\d+$/);
     if (!isNaN(stt) && hasRoundName && hasValidTeamCode) {
       matches.push({
         id: stt,
@@ -110,13 +109,14 @@ function parseMatches(lines: string[][]): TrackerMatch[] {
         category: cols[2] || '',
         group: cols[3] || '',
         court: cols[4] || '',
-        team1Id: cols[5],
-        team2Id: cols[7],
-        team1Name: cols[8] || '',
-        team2Name: cols[9] || '',
-        score1: cols[10] ? parseInt(cols[10]) : undefined,
-        score2: cols[11] ? parseInt(cols[11]) : undefined,
-        result: cols[12] || undefined
+        scheduledTime: cols[5] || '',
+        team1Id: cols[6],
+        team2Id: cols[8],
+        team1Name: cols[9] || '',
+        team2Name: cols[10] || '',
+        score1: cols[11] ? parseInt(cols[11]) : undefined,
+        score2: cols[12] ? parseInt(cols[12]) : undefined,
+        result: cols[13] || undefined
       });
     }
   }

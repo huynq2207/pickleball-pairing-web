@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import type { TrackerMatch } from '../../types/tournament-tracker';
 
-// Calculate estimated match time: starts at 8:00 AM, 20 min per match
-const START_HOUR = 8;
-const MATCH_DURATION_MIN = 20;
-
-function getEstimatedTime(matchId: number): string {
-  const minutesFromStart = (matchId - 1) * MATCH_DURATION_MIN;
-  const hours = START_HOUR + Math.floor(minutesFromStart / 60);
-  const minutes = minutesFromStart % 60;
-  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+// Format team name: split by "&" into 3 lines (player1, &, player2)
+function formatTeamName(name: string) {
+  const parts = name.split('&').map(p => p.trim());
+  if (parts.length === 2) {
+    return (
+      <>
+        <span className="player-name">{parts[0]}</span>
+        <span className="player-separator">&</span>
+        <span className="player-name">{parts[1]}</span>
+      </>
+    );
+  }
+  return <span className="player-name">{name}</span>;
 }
 
 interface MatchesListProps {
@@ -67,20 +71,18 @@ export function MatchesList({ matches }: MatchesListProps) {
       <div className="matches-grid">
         {currentMatches.map(match => {
           const status = getMatchStatus(match);
-          const estimatedTime = getEstimatedTime(match.id);
 
           return (
             <div key={match.id} className={`match-card ${status}`}>
               <div className="match-meta">
-                <span className="match-time">⏰ &nbsp; {estimatedTime}</span>
-                <span className="match-round">{match.round}</span>
+                <span className="match-time">⏰ &nbsp; {match.scheduledTime}</span>
                 <span className="match-court">{match.court}</span>
+                <span className="match-round">{match.round}</span>
               </div>
 
               <div className="match-teams">
                 <div className={`team team1 ${status === 'team1-win' ? 'winner' : ''}`}>
-                  <span className="team-code">{match.team1Id}</span>
-                  <span className="team-name">{match.team1Name}</span>
+                  <div className="team-name">{formatTeamName(match.team1Name)}</div>
                 </div>
 
                 <div className="match-score">
@@ -96,8 +98,7 @@ export function MatchesList({ matches }: MatchesListProps) {
                 </div>
 
                 <div className={`team team2 ${status === 'team2-win' ? 'winner' : ''}`}>
-                  <span className="team-code">{match.team2Id}</span>
-                  <span className="team-name">{match.team2Name}</span>
+                  <div className="team-name">{formatTeamName(match.team2Name)}</div>
                 </div>
               </div>
             </div>

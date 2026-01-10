@@ -71,30 +71,31 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
 
   return (
     <div className="tournament-tracker">
-      {activeTab !== 'chat' && (
-        <header className="tracker-header">
-          <h2 className="tournament-title">GIẢI TẤT NIÊN CLB PICKLEBALL ĐÔNG NGẠC 2025</h2>
-          <h1>BẢNG {data.name}</h1>
-          {activeTab === 'standings' && (
-            <div className="event-info">
-              <div className="event-date">
-                <span className="event-icon">📅</span>
-                <span>18/01/2026 - Sân KuGay Pickleball</span>
-              </div>
-              <div className="event-location">
-                <span className="event-icon">📍</span>
-                <a href="https://maps.app.goo.gl/zFFrxSmATSFSCYJf6" target="_blank" rel="noopener noreferrer">
-                  18 P. Nhật Tảo, Đông Ngạc, Tây Hồ, Hà Nội
-                </a>
-              </div>
-              <div className="event-rules">
-                <span className="event-icon">📜</span>
-                <a href="https://docs.google.com/document/d/1FmmbanvOXlbblSZClByNo89va0ONXcMgEeGM4xFBz1k/edit?tab=t.0#heading=h.sp0ah31oom1c" target="_blank" rel="noopener noreferrer">
-                  Điều lệ giải đấu
-                </a>
-              </div>
+      <header className="tracker-header">
+        <h2 className="tournament-title">GIẢI TẤT NIÊN CLB PICKLEBALL ĐÔNG NGẠC 1</h2>
+        <h2 className="tournament-title">2025</h2>
+        {activeTab !== 'chat' && <h1>BẢNG {data.name}</h1>}
+        {activeTab === 'standings' && (
+          <div className="event-info">
+            <div className="event-date">
+              <span className="event-icon">📅</span>
+              <span>18/01/2026 - Sân KuGay Pickleball</span>
             </div>
-          )}
+            <div className="event-location">
+              <span className="event-icon">📍</span>
+              <a href="https://maps.app.goo.gl/zFFrxSmATSFSCYJf6" target="_blank" rel="noopener noreferrer">
+                18 P. Nhật Tảo, Đông Ngạc, Tây Hồ, Hà Nội
+              </a>
+            </div>
+            <div className="event-rules">
+              <span className="event-icon">📜</span>
+              <a href="https://docs.google.com/document/d/1FmmbanvOXlbblSZClByNo89va0ONXcMgEeGM4xFBz1k/edit?tab=t.0#heading=h.sp0ah31oom1c" target="_blank" rel="noopener noreferrer">
+                Điều lệ giải đấu
+              </a>
+            </div>
+          </div>
+        )}
+        {activeTab !== 'chat' && (
           <div className="header-meta">
             <span className="last-updated">
               Dữ liệu cập nhật lần cuối: {data.lastUpdated.toLocaleTimeString('vi-VN')}
@@ -103,8 +104,8 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
               {loading ? '⏳' : '🔄'}
             </button>
           </div>
-        </header>
-      )}
+        )}
+      </header>
 
       <main className="tracker-content">
         {activeTab === 'standings' && (

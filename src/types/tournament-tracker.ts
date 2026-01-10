@@ -24,6 +24,7 @@ export interface TrackerMatch {
   category: string;     // e.g., "SỐNG KHOẺ"
   group: string;        // e.g., "Bảng A"
   court: string;        // e.g., "Sân 1"
+  scheduledTime: string; // e.g., "08:00" - from Google Sheet
   team1Id: string;
   team2Id: string;
   team1Name: string;

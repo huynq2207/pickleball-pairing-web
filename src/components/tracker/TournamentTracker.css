@@ -299,7 +299,12 @@
 .match-court {
   flex-shrink: 0;
   width: 60px;
-  text-align: right;
+  text-align: center;
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
 }
 
 .match-teams {
@@ -325,23 +330,31 @@
 
 .match-teams .team1 {
   align-items: flex-start;
-  text-align: left;
+  text-align: center;
 }
 
 .match-teams .team2 {
   align-items: flex-end;
-  text-align: right;
+  text-align: center;
 }
 
 .match-teams .team-name {
+  display: flex;
+  flex-direction: column;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.9);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  line-height: 1.3;
+}
+
+.match-teams .player-name {
+  white-space: nowrap;
   overflow: hidden;
-  line-height: 1.4;
-  max-height: 2.8em;
+  text-overflow: ellipsis;
+}
+
+.match-teams .player-separator {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .match-score {
@@ -462,18 +475,29 @@
 
 /* Chat section - fits within tracker content (no header when chat active) */
 .chat-section-full {
-  /* Fallback for older browsers */
-  height: calc(100vh - 220px);
-  /* Modern browsers with dvh support */
-  height: calc(100dvh - 180px);
+  /* Fill available space, bottom-nav is fixed at 60px */
+  height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
   background: rgba(0, 0, 0, 0.2);
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
+}
+
+/* Reduce tracker-content padding when showing chat */
+.tracker-content:has(.chat-section-full) {
+  padding: 0;
 }
 
 /* Ensure chat input is above bottom nav on mobile */
 .chat-section-full .message-input-form {
-  padding-bottom: calc(0px + env(safe-area-inset-bottom));
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+/* Reduce padding when virtual keyboard is likely visible (viewport height shrinks) */
+@media (max-height: 500px) {
+  .chat-section-full .message-input-form {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
 }
 
 /* Desktop Responsive */
