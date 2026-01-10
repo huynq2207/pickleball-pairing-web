@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase, isSupabaseConfigured } from '../../utils/supabase';
 import type { Message } from '../../types/chat';
 import { MessageList } from './MessageList';
@@ -6,20 +6,41 @@ import { MessageInput } from './MessageInput';
 import { NicknameForm } from './NicknameForm';
 import './chat.css';
 
+// Re-export Message type for parent components
+export type { Message } from '../../types/chat';
+
 const NICKNAME_KEY = 'chat_nickname';
 const MESSAGES_CACHE_KEY = 'chat_messages_cache';
 
 interface ChatContainerProps {
   embedded?: boolean;
+  isActive?: boolean;
+  onNewMessage?: (message: Message) => void;
 }
 
-export function ChatContainer({ embedded = false }: ChatContainerProps) {
+export function ChatContainer({ embedded = false, isActive = true, onNewMessage }: ChatContainerProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [nickname, setNickname] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [lastSendTime, setLastSendTime] = useState(0);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const isActiveRef = useRef(isActive);
+  const nicknameRef = useRef(nickname);
+  const onNewMessageRef = useRef(onNewMessage);
+
+  // Keep refs updated for use in subscription callback
+  useEffect(() => {
+    isActiveRef.current = isActive;
+  }, [isActive]);
+
+  useEffect(() => {
+    nicknameRef.current = nickname;
+  }, [nickname]);
+
+  useEffect(() => {
+    onNewMessageRef.current = onNewMessage;
+  }, [onNewMessage]);
 
   // Online/offline detection
   useEffect(() => {
@@ -85,7 +106,12 @@ export function ChatContainer({ embedded = false }: ChatContainerProps) {
   // Subscribe to real-time updates
   useEffect(() => {
     const client = supabase;
-    if (!isSupabaseConfigured || !client) return;
+    if (!isSupabaseConfigured || !client) {
+      console.log('[ChatToast] Supabase not configured, skipping subscription');
+      return;
+    }
+
+    console.log('[ChatToast] Setting up realtime subscription...');
 
     const channel = client
       .channel('messages')
@@ -93,19 +119,36 @@ export function ChatContainer({ embedded = false }: ChatContainerProps) {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'messages' },
         (payload) => {
+          const newMessage = payload.new as Message;
+          console.log('[ChatToast] New message received:', newMessage.nickname, '-', newMessage.content?.slice(0, 30));
+          console.log('[ChatToast] isActive:', isActiveRef.current, 'myNickname:', nicknameRef.current);
+
           setMessages((prev) => {
-            const updated = [...prev, payload.new as Message];
+            const updated = [...prev, newMessage];
             localStorage.setItem(MESSAGES_CACHE_KEY, JSON.stringify(updated));
             return updated;
           });
+
+          // Notify parent if chat tab is not active and message is from another user
+          // Use refs to get current values (avoid stale closure)
+          const shouldNotify = !isActiveRef.current && newMessage.nickname !== nicknameRef.current;
+          console.log('[ChatToast] Should notify:', shouldNotify);
+
+          if (shouldNotify && onNewMessageRef.current) {
+            console.log('[ChatToast] Calling onNewMessage callback!');
+            onNewMessageRef.current(newMessage);
+          }
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        console.log('[ChatToast] Subscription status:', status);
+      });
 
     return () => {
+      console.log('[ChatToast] Cleaning up subscription');
       client.removeChannel(channel);
     };
-  }, []);
+  }, []); // No deps - subscription stays alive, refs provide current values
 
   const handleSetNickname = (name: string) => {
     localStorage.setItem(NICKNAME_KEY, name);

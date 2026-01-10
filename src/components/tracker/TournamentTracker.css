@@ -90,6 +90,7 @@
 
 .standings-section {
   margin-bottom: 1rem;
+  margin-top: 10px;
 }
 
 /* Content - padding handled in bottom-nav section */
@@ -111,6 +112,8 @@
   background: rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   overflow: hidden;
+  margin-left: 10px;
+  margin-right: 10px;
 }
 
 .group-title {
@@ -221,9 +224,11 @@
 /* Round Tabs */
 .round-tabs {
   display: flex;
+  justify-content: center;
   gap: 0.5rem;
   overflow-x: auto;
   padding-bottom: 0.5rem;
+  margin-top: 1rem;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -254,6 +259,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
+  margin-left: 10px;
+  margin-right: 10px;
 }
 
 .match-card {
@@ -473,31 +480,20 @@
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
 
-/* Chat section - fits within tracker content (no header when chat active) */
+/* Chat section - fixed position below header, above bottom-nav */
 .chat-section-full {
-  /* Fill available space, bottom-nav is fixed at 60px */
-  height: calc(100vh - 60px);
-  height: calc(100dvh - 60px);
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 0;
-  overflow: hidden;
+  position: fixed;
+  top: 140px; /* Below tracker-nav (~44px) + tournament-title (~76px) */
+  left: 0;
+  right: 0;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  background: #1a1a2e;
+  z-index: 50;
 }
 
 /* Reduce tracker-content padding when showing chat */
 .tracker-content:has(.chat-section-full) {
   padding: 0;
-}
-
-/* Ensure chat input is above bottom nav on mobile */
-.chat-section-full .message-input-form {
-  padding-bottom: calc(120px + env(safe-area-inset-bottom));
-}
-
-/* Reduce padding when virtual keyboard is likely visible (viewport height shrinks) */
-@media (max-height: 500px) {
-  .chat-section-full .message-input-form {
-    padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  }
 }
 
 /* Desktop Responsive */
@@ -540,4 +536,11 @@
   .team-chip {
     max-width: calc(25% - 0.4rem);
   }
+}
+
+/* Hidden utility - keeps element mounted but not visible */
+.chat-section-full.hidden {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
 }

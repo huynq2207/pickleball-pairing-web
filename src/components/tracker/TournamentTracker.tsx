@@ -3,7 +3,8 @@ import type { TournamentData, TournamentType } from '../../types/tournament-trac
 import { fetchTournamentData } from '../../utils/tournament-data-parser';
 import { StandingsTable } from './StandingsTable';
 import { MatchesList } from './MatchesList';
-import { ChatContainer } from '../chat/ChatContainer';
+import { ChatContainer, type Message } from '../chat/ChatContainer';
+import { ChatToast } from '../chat/ChatToast';
 import './TournamentTracker.css';
 
 type TabType = 'standings' | 'matches' | 'chat';
@@ -20,11 +21,26 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
     const saved = localStorage.getItem('trackerActiveTab');
     return (saved as TabType) || 'standings';
   });
+  const [toastMessage, setToastMessage] = useState<Message | null>(null);
 
   const handleTabChange = (tab: TabType) => {
     setActiveTab(tab);
     localStorage.setItem('trackerActiveTab', tab);
   };
+
+  const handleNewMessage = useCallback((message: Message) => {
+    console.log('[TournamentTracker] New message received for toast:', message.nickname);
+    setToastMessage(message);
+  }, []);
+
+  const handleToastClose = useCallback(() => {
+    setToastMessage(null);
+  }, []);
+
+  const handleToastClick = useCallback(() => {
+    setToastMessage(null);
+    handleTabChange('chat');
+  }, []);
 
   const loadData = useCallback(async () => {
     try {
@@ -120,12 +136,22 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
           </section>
         )}
 
-        {activeTab === 'chat' && (
-          <section className="chat-section-full">
-            <ChatContainer embedded />
-          </section>
-        )}
+        {/* Always render ChatContainer to keep subscription active for toast notifications */}
+        <section className={`chat-section-full ${activeTab !== 'chat' ? 'hidden' : ''}`}>
+          <ChatContainer
+            embedded
+            isActive={activeTab === 'chat'}
+            onNewMessage={handleNewMessage}
+          />
+        </section>
       </main>
+
+      {/* Toast rendered outside hidden section so it's always visible */}
+      <ChatToast
+        message={toastMessage}
+        onClose={handleToastClose}
+        onClick={handleToastClick}
+      />
 
       <nav className="bottom-nav">
         <button

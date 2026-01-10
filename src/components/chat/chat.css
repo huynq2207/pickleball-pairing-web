@@ -119,7 +119,7 @@
 .message-input-form {
   display: flex;
   gap: 8px;
-  padding: 12px;
+  padding: 8px;
   background: #16213e;
   border-top: 1px solid #0f3460;
 }
