@@ -5,6 +5,30 @@
 // --- CẤU HÌNH ---
 const START_OUTPUT_ROW = 20; // Dòng bắt đầu in kết quả
 
+// --- HÀM PHỤ TRỢ THỜI GIAN ---
+// Parse chuỗi thời gian "HH:MM" thành object {hours, minutes}
+function parseTimeString(timeStr) {
+    const match = timeStr.match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) return null;
+    const hours = parseInt(match[1]);
+    const minutes = parseInt(match[2]);
+    if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+    return { hours: hours, minutes: minutes };
+}
+
+// Tính thời gian mới sau khi cộng thêm phút
+function addMinutesToTime(startTime, minutesToAdd) {
+    let totalMinutes = startTime.hours * 60 + startTime.minutes + minutesToAdd;
+    let hours = Math.floor(totalMinutes / 60) % 24;
+    let minutes = totalMinutes % 60;
+    return { hours: hours, minutes: minutes };
+}
+
+// Format thời gian thành chuỗi "HH:MM"
+function formatTime(time) {
+    return String(time.hours).padStart(2, '0') + ':' + String(time.minutes).padStart(2, '0');
+}
+
 // --- 1. TẠO MENU ---
 function onOpen() {
     const ui = SpreadsheetApp.getUi();
@@ -39,40 +63,57 @@ function main() {
 
     // 2. Hỏi số sân
     const response = ui.prompt('Cấu hình sân', 'Nhập số lượng sân thi đấu (1 - 4):', ui.ButtonSet.OK_CANCEL);
+    if (response.getSelectedButton() != ui.Button.OK) return;
 
-    if (response.getSelectedButton() == ui.Button.OK) {
-        let numCourts = parseInt(response.getResponseText());
-        if (isNaN(numCourts) || numCourts < 1) numCourts = 1;
-        if (numCourts > 4) numCourts = 4;
+    let numCourts = parseInt(response.getResponseText());
+    if (isNaN(numCourts) || numCourts < 1) numCourts = 1;
+    if (numCourts > 4) numCourts = 4;
 
-        // 3. Xóa dữ liệu cũ
-        const lastRow = sheet.getLastRow();
-        if (lastRow >= START_OUTPUT_ROW) {
-            sheet.getRange(START_OUTPUT_ROW, 1, (lastRow - START_OUTPUT_ROW + 100), 20).clear();
-            sheet.getRange(START_OUTPUT_ROW, 1, (lastRow - START_OUTPUT_ROW + 100), 20).clearFormat();
-        }
+    // 3. Hỏi thời gian bắt đầu
+    const timeResponse = ui.prompt('Cấu hình thời gian', 'Nhập giờ bắt đầu (VD: 08:00):', ui.ButtonSet.OK_CANCEL);
+    if (timeResponse.getSelectedButton() != ui.Button.OK) return;
 
-        // 4. In khung Bảng Xếp Hạng (trả về toạ độ các bảng đấu để dùng cho vòng sau)
-        let scoreBoardInfo = printScoreBoardStructure(sheet, teamData, START_OUTPUT_ROW);
-        let endOfScoreBoard = scoreBoardInfo.endRow;
-
-        // 5. Tính toán vị trí Lịch thi đấu vòng bảng
-        let scheduleHeaderRow = endOfScoreBoard + 2;
-        let scheduleDataStartRow = scheduleHeaderRow + 2;
-
-        // 6. Cập nhật công thức cho BXH (Thêm cột Thứ Hạng H)
-        updateFormulasForScoreBoard(sheet, teamData, START_OUTPUT_ROW, scheduleDataStartRow);
-
-        // 7. In Lịch Thi Đấu Vòng Bảng
-        const scheduleData = calculateSchedule(numCourts, teamData);
-        printSchedule(sheet, scheduleData, numCourts, scheduleHeaderRow);
-
-        // 8. In Vòng Loại Trực Tiếp (Bán Kết - Chung Kết)
-        let endOfSchedule = scheduleHeaderRow + scheduleData.length + 3;
-        printKnockoutStage(sheet, endOfSchedule, scoreBoardInfo.tableRanges);
-
-        ui.alert('✅ Hoàn tất! Các ô MÀU VÀNG là nơi bạn cần nhập liệu (Điểm số & Thứ hạng).');
+    let startTimeStr = timeResponse.getResponseText().trim();
+    let startTime = parseTimeString(startTimeStr);
+    if (!startTime) {
+        ui.alert("Lỗi: Định dạng giờ không hợp lệ. Vui lòng nhập theo định dạng HH:MM (VD: 08:00)");
+        return;
     }
+
+    // 4. Hỏi thời gian mỗi trận
+    const durationResponse = ui.prompt('Cấu hình thời gian', 'Nhập thời gian mỗi trận (phút):', ui.ButtonSet.OK_CANCEL);
+    if (durationResponse.getSelectedButton() != ui.Button.OK) return;
+
+    let matchDuration = parseInt(durationResponse.getResponseText());
+    if (isNaN(matchDuration) || matchDuration < 1) matchDuration = 15; // Mặc định 15 phút
+
+    // 5. Xóa dữ liệu cũ
+    const lastRow = sheet.getLastRow();
+    if (lastRow >= START_OUTPUT_ROW) {
+        sheet.getRange(START_OUTPUT_ROW, 1, (lastRow - START_OUTPUT_ROW + 100), 20).clear();
+        sheet.getRange(START_OUTPUT_ROW, 1, (lastRow - START_OUTPUT_ROW + 100), 20).clearFormat();
+    }
+
+    // 6. In khung Bảng Xếp Hạng (trả về toạ độ các bảng đấu để dùng cho vòng sau)
+    let scoreBoardInfo = printScoreBoardStructure(sheet, teamData, START_OUTPUT_ROW);
+    let endOfScoreBoard = scoreBoardInfo.endRow;
+
+    // 7. Tính toán vị trí Lịch thi đấu vòng bảng
+    let scheduleHeaderRow = endOfScoreBoard + 2;
+    let scheduleDataStartRow = scheduleHeaderRow + 2;
+
+    // 8. Cập nhật công thức cho BXH (Thêm cột Thứ Hạng H)
+    updateFormulasForScoreBoard(sheet, teamData, START_OUTPUT_ROW, scheduleDataStartRow);
+
+    // 9. In Lịch Thi Đấu Vòng Bảng (với thời gian dự kiến)
+    const scheduleData = calculateSchedule(numCourts, teamData);
+    printSchedule(sheet, scheduleData, numCourts, scheduleHeaderRow, startTime, matchDuration);
+
+    // 10. In Vòng Loại Trực Tiếp (Bán Kết - Chung Kết)
+    let endOfSchedule = scheduleHeaderRow + scheduleData.length + 3;
+    printKnockoutStage(sheet, endOfSchedule, scoreBoardInfo.tableRanges);
+
+    ui.alert('✅ Hoàn tất! Các ô MÀU VÀNG là nơi bạn cần nhập liệu (Điểm số & Thứ hạng).');
 }
 
 // --- 3. ĐỌC DỮ LIỆU INPUT ---
@@ -236,18 +277,19 @@ function updateFormulasForScoreBoard(sheet, teamData, startRow, schedStart) {
             let idCell = "A" + currentRow;
 
             // SỬ DỤNG DẤU CHẤM PHẨY (;) ĐỂ AN TOÀN TUYỆT ĐỐI
+            // Cột lịch thi đấu: G=Đội 1 (Mã), I=Đội 2 (Mã), L=Điểm 1, M=Điểm 2
             // 1. Số Trận (C)
-            let formulaTran = `=COUNTIFS($F$${schedStart}:$F$1000; ${idCell}; $K$${schedStart}:$K$1000; "<>") + COUNTIFS($H$${schedStart}:$H$1000; ${idCell}; $L$${schedStart}:$L$1000; "<>")`;
+            let formulaTran = `=COUNTIFS($G$${schedStart}:$G$1000; ${idCell}; $L$${schedStart}:$L$1000; "<>") + COUNTIFS($I$${schedStart}:$I$1000; ${idCell}; $M$${schedStart}:$M$1000; "<>")`;
 
             // 2. Thắng (D) - Dùng phép nhân * để thay thế -- cho gọn và an toàn hơn
             // SUMPRODUCT((A=B) * (C>D) * ISNUMBER(C))
-            let formulaThang = `=SUMPRODUCT(($F$${schedStart}:$F$1000=${idCell}) * ($K$${schedStart}:$K$1000 > $L$${schedStart}:$L$1000) * ISNUMBER($K$${schedStart}:$K$1000)) + SUMPRODUCT(($H$${schedStart}:$H$1000=${idCell}) * ($L$${schedStart}:$L$1000 > $K$${schedStart}:$K$1000) * ISNUMBER($L$${schedStart}:$L$1000))`;
+            let formulaThang = `=SUMPRODUCT(($G$${schedStart}:$G$1000=${idCell}) * ($L$${schedStart}:$L$1000 > $M$${schedStart}:$M$1000) * ISNUMBER($L$${schedStart}:$L$1000)) + SUMPRODUCT(($I$${schedStart}:$I$1000=${idCell}) * ($M$${schedStart}:$M$1000 > $L$${schedStart}:$L$1000) * ISNUMBER($M$${schedStart}:$M$1000))`;
 
             // 3. Thua (E) = Tổng Trận - Thắng
             let formulaThua = `=C${currentRow} - D${currentRow}`;
 
             // 4. Hiệu Số (F)
-            let formulaHS = `=(SUMIF($F$${schedStart}:$F$1000; ${idCell}; $K$${schedStart}:$K$1000) + SUMIF($H$${schedStart}:$H$1000; ${idCell}; $L$${schedStart}:$L$1000)) - (SUMIF($F$${schedStart}:$F$1000; ${idCell}; $L$${schedStart}:$L$1000) + SUMIF($H$${schedStart}:$H$1000; ${idCell}; $K$${schedStart}:$K$1000))`;
+            let formulaHS = `=(SUMIF($G$${schedStart}:$G$1000; ${idCell}; $L$${schedStart}:$L$1000) + SUMIF($I$${schedStart}:$I$1000; ${idCell}; $M$${schedStart}:$M$1000)) - (SUMIF($G$${schedStart}:$G$1000; ${idCell}; $M$${schedStart}:$M$1000) + SUMIF($I$${schedStart}:$I$1000; ${idCell}; $L$${schedStart}:$L$1000))`;
 
             // 5. Điểm (G) = Thắng * 3
             let formulaDiem = `=D${currentRow} * 3`;
@@ -282,21 +324,34 @@ function updateFormulasForScoreBoard(sheet, teamData, startRow, schedStart) {
 }
 
 // --- 7. IN LỊCH VÒNG BẢNG ---
-function printSchedule(sheet, schedule, numCourts, startRow) {
+function printSchedule(sheet, schedule, numCourts, startRow, startTime, matchDuration) {
     let row = startRow;
     sheet.getRange(row, 1).setValue("II. LỊCH THI ĐẤU VÒNG BẢNG").setFontWeight("bold").setFontSize(12).setFontColor("blue");
     row++;
 
-    const headers = ["STT", "Lượt/Vòng", "Hạng Mục", "Bảng", "Sân", "Đội 1 (Mã)", "VS", "Đội 2 (Mã)", "Tên Đội 1", "Tên Đội 2", "Điểm 1", "Điểm 2", "Kết Quả"];
+    // Thêm cột "Giờ Dự Kiến" sau cột "Sân"
+    const headers = ["STT", "Block", "Hạng Mục", "Bảng", "Sân", "Giờ Dự Kiến", "Đội 1 (Mã)", "VS", "Đội 2 (Mã)", "Tên Đội 1", "Tên Đội 2", "Điểm 1", "Điểm 2", "Kết Quả"];
 
     sheet.getRange(row, 1, 1, headers.length).setValues([headers])
         .setFontWeight("bold").setBackground("#4c8bf5").setFontColor("white").setHorizontalAlignment("center");
 
+    // Tính toán thời gian dựa trên số thứ tự trận và số sân
+    // Mỗi lượt thời gian có numCourts trận đánh song song trên các sân khác nhau
+    // Time slot = floor((STT - 1) / numCourts)
+
     let outputData = [];
     schedule.forEach(r => {
         let m = r.matchInfo;
+        let blockNum = m.round;
+
+        // Tính time slot dựa trên STT và số sân
+        let timeSlot = Math.floor((r.stt - 1) / numCourts);
+        let minutesOffset = timeSlot * matchDuration;
+        let estimatedTime = addMinutesToTime(startTime, minutesOffset);
+        let timeStr = formatTime(estimatedTime);
+
         outputData.push([
-            r.stt, `Block ${m.round}`, m.category, `Bảng ${m.group}`, r.court,
+            r.stt, `Block ${blockNum}`, m.category, `Bảng ${m.group}`, r.court, timeStr,
             m.team1.id, "VS", m.team2.id, m.team1.name, m.team2.name, "", "", ""
         ]);
     });
@@ -305,10 +360,11 @@ function printSchedule(sheet, schedule, numCourts, startRow) {
         sheet.getRange(row + 1, 1, outputData.length, headers.length).setValues(outputData);
         const range = sheet.getRange(row + 1, 1, outputData.length, headers.length);
         range.setBorder(true, true, true, true, true, true).setVerticalAlignment("middle");
-        sheet.getRange(row + 1, 1, outputData.length, 8).setHorizontalAlignment("center");
+        // Căn giữa các cột thông tin (STT đến Giờ Dự Kiến + VS)
+        sheet.getRange(row + 1, 1, outputData.length, 9).setHorizontalAlignment("center");
 
-        // TÔ MÀU VÀNG CHO CỘT ĐIỂM SỐ (K và L)
-        sheet.getRange(row + 1, 11, outputData.length, 2)
+        // TÔ MÀU VÀNG CHO CỘT ĐIỂM SỐ (L và M - cột 12 và 13)
+        sheet.getRange(row + 1, 12, outputData.length, 2)
             .setHorizontalAlignment("center")
             .setFontWeight("bold")
             .setFontColor("red")
