@@ -34,7 +34,6 @@ export function StandingsTable({ standings }: StandingsTableProps) {
                   <tr key={team.teamId} className={`standing-row ${idx < 2 ? 'qualified' : ''}`}>
                     <td className="rank">{idx + 1}</td>
                     <td className="team-name">
-                      <span className="team-code">{team.teamId}</span>
                       <span className="team-full-name">{team.teamName}</span>
                     </td>
                     <td>{team.played}</td>

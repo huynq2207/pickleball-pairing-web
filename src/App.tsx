@@ -27,7 +27,15 @@ function AdminPage() {
     }
   ]);
 
-  const [activeTableIndex, setActiveTableIndex] = useState(0);
+  const [activeTableIndex, setActiveTableIndex] = useState(() => {
+    const saved = localStorage.getItem('activeTableIndex');
+    return saved !== null ? parseInt(saved, 10) : 0;
+  });
+
+  const handleTabChange = (index: number) => {
+    setActiveTableIndex(index);
+    localStorage.setItem('activeTableIndex', String(index));
+  };
 
   const handleTableChange = (index: number, updatedTable: Table) => {
     const newTables = [...tables];
@@ -51,7 +59,7 @@ function AdminPage() {
           <button
             key={table.id}
             className={`tab-button ${activeTableIndex === index ? 'active' : ''}`}
-            onClick={() => setActiveTableIndex(index)}
+            onClick={() => handleTabChange(index)}
           >
             Bảng {table.name}
           </button>

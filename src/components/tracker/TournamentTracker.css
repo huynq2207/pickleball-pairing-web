@@ -60,43 +60,7 @@
   margin-bottom: 1rem;
 }
 
-/* Matches + Chat Row Layout */
-.matches-chat-row {
-  display: flex;
-  gap: 1rem;
-  min-height: 400px;
-}
-
-.matches-section {
-  flex: 2;
-  min-width: 0;
-}
-
-.chat-section {
-  flex: 1;
-  min-width: 280px;
-  max-width: 400px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-/* Mobile: Stack vertically */
-@media (max-width: 900px) {
-  .matches-chat-row {
-    flex-direction: column;
-  }
-
-  .chat-section {
-    max-width: 100%;
-    height: 400px;
-  }
-}
-
-/* Content */
-.tracker-content {
-  padding: 1rem;
-}
+/* Content - padding handled in bottom-nav section */
 
 .no-data {
   text-align: center;
@@ -171,7 +135,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 180px;
+  max-width: 210px;
   display: inline-block;
   vertical-align: middle;
 }
@@ -385,13 +349,78 @@
   cursor: pointer;
 }
 
-/* Footer */
-.tracker-footer {
-  text-align: center;
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: #0d1321;
+  border-top: 1px solid #1a2744;
+  padding: 0.5rem 0;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  z-index: 1000;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bottom-nav-item:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.bottom-nav-item.active {
+  color: #f39c12;
+}
+
+.bottom-nav-item.active .bottom-nav-icon {
+  transform: scale(1.1);
+}
+
+.bottom-nav-icon {
+  font-size: 1.25rem;
+  transition: transform 0.2s;
+}
+
+.bottom-nav-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Add padding to content to avoid bottom nav overlap */
+.tracker-content {
   padding: 1rem;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+/* Chat tab: remove extra bottom padding since chat-section-full handles it */
+.tracker-content:has(.chat-section-full) {
+  padding-bottom: 0;
+}
+
+/* Chat section full height - accounts for top header + top nav + bottom nav */
+.chat-section-full {
+  position: fixed;
+  top: 145px;
+  left: 0;
+  right: 0;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.2);
+  margin: 0 1rem;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 /* Desktop Responsive */
@@ -405,7 +434,7 @@
   }
 
   .team-full-name {
-    max-width: 180px;
+    max-width: 210px;
   }
 
   .standings-container {

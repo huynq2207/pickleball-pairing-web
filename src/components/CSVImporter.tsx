@@ -11,8 +11,8 @@ interface CSVImporterProps {
 
 // Default Google Sheets URLs for each table
 const DEFAULT_GOOGLE_SHEETS_URLS: Record<string, string> = {
-  'VUI_KHOE': 'https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=1875190531#gid=1875190531',
-  'SONG_KHOE': 'https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=586627924#gid=586627924'
+  'VUI_KHOE': 'https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=1414684376#gid=1414684376',
+  'SONG_KHOE': 'https://docs.google.com/spreadsheets/d/1dzWwVJu2XW3djGDb1O4ZeeA1skj3MBJLobDEk2fkT0g/edit?gid=1251213653#gid=1251213653'
 };
 
 export function CSVImporter({ tableId, pairingFormat, onImport }: CSVImporterProps) {

@@ -6,6 +6,8 @@ import { MatchesList } from './MatchesList';
 import { ChatContainer } from '../chat/ChatContainer';
 import './TournamentTracker.css';
 
+type TabType = 'standings' | 'matches' | 'chat';
+
 interface TournamentTrackerProps {
   type: TournamentType;
 }
@@ -14,6 +16,15 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
   const [data, setData] = useState<TournamentData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<TabType>(() => {
+    const saved = localStorage.getItem('trackerActiveTab');
+    return (saved as TabType) || 'standings';
+  });
+
+  const handleTabChange = (tab: TabType) => {
+    setActiveTab(tab);
+    localStorage.setItem('trackerActiveTab', tab);
+  };
 
   const loadData = useCallback(async () => {
     try {
@@ -75,26 +86,48 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
       </header>
 
       <main className="tracker-content">
-        <section className="standings-section">
-          <h2 className="section-title">Bảng xếp hạng</h2>
-          <StandingsTable standings={data.standings} />
-        </section>
+        {activeTab === 'standings' && (
+          <section className="standings-section">
+            <StandingsTable standings={data.standings} />
+          </section>
+        )}
 
-        <div className="matches-chat-row">
+        {activeTab === 'matches' && (
           <section className="matches-section">
-            <h2 className="section-title">Lịch thi đấu</h2>
             <MatchesList matches={data.matches} />
           </section>
+        )}
 
-          <aside className="chat-section">
+        {activeTab === 'chat' && (
+          <section className="chat-section-full">
             <ChatContainer embedded />
-          </aside>
-        </div>
+          </section>
+        )}
       </main>
 
-      <footer className="tracker-footer">
-        <p>Dữ liệu tự động cập nhật mỗi 30 giây</p>
-      </footer>
+      <nav className="bottom-nav">
+        <button
+          className={`bottom-nav-item ${activeTab === 'standings' ? 'active' : ''}`}
+          onClick={() => handleTabChange('standings')}
+        >
+          <span className="bottom-nav-icon">🏆</span>
+          <span className="bottom-nav-label">Bảng xếp hạng</span>
+        </button>
+        <button
+          className={`bottom-nav-item ${activeTab === 'matches' ? 'active' : ''}`}
+          onClick={() => handleTabChange('matches')}
+        >
+          <span className="bottom-nav-icon">📋</span>
+          <span className="bottom-nav-label">Lịch & kết quả</span>
+        </button>
+        <button
+          className={`bottom-nav-item ${activeTab === 'chat' ? 'active' : ''}`}
+          onClick={() => handleTabChange('chat')}
+        >
+          <span className="bottom-nav-icon">💬</span>
+          <span className="bottom-nav-label">Thảo luận</span>
+        </button>
+      </nav>
     </div>
   );
 }
