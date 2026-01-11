@@ -173,7 +173,7 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
           onClick={() => handleTabChange('chat')}
         >
           <span className="bottom-nav-icon">💬</span>
-          <span className="bottom-nav-label">Thảo luận</span>
+          <span className="bottom-nav-label">Chém gió</span>
         </button>
       </nav>
     </div>

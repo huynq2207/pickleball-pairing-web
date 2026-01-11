@@ -22,11 +22,11 @@ export function StandingsTable({ standings }: StandingsTableProps) {
                 <tr>
                   <th>#</th>
                   <th>Đội</th>
-                  <th>T</th>
-                  <th>W</th>
-                  <th>L</th>
+                  <th>Trận</th>
+                  <th>Thắng</th>
+                  <th>Thua</th>
                   <th>HS</th>
-                  <th>Đ</th>
+                  <th>Điểm</th>
                 </tr>
               </thead>
               <tbody>
