@@ -9,7 +9,7 @@
 /* Header */
 .tracker-header {
   background: rgba(255, 255, 255, 0.05);
-  padding: 1rem;
+  padding: 0.5rem;
   text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -259,8 +259,6 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
-  margin-left: 10px;
-  margin-right: 10px;
 }
 
 .match-card {
@@ -476,7 +474,7 @@
 
 /* Add padding to content to avoid bottom nav overlap */
 .tracker-content {
-  padding: 1rem;
+  padding: 0.5rem;
   padding-bottom: calc(6rem + env(safe-area-inset-bottom));
 }
 
@@ -498,6 +496,11 @@
 
 /* Desktop Responsive */
 @media (min-width: 768px) {
+  .tracker-content {
+    padding: 0;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
   .tracker-header h1 {
     font-size: 2rem;
   }
