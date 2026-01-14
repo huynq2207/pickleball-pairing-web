@@ -9,6 +9,18 @@ import './TournamentTracker.css';
 
 type TabType = 'standings' | 'matches' | 'chat';
 
+// URL param helpers
+function getUrlParam(key: string): string | null {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(key);
+}
+
+function setUrlParam(key: string, value: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.set(key, value);
+  window.history.replaceState({}, '', url.toString());
+}
+
 interface TournamentTrackerProps {
   type: TournamentType;
 }
@@ -18,14 +30,43 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabType>(() => {
+    // Priority: URL param > localStorage > default
+    const urlTab = getUrlParam('tab');
+    if (urlTab === 'standings' || urlTab === 'matches' || urlTab === 'chat') {
+      return urlTab;
+    }
     const saved = localStorage.getItem('trackerActiveTab');
-    return (saved as TabType) || 'standings';
+    if (saved === 'standings' || saved === 'matches' || saved === 'chat') {
+      return saved;
+    }
+    return 'standings';
   });
   const [toastMessage, setToastMessage] = useState<Message | null>(null);
+  const [isLiveView, setIsLiveView] = useState(() => getUrlParam('subtab') === 'live');
+
+  // Sync URL when tab changes
+  useEffect(() => {
+    setUrlParam('tab', activeTab);
+  }, [activeTab]);
+
+  // Listen for subtab changes to detect live view
+  useEffect(() => {
+    const checkLiveView = () => {
+      setIsLiveView(getUrlParam('subtab') === 'live');
+    };
+    const interval = setInterval(checkLiveView, 500);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleTabChange = (tab: TabType) => {
     setActiveTab(tab);
     localStorage.setItem('trackerActiveTab', tab);
+    // Clear subtab when leaving matches tab (to show tracker-nav again)
+    if (tab !== 'matches') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('subtab');
+      window.history.replaceState({}, '', url.toString());
+    }
   };
 
   const handleNewMessage = useCallback((message: Message) => {
@@ -87,41 +128,44 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
 
   return (
     <div className="tournament-tracker">
-      <header className="tracker-header">
-        <h2 className="tournament-title">GIẢI TẤT NIÊN CLB PICKLEBALL ĐÔNG NGẠC 1</h2>
-        <h2 className="tournament-title">2025</h2>
-        {activeTab !== 'chat' && <h1>BẢNG {data.name}</h1>}
-        {activeTab === 'standings' && (
-          <div className="event-info">
-            <div className="event-date">
-              <span className="event-icon">📅</span>
-              <span>18/01/2026 - Sân KuGay Pickleball</span>
+      {/* Hide header in live view - LiveView has its own header */}
+      {!isLiveView && (
+        <header className="tracker-header">
+          <h2 className="tournament-title">GIẢI TẤT NIÊN CLB PICKLEBALL ĐÔNG NGẠC 1</h2>
+          <h2 className="tournament-title">2025</h2>
+          {activeTab !== 'chat' && <h1>BẢNG {data.name}</h1>}
+          {activeTab === 'standings' && (
+            <div className="event-info">
+              <div className="event-date">
+                <span className="event-icon">📅</span>
+                <span>18/01/2026 - Sân KuGay Pickleball</span>
+              </div>
+              <div className="event-location">
+                <span className="event-icon">📍</span>
+                <a href="https://maps.app.goo.gl/zFFrxSmATSFSCYJf6" target="_blank" rel="noopener noreferrer">
+                  18 P. Nhật Tảo, Đông Ngạc, Tây Hồ, Hà Nội
+                </a>
+              </div>
+              <div className="event-rules">
+                <span className="event-icon">📜</span>
+                <a href="https://docs.google.com/document/d/1FmmbanvOXlbblSZClByNo89va0ONXcMgEeGM4xFBz1k/edit?tab=t.0#heading=h.sp0ah31oom1c" target="_blank" rel="noopener noreferrer">
+                  Điều lệ giải đấu
+                </a>
+              </div>
             </div>
-            <div className="event-location">
-              <span className="event-icon">📍</span>
-              <a href="https://maps.app.goo.gl/zFFrxSmATSFSCYJf6" target="_blank" rel="noopener noreferrer">
-                18 P. Nhật Tảo, Đông Ngạc, Tây Hồ, Hà Nội
-              </a>
+          )}
+          {activeTab !== 'chat' && (
+            <div className="header-meta">
+              <span className="last-updated">
+                Dữ liệu cập nhật lần cuối: {data.lastUpdated.toLocaleTimeString('vi-VN')}
+              </span>
+              <button className="refresh-btn" onClick={loadData} disabled={loading}>
+                {loading ? '⏳' : '🔄'}
+              </button>
             </div>
-            <div className="event-rules">
-              <span className="event-icon">📜</span>
-              <a href="https://docs.google.com/document/d/1FmmbanvOXlbblSZClByNo89va0ONXcMgEeGM4xFBz1k/edit?tab=t.0#heading=h.sp0ah31oom1c" target="_blank" rel="noopener noreferrer">
-                Điều lệ giải đấu
-              </a>
-            </div>
-          </div>
-        )}
-        {activeTab !== 'chat' && (
-          <div className="header-meta">
-            <span className="last-updated">
-              Dữ liệu cập nhật lần cuối: {data.lastUpdated.toLocaleTimeString('vi-VN')}
-            </span>
-            <button className="refresh-btn" onClick={loadData} disabled={loading}>
-              {loading ? '⏳' : '🔄'}
-            </button>
-          </div>
-        )}
-      </header>
+          )}
+        </header>
+      )}
 
       <main className="tracker-content">
         {activeTab === 'standings' && (
@@ -153,29 +197,31 @@ export function TournamentTracker({ type }: TournamentTrackerProps) {
         onClick={handleToastClick}
       />
 
-      <nav className="bottom-nav">
-        <button
-          className={`bottom-nav-item ${activeTab === 'standings' ? 'active' : ''}`}
-          onClick={() => handleTabChange('standings')}
-        >
-          <span className="bottom-nav-icon">🏆</span>
-          <span className="bottom-nav-label">Bảng xếp hạng</span>
-        </button>
-        <button
-          className={`bottom-nav-item ${activeTab === 'matches' ? 'active' : ''}`}
-          onClick={() => handleTabChange('matches')}
-        >
-          <span className="bottom-nav-icon">📋</span>
-          <span className="bottom-nav-label">Lịch & kết quả</span>
-        </button>
-        <button
-          className={`bottom-nav-item ${activeTab === 'chat' ? 'active' : ''}`}
-          onClick={() => handleTabChange('chat')}
-        >
-          <span className="bottom-nav-icon">💬</span>
-          <span className="bottom-nav-label">Chém gió</span>
-        </button>
-      </nav>
+      {!isLiveView && (
+        <nav className="bottom-nav">
+          <button
+            className={`bottom-nav-item ${activeTab === 'standings' ? 'active' : ''}`}
+            onClick={() => handleTabChange('standings')}
+          >
+            <span className="bottom-nav-icon">🏆</span>
+            <span className="bottom-nav-label">Bảng xếp hạng</span>
+          </button>
+          <button
+            className={`bottom-nav-item ${activeTab === 'matches' ? 'active' : ''}`}
+            onClick={() => handleTabChange('matches')}
+          >
+            <span className="bottom-nav-icon">📋</span>
+            <span className="bottom-nav-label">Lịch & kết quả</span>
+          </button>
+          <button
+            className={`bottom-nav-item ${activeTab === 'chat' ? 'active' : ''}`}
+            onClick={() => handleTabChange('chat')}
+          >
+            <span className="bottom-nav-icon">💬</span>
+            <span className="bottom-nav-label">Chém gió</span>
+          </button>
+        </nav>
+      )}
     </div>
   );
 }
