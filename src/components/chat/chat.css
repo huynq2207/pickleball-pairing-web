@@ -172,6 +172,7 @@
   max-width: 320px;
   z-index: 100;
   animation: slideUp 0.15s ease-out;
+  overflow: hidden;
 }
 
 @keyframes slideUp {
