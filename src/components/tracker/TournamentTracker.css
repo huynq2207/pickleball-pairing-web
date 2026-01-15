@@ -241,6 +241,14 @@
   margin-bottom: 0;
   padding-bottom: 0;
   overflow: hidden;
+  position: relative;
+}
+
+.live-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .round-tab.back-btn {
@@ -256,23 +264,19 @@
 }
 
 .round-tabs.live-mode .round-tab.live.active {
-  flex-shrink: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   cursor: default;
   font-size: 0.75rem;
   padding: 0.35rem 0.5rem;
 }
 
-.live-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
 .live-clock-inline {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
 }
 
 .live-clock-inline .live-clock {
@@ -282,10 +286,21 @@
   font-family: 'Courier New', monospace;
 }
 
+
 .live-qr-inline {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.live-qr-inline .live-qr-hint {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: right;
+  max-width: 100px;
+  line-height: 1.3;
 }
 
 .live-qr-inline .live-qr-code {
@@ -296,9 +311,6 @@
   padding: 2px;
 }
 
-.live-qr-hint {
-  display: none;
-}
 
 @media (min-width: 768px) {
   .round-tab.back-btn {
@@ -324,10 +336,9 @@
     height: 80px;
   }
 
-  .live-qr-hint {
-    display: block;
-    font-size: 0.65rem;
-    color: rgba(255, 255, 255, 0.6);
+  .live-qr-inline .live-qr-hint {
+    font-size: 0.85rem;
+    max-width: 140px;
   }
 }
 
@@ -341,8 +352,9 @@
     height: 100px;
   }
 
-  .live-qr-hint {
-    font-size: 0.75rem;
+  .live-qr-inline .live-qr-hint {
+    font-size: 1rem;
+    max-width: 160px;
   }
 }
 

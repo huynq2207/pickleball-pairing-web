@@ -124,22 +124,16 @@ export function MatchesList({ matches }: MatchesListProps) {
     <div className="matches-container">
       {isLiveTab ? (
         <nav className="round-tabs live-mode">
-          <button
-            className="round-tab back-btn"
-            onClick={() => handleTabChange(groups[0] || 'Bảng A')}
-          >
-            ←
-          </button>
-          <span className="round-tab live active">📺 Đang diễn ra</span>
-          <div className="live-toolbar">
+          <div className="live-left">
             <div className="live-clock-inline">
               <span className="live-clock">{timeDisplay}</span>
               {debugTime && <span className="live-debug-badge">DEBUG</span>}
             </div>
-            <div className="live-qr-inline">
-              <img src="/qr.png" alt="QR Code" className="live-qr-code" />
-              <span className="live-qr-hint">Quét QR</span>
-            </div>
+          </div>
+          <span className="round-tab live active">📺 Đang diễn ra</span>
+          <div className="live-qr-inline">
+            <span className="live-qr-hint">Scan QR bằng Zalo để xem trực tiếp kết quả trận đấu</span>
+            <img src="/qr.png" alt="QR Code" className="live-qr-code" />
           </div>
         </nav>
       ) : (
