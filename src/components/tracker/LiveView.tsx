@@ -3,11 +3,20 @@ import type { TournamentData, TrackerMatch } from '../../types/tournament-tracke
 import { fetchTournamentData } from '../../utils/tournament-data-parser';
 import './TournamentTracker.css';
 
+// Event date: January 18, 2026 at 8:00 AM (Vietnam timezone)
+const EVENT_DATE = new Date('2026-01-18T08:00:00+07:00');
+
 // Parse time string "HH:MM" to minutes since midnight
 function parseTimeToMinutes(timeStr: string): number {
   const match = timeStr.match(/(\d{1,2}):(\d{2})/);
   if (!match) return 0;
   return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+}
+
+// Check if nowTime param exists in URL
+function hasNowTimeParam(): boolean {
+  const params = new URLSearchParams(window.location.search);
+  return params.has('nowTime');
 }
 
 // Get debug time from URL param or null
@@ -21,6 +30,86 @@ function getDebugTime(): { hours: number; mins: number } | null {
     };
   }
   return null;
+}
+
+// Calculate countdown to event date
+function calculateCountdown(now: Date): { days: number; hours: number; minutes: number; seconds: number } | null {
+  const diff = EVENT_DATE.getTime() - now.getTime();
+  if (diff <= 0) return null;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  return { days, hours, minutes, seconds };
+}
+
+// Countdown display component
+function CountdownView() {
+  const [now, setNow] = useState(new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const countdown = calculateCountdown(now);
+
+  if (!countdown) {
+    return (
+      <div className="countdown-view">
+        <div className="countdown-message">Su kien da bat dau!</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="countdown-view">
+      <div className="countdown-header">
+        <h2 className="countdown-title">GIẢI TẤT NIÊN CLB PICKLEBALL TDP ĐÔNG NGẠC 1</h2>
+        <h3 className="countdown-subtitle">CHÀO 2026</h3>
+      </div>
+
+      <div className="countdown-body">
+        <p className="countdown-label">SỰ KIỆN DIỄN RA SAU</p>
+        <div className="countdown-timer">
+          <div className="countdown-unit">
+            <span className="countdown-value">{countdown.days.toString().padStart(2, '0')}</span>
+            <span className="countdown-unit-label">NGÀY</span>
+          </div>
+          <span className="countdown-separator">:</span>
+          <div className="countdown-unit">
+            <span className="countdown-value">{countdown.hours.toString().padStart(2, '0')}</span>
+            <span className="countdown-unit-label">GIỜ</span>
+          </div>
+          <span className="countdown-separator">:</span>
+          <div className="countdown-unit">
+            <span className="countdown-value">{countdown.minutes.toString().padStart(2, '0')}</span>
+            <span className="countdown-unit-label">PHÚT</span>
+          </div>
+          <span className="countdown-separator">:</span>
+          <div className="countdown-unit">
+            <span className="countdown-value">{countdown.seconds.toString().padStart(2, '0')}</span>
+            <span className="countdown-unit-label">GIÂY</span>
+          </div>
+        </div>
+
+        <div className="countdown-event-info">
+          <div className="countdown-date">
+            <span className="countdown-icon">📅</span>
+            <span>18/01/2026 - 8:00</span>
+          </div>
+          <div className="countdown-location">
+            <span className="countdown-icon">📍</span>
+            <a href="https://maps.app.goo.gl/zFFrxSmATSFSCYJf6" target="_blank" rel="noopener noreferrer">
+              San KuGay Pickleball - 18 P. Nhat Tao, Dong Ngac, Tay Ho, Ha Noi
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // Format team name: split by "&" into lines
@@ -179,6 +268,9 @@ export function LiveView() {
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState(new Date());
 
+  // Check if nowTime param exists - if not, show countdown
+  const isEventMode = hasNowTimeParam();
+
   // Load both tournaments
   const loadData = useCallback(async () => {
     try {
@@ -231,6 +323,11 @@ export function LiveView() {
   const vuiKhoeMatches = vuiKhoeData
     ? categorizeMatches(vuiKhoeData.matches, currentMinutes, matchDuration)
     : { playing: [], upcoming: [] };
+
+  // If no nowTime param, show countdown instead of live matches
+  if (!isEventMode) {
+    return <CountdownView />;
+  }
 
   if (loading && !songKhoeData && !vuiKhoeData) {
     return (
