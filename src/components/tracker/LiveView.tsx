@@ -19,6 +19,15 @@ function hasNowTimeParam(): boolean {
   return params.has('nowTime');
 }
 
+// Check if we're within 30 minutes of event start (auto-switch threshold)
+const AUTO_SWITCH_MINUTES = 30;
+
+function isWithinAutoSwitchThreshold(now: Date): boolean {
+  const diff = EVENT_DATE.getTime() - now.getTime();
+  const minutesRemaining = diff / (1000 * 60);
+  return minutesRemaining <= AUTO_SWITCH_MINUTES;
+}
+
 // Get debug time from URL param or null
 function getDebugTime(): { hours: number; mins: number } | null {
   const params = new URLSearchParams(window.location.search);
@@ -268,8 +277,8 @@ export function LiveView() {
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState(new Date());
 
-  // Check if nowTime param exists - if not, show countdown
-  const isEventMode = hasNowTimeParam();
+  // Show live matches if: nowTime param exists OR within 30 minutes of event
+  const isEventMode = hasNowTimeParam() || isWithinAutoSwitchThreshold(currentTime);
 
   // Load both tournaments
   const loadData = useCallback(async () => {

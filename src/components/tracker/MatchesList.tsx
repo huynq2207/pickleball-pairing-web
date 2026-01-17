@@ -2,6 +2,28 @@ import { useState, useEffect } from 'react';
 import type { TrackerMatch } from '../../types/tournament-tracker';
 import { LiveView } from './LiveView';
 
+// Event date: January 18, 2026 at 8:00 AM (Vietnam timezone)
+const EVENT_DATE = new Date('2026-01-18T08:00:00+07:00');
+const AUTO_SWITCH_MINUTES = 30;
+
+// Check if nowTime param exists in URL
+function hasNowTimeParam(): boolean {
+  const params = new URLSearchParams(window.location.search);
+  return params.has('nowTime');
+}
+
+// Check if we're within 30 minutes of event start (auto-switch threshold)
+function isWithinAutoSwitchThreshold(now: Date): boolean {
+  const diff = EVENT_DATE.getTime() - now.getTime();
+  const minutesRemaining = diff / (1000 * 60);
+  return minutesRemaining <= AUTO_SWITCH_MINUTES;
+}
+
+// Check if we're in countdown mode (no live matches yet)
+function isCountdownMode(now: Date): boolean {
+  return !hasNowTimeParam() && !isWithinAutoSwitchThreshold(now);
+}
+
 // Get debug time from URL param or null
 function getDebugTime(): { hours: number; mins: number } | null {
   const params = new URLSearchParams(window.location.search);
@@ -113,6 +135,7 @@ export function MatchesList({ matches }: MatchesListProps) {
     .sort((a, b) => a.id - b.id);
 
   const isLiveTab = activeGroup === LIVE_TAB;
+  const showCountdown = isCountdownMode(currentTime);
 
   // Format clock display for live tab
   const debugTime = getDebugTime();
@@ -122,7 +145,15 @@ export function MatchesList({ matches }: MatchesListProps) {
 
   return (
     <div className="matches-container">
-      {isLiveTab ? (
+      {isLiveTab && showCountdown ? (
+        // Show only QR code when countdown
+        <nav className="round-tabs countdown-mode">
+          <div className="live-qr-inline">
+            <span className="live-qr-hint">Scan QR bằng Zalo để xem trực tiếp kết quả trận đấu</span>
+            <img src="/qr.png" alt="QR Code" className="live-qr-code" />
+          </div>
+        </nav>
+      ) : isLiveTab ? (
         <nav className="round-tabs live-mode">
           <div className="live-left">
             <div className="live-clock-inline">
